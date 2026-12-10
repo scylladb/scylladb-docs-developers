@@ -15,10 +15,10 @@ The goal of Alternator is to provide a fully compatible DynamoDB API, so that us
 
     .. raw:: html
 
-      <iframe width="1140"
+      <iframe width="100%"
        height="640"
        sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts allow-popups-to-escape-sandbox"
-       src="https://play.instruqt.com/embed/scylladb/tracks/alternator-getting-started?token=em_OBJmJZ1tHYu_9K4K&show_description=true" style="border: 0;"
+       src="https://play.instruqt.com/embed/scylladb/tracks/alternator-getting-started?token=em_OBJmJZ1tHYu_9K4K&show_description=true" style="border: 0; max-width: 100%;"
        allowfullscreen>
       </iframe>
 

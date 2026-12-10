@@ -17,10 +17,10 @@ This lab will walk you through a simple application that runs without Load Balan
 
     .. raw:: html
 
-      <iframe width="1140"
+      <iframe width="100%"
        height="640"
        sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts allow-popups-to-escape-sandbox"
-       src="https://play.instruqt.com/embed/scylladb/tracks/alternator-load-balancing?token=em_PHrk40b9EJEjlFoK&show_description=true" style="border: 0;"
+       src="https://play.instruqt.com/embed/scylladb/tracks/alternator-load-balancing?token=em_PHrk40b9EJEjlFoK&show_description=true" style="border: 0; max-width: 100%;"
        allowfullscreen>
       </iframe>
 

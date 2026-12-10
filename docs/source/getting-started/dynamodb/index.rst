@@ -1,5 +1,3 @@
-:hide-secondary-sidebar:
-
 .. meta::
    :description: Switching from DynamoDB to ScyllaDB. This guide covers the differences between the two databases and how to migrate your data.
    :keywords: DynamoDB, ScyllaDB, migration, switch, guide
@@ -14,14 +12,13 @@ Switching from DynamoDB
     guides/index
     users/index
 
+Ditch the DynamoDB Tax
+----------------------
+
 .. raw:: html
 
     <div class="grid-x grid-margin-x">
         <div class="cell large-8 small-8">
-
-
-Ditch the DynamoDB Tax
-----------------------
 
 ScyllaDB is a cost-effective and flexible alternative to `DynamoDB <https://aws.amazon.com/dynamodb/>`_ – at least 50% lower cost and lower latency under most workloads. This exceptional price-performance results from a close-to-the-metal architecture and numerous engineering optimizations for performance, elasticity, and efficiency. Another advantage: with ScyllaDB, you can take your DynamoDB workloads beyond AWS and run on any cloud, bare metal, or hybrid.
 
