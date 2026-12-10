@@ -22,7 +22,7 @@ Getting Started with ScyllaDB
 .. topic-box::
     :title: Getting Started
     :link: https://docs.scylladb.com/stable/get-started/
-    :class: large-4
+    :class: large-6
     :anchor: Learn more
 
     Learn how to get started with ScyllaDB, the NoSQL database for data-intensive applications. This guide gets you up and running with ScyllaDB.
@@ -30,7 +30,7 @@ Getting Started with ScyllaDB
 .. topic-box::
     :title: Guide to ScyllaDB Cloud
     :link: https://cloud.docs.scylladb.com/stable/scylladb-quickstart/index.html
-    :class: large-4
+    :class: large-6
     :anchor: Learn more
 
     ScyllaDB Cloud is a fully managed database-as-a-service (DBaaS). This guide covers everything from creating your first cluster to running your first query.
@@ -38,7 +38,7 @@ Getting Started with ScyllaDB
 .. topic-box::
     :title: Switching from DynamoDB
     :link: dynamodb
-    :class: large-4
+    :class: large-6
     :anchor: Learn more
 
     Make the switch from DynamoDB to ScyllaDB. This guide covers the differences between the two databases and how to migrate your data.
