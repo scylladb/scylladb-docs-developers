@@ -4,6 +4,10 @@
     padding: 2rem 0;
 }
 
+.hero-box--primary .hero__title {
+    color: #fff;
+}
+
 @media (max-width: 768px) {
     .hero__img {
         display: none;
