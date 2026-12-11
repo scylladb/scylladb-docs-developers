@@ -1,0 +1,241 @@
+// ══════════════════════════════════════════════════════════
+// INPUTS — Filled variant with floating label
+// Sizes: default (medium), --sm
+// States: enabled, focused, error, disabled
+// Requires: placeholder=" " on the <input> for :placeholder-shown
+// ══════════════════════════════════════════════════════════
+
+@use 'mixins' as *;
+
+// ── Form field wrapper ──
+
+.form-field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+// ── The input element ──
+
+.form-input {
+  @include field-surface;
+  width: 100%;
+  padding: 22px var(--spacer-xs) var(--spacer-2xs);
+  font-size: var(--type-input-value-size);
+  line-height: var(--type-input-value-line-height);
+  font-weight: var(--type-input-value-weight);
+  font-variation-settings: var(--type-input-value-fvs);
+  appearance: none;
+
+  &::placeholder {
+    color: transparent;
+  }
+
+  &:focus {
+    @include field-focus-ring;
+  }
+
+  // Textarea overrides
+  &--textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+}
+
+// ── Floating label ──
+
+.form-label {
+  position: absolute;
+  left: var(--spacer-xs);
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left top;
+  font-family: var(--font-family);
+  font-size: var(--type-input-value-size);
+  line-height: 1;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              font-size 150ms cubic-bezier(0.4, 0, 0.2, 1),
+              color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  // For textarea fields, anchor to top instead of vertical-center
+  .form-input--textarea ~ & {
+    top: 16px;
+    transform: translateY(0);
+  }
+}
+
+// ── Label floating state ──
+
+.form-input:focus + .form-label,
+.form-input:not(:placeholder-shown) + .form-label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: var(--type-input-label-size);
+  font-weight: var(--type-input-label-weight);
+  font-variation-settings: var(--type-input-label-fvs);
+}
+
+.form-input:focus + .form-label {
+  color: var(--text-link);
+}
+
+.form-input:not(:placeholder-shown) + .form-label {
+  color: var(--text-muted);
+}
+
+// ── Select — label always floats ──
+
+select.form-input {
+  padding-right: calc(var(--spacer-xs) + 24px);
+  cursor: pointer;
+  // Custom dropdown arrow
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%234b546f' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--spacer-xs) center;
+}
+
+select.form-input + .form-label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: var(--type-input-label-size);
+  font-weight: var(--type-input-label-weight);
+  font-variation-settings: var(--type-input-label-fvs);
+  color: var(--text-muted);
+}
+
+select.form-input:focus + .form-label {
+  color: var(--text-link);
+}
+
+// ── Helper text ──
+
+.form-helper {
+  display: block;
+  padding: 3px var(--spacer-xs) 0;
+  font-family: var(--font-family);
+  font-size: var(--type-body-small-size);
+  line-height: 1.66;
+  color: var(--text-muted);
+}
+
+// ── Size: small ──
+
+.form-field--sm .form-input {
+  padding: 18px var(--spacer-xs) var(--spacer-3xs);
+}
+
+.form-field--sm .form-label {
+  top: 50%;
+}
+
+.form-field--sm .form-input:focus + .form-label,
+.form-field--sm .form-input:not(:placeholder-shown) + .form-label,
+.form-field--sm select.form-input + .form-label {
+  top: 6px;
+}
+
+// ── Compact: dense rows / tables — static label, shorter field ──
+
+.form-field--compact {
+  gap: var(--spacer-3xs);
+}
+
+.form-input--compact {
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+}
+
+select.form-input--compact {
+  padding-right: calc(var(--spacer-2xs) + 20px);
+}
+
+.form-label-static {
+  font-family: var(--font-family);
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  font-variation-settings: var(--type-small-label-fvs);
+  text-transform: var(--type-small-label-text-transform);
+  letter-spacing: var(--type-small-label-letter-spacing);
+  color: var(--text-muted);
+}
+
+// ── State: error ──
+
+.form-field--error .form-input {
+  box-shadow: 0 0 0 2px var(--status-error), var(--shadow-inset);
+}
+
+.form-field--error .form-input + .form-label,
+.form-field--error .form-input:focus + .form-label {
+  color: var(--status-error);
+}
+
+.form-field--error .form-helper {
+  color: var(--status-error);
+}
+
+// ── State: disabled ──
+
+.form-field--disabled .form-input,
+.form-input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: var(--shadow-inset);
+}
+
+.form-input:disabled + .form-label {
+  color: var(--text-disabled);
+}
+
+// Search-typed fields: the DS clear affordance is .input-clear — suppress the
+// native WebKit ✕ so the two never double up.
+.form-input[type='search']::-webkit-search-cancel-button,
+.form-input[type='search']::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+// ── Clear button ──
+// Shared "clear this field" affordance: round icon button, muted → error tint
+// on hover. Used by the data-table column filter (.col-select) and the global
+// search (.gs); reuse it next to any clearable input. The consumer shows it
+// only while the field has content (toggle [hidden] / remove from DOM).
+
+.input-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease),
+    background-color var(--motion-duration-fast) var(--motion-ease);
+
+  &:hover { color: var(--status-error); background-color: color-mix(in srgb, var(--status-error) 8%, transparent); }
+}
+
+// ── Demo layout helpers ──
+
+.input-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--spacer-xs);
+  align-items: start;
+}
+
+.input-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-xs);
+  align-items: start;
+}

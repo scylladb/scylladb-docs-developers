@@ -1,0 +1,10 @@
+{{- /* DS .breadcrumbs from the section ancestry. */ -}}
+<nav class="breadcrumbs mb-xs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Developers</a></li>
+    {{- range .Ancestors.Reverse -}}
+      {{- if not .IsHome }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end -}}
+    {{- end -}}
+    <li><span aria-current="page">{{ .LinkTitle }}</span></li>
+  </ol>
+</nav>

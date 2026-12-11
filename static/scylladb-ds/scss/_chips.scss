@@ -1,0 +1,129 @@
+// ── Chips ──
+// ScyllaDB Cloud–style chip: a soft-filled pill with a same-hue dark label,
+// an optional leading icon, an optional progress spinner, and an optional
+// delete (close) button that fades in on hover. Hovering the chip deepens the
+// fill one step. Colour is driven by a few custom props so variants stay DRY,
+// and every value resolves to an Agora palette token (so chips theme).
+//
+// Taxonomy (see the Badges, Tags & Chips page): the chip is the INTERACTIVE
+// member of the label family — filters, selections, input tokens. Static
+// metadata is a .badge; content classification is a .tag.
+// Filter chips: <button class="chip chip--clickable" aria-pressed="true|false">
+// — the selected state below rides aria-pressed (or .is-active where the
+// element can't carry it).
+.chip-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacer-2xs);
+}
+
+.chip {
+  --chip-bg: var(--bg-surface-alt);
+  --chip-bg-hover: var(--bg-muted);
+  --chip-fg: var(--text-color);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  height: 28px;
+  max-width: 100%;
+  padding: 0 var(--spacer-xs);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font-family: var(--font-family);
+  font-size: var(--type-body-size);
+  line-height: 1;
+  transition: background var(--motion-duration-fast);
+}
+
+.chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+// Leading icon (icon-font glyph)
+.chip-icon {
+  flex-shrink: 0;
+  margin-left: -2px;
+  font-size: 16px;
+  color: var(--chip-fg);
+}
+
+// Progress spinner
+.chip-spinner {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentcolor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  opacity: .7;
+  animation: chip-spin .7s linear infinite;
+}
+@keyframes chip-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .chip-spinner { animation: none; } }
+
+// Trailing delete / close button (carries the icon-font glyph)
+.chip-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--chip-fg);
+  font-size: 16px;
+  opacity: .55;
+  cursor: pointer;
+  transition: opacity var(--motion-duration-fast), background var(--motion-duration-fast);
+}
+.chip:hover .chip-close { opacity: .8; }
+.chip-close:hover { opacity: 1; background: color-mix(in oklch, currentcolor 18%, transparent); }
+
+// Interactive whole chip
+.chip--clickable {
+  cursor: pointer;
+
+  &:hover { background: var(--chip-bg-hover); }
+  &:focus-visible { outline: 2px solid var(--border-focus, var(--color-primary-500)); outline-offset: 1px; }
+}
+
+// ── Selected state (filter / selection chips) ─────────────
+// Solid primary fill in every theme (matches the primary button tokens).
+// Convention: aria-pressed on <button> chips; .is-active where the element
+// can't carry aria-pressed. Overrides any colour variant below.
+.chip.is-active,
+.chip[aria-pressed='true'] {
+  --chip-bg: var(--btn-primary-bg);
+  --chip-bg-hover: var(--btn-primary-hover);
+  --chip-fg: var(--btn-primary-text);
+}
+
+// ── Sizes ──
+.chip--sm {
+  height: 22px;
+  gap: 3px;
+  padding: 0 var(--spacer-2xs);
+  font-size: var(--type-body-small-size);
+
+  .chip-icon { font-size: 13px; }
+  .chip-spinner { width: 11px; height: 11px; }
+  .chip-close { width: 15px; height: 15px; font-size: 13px; }
+}
+
+// ── Colours (soft fill + same-hue dark text; hover deepens one step) ──
+.chip--primary   { --chip-bg: var(--color-primary-100);   --chip-bg-hover: var(--color-primary-200);   --chip-fg: var(--color-primary-700); }
+.chip--secondary { --chip-bg: var(--color-secondary-100); --chip-bg-hover: var(--color-secondary-200); --chip-fg: var(--color-secondary-700); }
+.chip--success   { --chip-bg: var(--color-success-100);   --chip-bg-hover: var(--color-success-200);   --chip-fg: var(--color-success-700); }
+.chip--info      { --chip-bg: var(--color-info-100);      --chip-bg-hover: var(--color-info-200);      --chip-fg: var(--color-info-700); }
+.chip--warning   { --chip-bg: var(--color-warning-100);   --chip-bg-hover: var(--color-warning-200);   --chip-fg: var(--color-warning-800); }
+.chip--error     { --chip-bg: var(--color-error-100);     --chip-bg-hover: var(--color-error-200);     --chip-fg: var(--color-error-700); }

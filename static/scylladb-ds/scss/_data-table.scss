@@ -1,0 +1,345 @@
+// ══════════════════════════════════════════════════════════
+// DATA TABLE — sortable table with per-column filter menus
+// (ported from Iliad's DataTable). The base table look (borders, th/td,
+// .table-hover) comes from _base.scss; this layer adds: a card wrapper, sticky
+// header + frozen columns, the .col-select header control (floating label), and
+// the teleported .col-select-dropdown filter menu (.csd-*). Token-only.
+// ══════════════════════════════════════════════════════════
+
+// Root wraps the table in a .card; this only adds layout.
+.table-container {
+  padding: var(--spacer-sm);
+}
+
+.table-header {
+  margin-bottom: var(--spacer-xs);
+
+  h3 {
+    font-size: var(--type-h4-size);
+    line-height: var(--type-h4-line-height);
+    font-weight: var(--type-h4-weight);
+  }
+}
+
+.table-wrapper {
+  overflow-x: auto;
+
+  // Scrollable body so the header sticks to the top of this container.
+  &.table-wrapper-scroll {
+    max-height: calc(100vh - 220px);
+    overflow: auto;
+  }
+}
+
+.data-table {
+  margin-bottom: 0;
+
+  // Sticky header (a data-grid behavior the base table doesn't ship).
+  thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  // ── Frozen columns (first N stay visible on horizontal scroll) ──
+  &.freeze-2 {
+    .table-header-cell.sticky-col,
+    .table-cell.sticky-col { position: sticky; z-index: 1; }
+    .table-header-cell.sticky-col { background: var(--bg-muted); }
+    .table-cell.sticky-col { background: var(--bg-surface); }
+    thead .table-header-cell.sticky-col { z-index: 3; }
+
+    th.table-header-cell[data-col-index='0'],
+    td.table-cell[data-col-index='0'] {
+      left: 0;
+      min-width: var(--dt-freeze-0-min, 12rem);
+      max-width: var(--dt-freeze-0-max, none);
+      box-shadow: 2px 0 0 0 var(--border-faint);
+    }
+    th.table-header-cell[data-col-index='1'],
+    td.table-cell[data-col-index='1'] {
+      left: var(--dt-freeze-1-left, 12rem);
+      min-width: var(--dt-freeze-1-min, 10rem);
+      max-width: var(--dt-freeze-1-max, none);
+      box-shadow: 2px 0 0 0 var(--border-faint);
+    }
+
+    &.freeze-fixed {
+      th.table-header-cell[data-col-index='0'],
+      td.table-cell[data-col-index='0'] {
+        width: var(--dt-freeze-0);
+        min-width: var(--dt-freeze-0);
+        max-width: var(--dt-freeze-0);
+        box-sizing: border-box;
+      }
+      th.table-header-cell[data-col-index='1'],
+      td.table-cell[data-col-index='1'] {
+        left: var(--dt-freeze-1-left);
+        width: var(--dt-freeze-1);
+        min-width: var(--dt-freeze-1);
+        max-width: var(--dt-freeze-1);
+        box-sizing: border-box;
+      }
+    }
+  }
+}
+
+.table-header-cell {
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  vertical-align: top;
+  min-width: 175px;
+
+  &.sortable {
+    cursor: pointer;
+    user-select: none;
+    &:hover { background-color: var(--bg-surface-alt); }
+  }
+}
+
+.table-header-plain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0 var(--spacer-2xs);
+}
+
+// Sort-only header (filterable: false, or filters disabled) — plain label +
+// direction arrow, no filter control. Height matches .col-select so mixed
+// headers stay aligned in one row.
+.table-header-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  min-height: 2.75rem;
+  padding: 0 var(--spacer-3xs) 0 var(--spacer-2xs);
+
+  .col-select-sort-icon:not(.col-select-sort-icon--dim) { color: var(--text-link); }
+}
+.table-header-sort-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.table-cell { vertical-align: top; }
+.table-row.row-highlight {
+  background-color: var(--status-warning-bg);
+  &:hover { background-color: color-mix(in srgb, var(--status-warning) 18%, var(--bg-surface)); }
+}
+
+// ── .col-select: floating-label filter control in the header cell ──
+// Matches the filled DS inputs (.form-input): no border, inset shadow, focus ring.
+.col-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 2.75rem;
+  padding: var(--spacer-3xs) var(--spacer-3xs) var(--spacer-3xs) var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  user-select: none;
+  background: var(--input-bg);
+  box-shadow: var(--shadow-inset);
+  transition: box-shadow 150ms ease;
+
+  &:hover { box-shadow: 0 0 0 1px var(--border-color), var(--shadow-inset); }
+
+  &.col-select--open {
+    box-shadow: 0 0 0 2px var(--border-focus), var(--shadow-inset);
+  }
+  &.col-select--locked { opacity: 0.7; cursor: not-allowed; }
+  &.col-select--open .col-select-label { color: var(--text-link); }
+}
+
+// Floating label — animates up when a filter is active / menu is open.
+.col-select-label {
+  position: absolute;
+  left: var(--spacer-2xs);
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  transform-origin: left center;
+  color: var(--text-muted);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+  transition: all var(--motion-duration-fast) var(--motion-ease);
+
+  &.col-select-label--float {
+    top: var(--spacer-3xs);
+    right: 2.5rem;
+    transform: translateY(0) scale(0.8);
+    color: var(--text-link);
+  }
+}
+
+// Selected values (always rendered so layout never shifts).
+.col-select-value {
+  flex: 1 1 0%;
+  min-width: 0;
+  font-size: var(--type-body-size);
+  color: var(--text-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+  padding-top: var(--spacer-2xs);
+}
+
+.col-select-trailing {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 2px;
+  margin-left: var(--spacer-3xs);
+}
+
+// The trailing clear button is the shared .input-clear (from _inputs.scss).
+.col-select-sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: var(--text-muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease),
+    background-color var(--motion-duration-fast) var(--motion-ease);
+  border-radius: var(--radius-sm);
+  &:hover { background-color: color-mix(in srgb, var(--text-link) 8%, transparent); }
+}
+.col-select-sort-icon {
+  display: block;
+  color: var(--text-muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease),
+    transform var(--motion-duration-fast) var(--motion-ease);
+}
+.col-select-sort-icon--dim { opacity: 0.4; }
+// Keep the icon-sort glyph but flip it for ascending (matches the footer A→Z / Z→A).
+.col-select-sort-icon--asc { transform: scaleY(-1); }
+.col-select-sort--active .col-select-sort-icon { color: var(--text-link); opacity: 1; }
+
+// ── Filter menu (teleported to <body>; surface chrome from .dropdown) ──
+.col-select-dropdown {
+  z-index: var(--z-popover);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-size: var(--type-body-size);
+
+  // The menu uses placeholders (no floating labels here).
+  .form-input::placeholder { color: var(--text-muted); }
+}
+
+// Inline clear/apply buttons inside inputs.
+.csd-input-wrap { position: relative; flex: 1 1 0%; min-width: 0; }
+.csd-input--has-clear { padding-right: 1.75rem !important; }
+.csd-input--has-actions { padding-right: 3rem !important; }
+
+.csd-input-actions {
+  position: absolute;
+  right: var(--spacer-3xs);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.csd-input-clear,
+.csd-input-apply {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 0;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  font-size: var(--type-body-small-size);
+  line-height: 1;
+  color: var(--text-muted);
+  transition: color var(--motion-duration-fast) var(--motion-ease),
+    background-color var(--motion-duration-fast) var(--motion-ease);
+}
+.csd-input-clear:hover { color: var(--status-error); background-color: color-mix(in srgb, var(--status-error) 8%, transparent); }
+.csd-input-apply {
+  .icon-play { font-size: 0.8em; }
+  &:hover { color: var(--text-link); background-color: color-mix(in srgb, var(--text-link) 8%, transparent); }
+}
+
+.csd-search-row,
+.csd-master-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-2xs);
+  border-bottom: var(--border-w) solid var(--border-faint);
+}
+.csd-master-row {
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  &:hover { background-color: var(--bg-surface-alt); }
+}
+.csd-master-label { font-weight: 500; color: var(--text-muted); user-select: none; cursor: pointer; }
+
+.csd-condition-panel {
+  padding: var(--spacer-2xs);
+  border-bottom: var(--border-w) solid var(--border-faint);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+}
+.csd-condition-inputs { display: flex; align-items: center; gap: var(--spacer-3xs); }
+.csd-range-sep { color: var(--text-muted); font-weight: 600; }
+
+.csd-value-list {
+  list-style: none;
+  margin: 0;
+  padding: var(--spacer-3xs) 0;
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.csd-value-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: 0 var(--spacer-2xs);
+  &:hover { background-color: var(--bg-surface-alt); }
+}
+.csd-value-text {
+  flex: 1 1 0%;
+  min-width: 0;
+  padding: var(--spacer-3xs) 0;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-color);
+  transition: color var(--motion-duration-fast) var(--motion-ease);
+  &:hover { color: var(--text-link); }
+}
+.csd-value-blank { font-style: italic; color: var(--text-muted); }
+.csd-empty { padding: var(--spacer-xs) var(--spacer-2xs); color: var(--text-muted); font-style: italic; text-align: center; }
+
+.csd-footer {
+  padding: var(--spacer-2xs);
+  border-top: var(--border-w) solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+.csd-sort-row { display: flex; gap: var(--spacer-3xs); margin-bottom: var(--spacer-3xs); }
+.csd-sort-btn { flex: 1 1 0%; }
+.csd-sort-btn-icon--asc { transform: scaleY(-1); }
+.csd-clear-btn { width: 100%; }

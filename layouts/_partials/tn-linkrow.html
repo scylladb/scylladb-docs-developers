@@ -1,0 +1,9 @@
+{{- /* A single mega/dropdown link row (Agora .tn-link-row). Ctx: a MegaLink
+       dict { title, href, desc?, icon? }. */ -}}
+<a class="tn-link-row" href="{{ .href }}">
+  {{ with .icon }}<span class="tn-link-icon icon-{{ . }}" aria-hidden="true"></span>{{ end }}
+  <span class="tn-link-text">
+    <span class="type-bold">{{ .title }}</span>
+    {{ with .desc }}<span class="type-small text-muted">{{ . }}</span>{{ end }}
+  </span>
+</a>

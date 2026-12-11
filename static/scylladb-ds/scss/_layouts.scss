@@ -1,0 +1,63 @@
+// ══════════════════════════════════════════════════════════
+// LAYOUT PRIMITIVES — reusable content scaffolds (shared DS layer).
+// Tokens: --layout-max-width, --layout-gutter, --layout-col-gap (see _tokens.scss).
+//   .l-container   centered column capped at max-width, with side gutters
+//   .l-full        edge-to-edge full width (break out of a cap)
+//   .l-grid        full-bleed 12-col grid: [1fr | 12 cols | 1fr], content centered
+//   .l-grid-full   full-width 12-col grid (columns flex), with gutters
+//   .l-bleed       child of .l-grid → span gutter-to-gutter (full bleed)
+//   .l-span-1…12   column-span helpers for the grids
+// ══════════════════════════════════════════════════════════
+
+// Centered content column, capped at the layout max-width, with side gutters.
+.l-container {
+  width: 100%;
+  max-width: var(--layout-max-width);
+  margin-inline: auto;
+  padding-inline: var(--layout-gutter);
+}
+
+// Narrower caps — step DOWN from the default (wide) --layout-max-width.
+// Each modifier just re-scopes the token, so nested grids / children reading
+// it follow along. Ramp: md = landing/marketing column, sm = reading column,
+// xs = narrow forms & profile pages.
+.l-container--md { --layout-max-width: 72rem; }
+.l-container--sm { --layout-max-width: 54rem; }
+.l-container--xs { --layout-max-width: 48rem; }
+
+// Edge-to-edge: break out of any container cap.
+.l-full {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
+
+// Full-bleed content grid. A 12-column band the width of --layout-max-width,
+// centered by growing outer gutters: [full-start] 1fr [content-start] 12 cols
+// [content-end] 1fr [full-end]. Children default to the content band; add
+// .l-bleed to a child to span gutter-to-gutter.
+.l-grid {
+  display: grid;
+  column-gap: var(--layout-col-gap);
+  grid-template-columns:
+    [full-start] minmax(var(--layout-gutter), 1fr)
+    [content-start] repeat(12, minmax(0, calc((var(--layout-max-width) - 11 * var(--layout-col-gap)) / 12)))
+    [content-end] minmax(var(--layout-gutter), 1fr) [full-end];
+
+  > * { grid-column: content; }
+  > .l-bleed { grid-column: full; }
+}
+
+// Full-width 12-column grid (columns flex, no max cap), with side gutters.
+// Place children with the .l-span-* helpers.
+.l-grid-full {
+  display: grid;
+  column-gap: var(--layout-col-gap);
+  padding-inline: var(--layout-gutter);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+// Column spans (1–12) for use inside the grids.
+@for $i from 1 through 12 {
+  .l-span-#{$i} { grid-column: span #{$i}; }
+}

@@ -1,0 +1,20 @@
+{{- /* DS underline tabs. Usage:
+       {{< tabs >}}{{< tab title="Docker" >}}…markdown…{{< /tab >}}{{< /tabs >}}
+       Tabs that share titles across a page stay in step (choosing "Python"
+       once switches every set), as Sphinx group-tabs did. assets/js/docs.js. */ -}}
+{{- $tabs := .Store.Get "tabs" | default slice -}}
+{{- $sid := printf "tabs-%d" .Ordinal -}}
+<div class="docs-tabs" data-tabs>
+  <div class="tabs-nav" role="tablist">
+    {{- range $i, $t := $tabs -}}
+      <button type="button" class="tab-label{{ if eq $i 0 }} active{{ end }}" role="tab" id="{{ $sid }}-t{{ $i }}" aria-controls="{{ $sid }}-p{{ $i }}" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-tab-title="{{ $t.title }}">{{ $t.title }}</button>
+    {{- end -}}
+  </div>
+  {{- range $i, $t := $tabs -}}
+    <div class="tab-content{{ if eq $i 0 }} active{{ end }}" role="tabpanel" id="{{ $sid }}-p{{ $i }}" aria-labelledby="{{ $sid }}-t{{ $i }}"{{ if ne $i 0 }} hidden{{ end }}>
+      {{ $t.body }}
+    </div>
+  {{- end -}}
+</div>
+{{- /* .Inner must be evaluated for the child tabs to register; it renders nothing itself. */ -}}
+{{- $_ := .Inner -}}

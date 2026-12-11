@@ -1,0 +1,76 @@
+// ══════════════════════════════════════════════════════════
+// SEGMENTED CONTROL  (.segmented)
+// A row of mutually-exclusive options in one framed track — for mode/scope
+// switches and filters (e.g. interval pickers, list scopes). Distinct from
+// Tabs (which switch page panels): use this for compact inline toggles.
+// One option carries .is-active. Render as <button>s in a container, or as
+// radios inside <label>s for a native form control.
+// ══════════════════════════════════════════════════════════
+
+.segmented {
+  display: inline-flex;
+  align-items: stretch;
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-3xs);
+  background: var(--bg-muted);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-3xs) var(--spacer-sm);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: var(--type-body-small-size);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--motion-duration-fast) var(--motion-ease),
+              color var(--motion-duration-fast) var(--motion-ease);
+
+  &:hover {
+    color: var(--text-color);
+  }
+
+  // Active option floats up as a surface — same look on the page and in dark
+  // themes because it reads --bg-surface / --text-emphasis.
+  &.is-active {
+    background: var(--bg-surface);
+    color: var(--text-emphasis);
+    box-shadow: var(--shadow-1);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 1px;
+  }
+
+  // Native radio variant: hide the input, style the label.
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+}
+
+// Full-width: stretch options to fill the track (e.g. a two-way toggle).
+.segmented--block {
+  display: flex;
+  width: 100%;
+
+  .segmented-item {
+    flex: 1;
+  }
+}

@@ -1,0 +1,228 @@
+// ══════════════════════════════════════════════════════════
+// GLOBAL SEARCH + AI CHAT (showcase components — app only)
+// Ported from Iliad (GlobalSearch.vue / AiChatModal.vue), rebuilt on DS tokens
+// so it adapts to the active theme. "AI" accent = the secondary (purple) palette.
+// ══════════════════════════════════════════════════════════
+
+// ── Global search ──
+.gs {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.gs-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: 0 var(--spacer-sm);
+  // Transparent: blends with the nav / surface behind it. Text & border come
+  // from semantic tokens, so it adapts to the context (page or surface).
+  background: transparent;
+  border: var(--border-w) solid var(--border-color);
+  border-radius: 999px;
+  transition: border-color var(--motion-duration-fast), box-shadow var(--motion-duration-fast), background var(--motion-duration-fast);
+}
+.gs-focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring-color) 55%, transparent);
+}
+.gs-search-icon { color: var(--text-muted); flex-shrink: 0; }
+
+// The shared .input-clear button (from _inputs.scss) is STANDARD .gs markup —
+// a trailing sibling of .gs-input. CSS hides it while the input is empty
+// (relies on the input having a placeholder); wire its click to clear the value.
+.gs-input:placeholder-shown + .input-clear { display: none; }
+
+// The DS ships its own clear button (.input-clear) — suppress the native
+// WebKit ✕ on type="search" inputs so they don't double up.
+.gs-input::-webkit-search-cancel-button,
+.gs-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.gs-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px var(--spacer-2xs);
+  border: 0;
+  background: none;
+  outline: none;
+  color: var(--text-color);
+  font: inherit;
+
+  &::placeholder { color: var(--text-muted); }
+}
+
+// Used together with the base .dropdown surface (class="dropdown gs-dropdown");
+// adds only search-specific positioning.
+.gs-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: var(--z-dropdown);
+  max-height: 440px;
+}
+
+.gs-section { padding: var(--spacer-3xs) 0; }
+.gs-section + .gs-section { border-top: var(--border-w) solid var(--border-faint); }
+.gs-label { padding: var(--spacer-3xs) var(--spacer-sm); }
+
+.gs-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  width: 100%;
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-color);
+  font: inherit;
+  transition: background .08s;
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+.gs-item--active { background: var(--bg-surface-alt); }
+
+.gs-ai {
+  background: color-mix(in oklch, var(--color-secondary-500) 6%, var(--bg-surface));
+  border-top: var(--border-w) solid color-mix(in oklch, var(--color-secondary-500) 22%, var(--bg-surface));
+}
+.gs-item--ai.gs-item--active,
+.gs-item--ai:hover {
+  background: color-mix(in oklch, var(--color-secondary-500) 12%, var(--bg-surface));
+}
+
+// ── AI chat modal ──
+.aic-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacer-md);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+  animation: aic-fade var(--motion-duration-fast) ease-out;
+}
+
+.aic-modal {
+  display: flex;
+  flex-direction: column;
+  width: 560px;
+  max-width: calc(100vw - 48px);
+  height: 520px;
+  max-height: calc(100vh - 96px);
+  background: var(--bg-surface);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-5);
+  overflow: hidden;
+  animation: aic-slide-up var(--motion-duration-base) ease-out;
+}
+
+.aic-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacer-xs) var(--spacer-sm);
+  border-bottom: var(--border-w) solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+.aic-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  color: var(--text-emphasis);
+}
+
+.aic-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-xs);
+  padding: var(--spacer-sm);
+}
+
+.aic-empty { padding: var(--spacer-xs) 0; }
+.aic-prompts { display: flex; flex-wrap: wrap; gap: var(--spacer-2xs); }
+
+.aic-msg { display: flex; }
+.aic-msg--user { justify-content: flex-end; }
+.aic-msg--assistant { justify-content: flex-start; }
+
+.aic-bubble {
+  max-width: 80%;
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  border-radius: var(--radius-md);
+}
+.aic-msg--user .aic-bubble {
+  background: var(--color-primary-600);
+  color: var(--text-inverse);
+  border-bottom-right-radius: var(--radius-sm);
+}
+.aic-msg--assistant .aic-bubble {
+  background: var(--bg-surface-alt);
+  color: var(--text-color);
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.aic-typing {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px 0;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-muted);
+    animation: aic-typing-dot 1.2s infinite;
+
+    &:nth-child(2) { animation-delay: var(--motion-duration-base); }
+    &:nth-child(3) { animation-delay: .4s; }
+  }
+}
+
+.aic-input-area {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-xs) var(--spacer-sm);
+  border-top: var(--border-w) solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+.aic-input {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  border: var(--border-w) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--input-text);
+  font: inherit;
+  outline: none;
+  transition: border-color var(--motion-duration-fast), box-shadow var(--motion-duration-fast);
+
+  &::placeholder { color: var(--text-muted); }
+  &:focus {
+    border-color: var(--color-secondary-500);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-secondary-500) 25%, transparent);
+  }
+}
+
+@keyframes aic-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes aic-slide-up {
+  from { opacity: 0; transform: translateY(16px) scale(.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes aic-typing-dot {
+  0%, 60%, 100% { opacity: .3; transform: scale(.8); }
+  30% { opacity: 1; transform: scale(1); }
+}

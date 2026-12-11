@@ -1,0 +1,42 @@
+# GENERATED from the Sphinx toctrees by the one-off converter; edit by hand from now on.
+# The left rail renders this tree. `page` is a site path; `title` overrides the page's linkTitle.
+- page: "/getting-started/"
+  children:
+    - page: "/getting-started/what/"
+    - page: "/getting-started/differentiators/"
+- page: "/getting-started/dynamodb/"
+  children:
+    - page: "/getting-started/dynamodb/labs/"
+      children:
+        - page: "/getting-started/dynamodb/labs/simple-application/"
+        - page: "/getting-started/dynamodb/labs/load-balancing/"
+    - page: "/getting-started/dynamodb/guides/"
+      children:
+        - page: "/getting-started/dynamodb/guides/costs/"
+          title: "Understanding Costs"
+          children:
+            - page: "/getting-started/dynamodb/guides/costs/calculator/"
+              title: "Cost Calculator"
+            - page: "/getting-started/dynamodb/guides/costs/scenarios/"
+            - page: "/getting-started/dynamodb/guides/costs/pricing/"
+            - page: "/getting-started/dynamodb/guides/costs/units/"
+            - page: "/getting-started/dynamodb/guides/costs/global-tables/"
+            - page: "/getting-started/dynamodb/guides/costs/dax/"
+        - page: "/getting-started/dynamodb/guides/migration/"
+          children:
+            - page: "/getting-started/dynamodb/guides/migration/avoiding-pitfalls/"
+    - page: "/getting-started/dynamodb/users/"
+      children:
+        - page: "/getting-started/dynamodb/users/yieldmo/"
+        - page: "/getting-started/dynamodb/users/digital-turbine/"
+        - page: "/getting-started/dynamodb/users/ifood/"
+        - page: "/getting-started/dynamodb/users/ge-healthcare/"
+- page: "/compare/aerospike/"
+  title: "Switching from Aerospike"
+- page: "/simulations/"
+  children:
+    - page: "/simulations/high-availability/"
+    - page: "/simulations/tablets/"
+    - page: "/simulations/compaction/"
+    - page: "/simulations/incremental-repair/"
+    - page: "/simulations/materialized-views/"

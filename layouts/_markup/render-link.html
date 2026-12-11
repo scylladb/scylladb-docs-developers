@@ -1,0 +1,19 @@
+{{- /* Markdown links. Scheme allow-list (as in university): `safeURL` trusts
+       the destination, so only http(s), mailto and scheme-less destinations
+       reach it; anything else fails the build with the file named. External
+       links open in place, as they did on the Sphinx site. */ -}}
+{{- $d := .Destination -}}
+{{- $scheme := "" -}}
+{{- with findRE `^[a-zA-Z][a-zA-Z0-9+.-]*:` $d 1 -}}{{- $scheme = lower (index . 0) -}}{{- end -}}
+{{- if and $scheme (not (in (slice "http:" "https:" "mailto:") $scheme)) -}}
+  {{- errorf "link with a %q destination is not allowed in content: [%s](%s) in %s" $scheme .PlainText .Destination .Page.File.Path -}}
+{{- end -}}
+{{- /* Internal root-relative links must point at a page that exists. */ -}}
+{{- if and (hasPrefix $d "/") (not (hasPrefix $d "//")) -}}
+  {{- $path := index (split (index (split $d "#") 0) "?") 0 -}}
+  {{- if and (not (site.GetPage $path)) (not (fileExists (printf "static%s" $path))) -}}
+    {{- warnf "broken internal link %q in %s" $d .Page.File.Path -}}
+  {{- end -}}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- /* no trailing newline */ -}}

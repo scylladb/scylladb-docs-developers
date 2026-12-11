@@ -1,0 +1,35 @@
+// ── Stats ──
+// "At a glance" metric strip. A joined grid of cells, each a small label over a
+// value (optionally with a trailing unit, or a short text value). Generalized
+// from the website's .scylla-course-stats. Layout + surface only here; the text
+// is styled with DS typography classes (.type-small-label / .type-h3 / …) so it
+// tracks the active scale (Product / Marketing).
+//
+// The 1px grid gap shows the container background through as hairline dividers.
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--stats-col-min, 140px), 1fr));
+  gap: var(--border-w);
+  background: var(--border-color);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-sm) var(--spacer-base);
+  background: var(--bg-surface);
+}
+
+// Value row — baseline-aligns the number with its trailing unit.
+.stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--spacer-3xs);
+  color: var(--text-emphasis);
+}
+
+.stat-unit { color: var(--text-muted); }

@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "name": "depth-light",
+      "label": "Depth (light)",
+      "category": "depth",
+      "description": "Dual-vignette on a pale base -- cool blue-gray at top, soft lavender at bottom, fixed with fine noise.",
+      "base": {
+        "type": "gradient",
+        "value": "linear-gradient(180deg, #e8eaf2 0%, #eee9f3 100%)"
+      },
+      "attachment": "fixed",
+      "layers": [
+        {
+          "cx": 50,
+          "cy": 0,
+          "rx": 1400,
+          "ry": 800,
+          "color": "var(--color-accent-50)",
+          "opacity": 70,
+          "fade": 85
+        },
+        {
+          "cx": 50,
+          "cy": 100,
+          "rx": 1600,
+          "ry": 900,
+          "color": "var(--color-secondary-200)",
+          "opacity": 65,
+          "fade": 80
+        }
+      ],
+      "noise": {
+        "enabled": true,
+        "opacity": 4,
+        "freq": 0.65
+      }
+    },
+    {
+      "name": "depth-dark",
+      "label": "Depth (dark)",
+      "category": "depth",
+      "description": "Dual-vignette on a near-black base -- dark blue-gray at top, deep indigo at bottom, fixed with fine noise. Inspired by the Codrops OnScrollTextHighlight demo.",
+      "base": {
+        "type": "gradient",
+        "value": "linear-gradient(180deg, #0d0f1e 0%, #0c0a20 100%)"
+      },
+      "attachment": "fixed",
+      "layers": [
+        {
+          "cx": 50,
+          "cy": 0,
+          "rx": 1400,
+          "ry": 800,
+          "color": "var(--color-accent-900)",
+          "opacity": 95,
+          "fade": 90
+        },
+        {
+          "cx": 50,
+          "cy": 100,
+          "rx": 1600,
+          "ry": 900,
+          "color": "var(--color-secondary-950)",
+          "opacity": 95,
+          "fade": 85
+        }
+      ],
+      "noise": {
+        "enabled": true,
+        "opacity": 6,
+        "freq": 0.65
+      }
+    },
+    {
+      "name": "depth-scylla",
+      "label": "Depth (scylla)",
+      "category": "depth",
+      "description": "Dual-vignette for the scylla theme -- deep teal vignette at top, dark navy-indigo at bottom, underwater cinematic feel.",
+      "base": {
+        "type": "gradient",
+        "value": "linear-gradient(180deg, #0a1520 0%, #0d0e2a 100%)"
+      },
+      "attachment": "fixed",
+      "layers": [
+        {
+          "cx": 50,
+          "cy": 0,
+          "rx": 1400,
+          "ry": 800,
+          "color": "var(--color-info-700)",
+          "opacity": 40,
+          "fade": 85
+        },
+        {
+          "cx": 50,
+          "cy": 100,
+          "rx": 1600,
+          "ry": 900,
+          "color": "var(--color-gray-950)",
+          "opacity": 77,
+          "fade": 80
+        }
+      ],
+      "noise": {
+        "enabled": true,
+        "opacity": 6,
+        "freq": 0.65
+      }
+    }
+  ],
+  "assignments": {
+    "light": {
+      "depth": "depth-light"
+    },
+    "dark": {
+      "depth": "depth-dark"
+    },
+    "scylla": {
+      "depth": "depth-scylla"
+    }
+  },
+  "atmo": {
+    "noise": 0.04,
+    "radius": 0.65,
+    "radiusRatio": 0.78,
+    "strength": 0.9,
+    "themes": {
+      "light": {
+        "bg": "var(--color-accent-50)",
+        "blob1": "var(--color-gray-50)",
+        "blob2": "var(--color-info-50)"
+      },
+      "dark": {
+        "bg": "var(--color-gray-950)",
+        "blob1": "var(--color-accent-900)",
+        "blob2": "var(--color-info-900)"
+      },
+      "scylla": {
+        "bg": "var(--color-gray-950)",
+        "blob1": "var(--color-info-900)",
+        "blob2": "var(--color-accent-700)"
+      }
+    }
+  }
+}

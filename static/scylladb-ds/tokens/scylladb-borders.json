@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "radius": [
+    {
+      "name": "none",
+      "value": 0,
+      "description": "No rounding"
+    },
+    {
+      "name": "sm",
+      "value": 3,
+      "description": "Inputs, buttons, chips, tags"
+    },
+    {
+      "name": "md",
+      "value": 5,
+      "description": "Cards, sections, modals, code blocks"
+    },
+    {
+      "name": "lg",
+      "value": 7,
+      "description": "Control panels, large containers"
+    },
+    {
+      "name": "xl",
+      "value": 11,
+      "description": "Hero sections, large cards"
+    },
+    {
+      "name": "2xl",
+      "value": 17,
+      "description": "Pill shapes, promo elements"
+    },
+    {
+      "name": "full",
+      "value": 9999,
+      "description": "Circles, fully rounded"
+    }
+  ],
+  "width": [
+    {
+      "name": "none",
+      "value": 0,
+      "description": "No border"
+    },
+    {
+      "name": "",
+      "value": 1,
+      "hidpiValue": 1.5,
+      "description": "Default border — most UI elements"
+    },
+    {
+      "name": "thick",
+      "value": 2,
+      "hidpiValue": 3,
+      "description": "Heavy emphasis, active states"
+    }
+  ],
+  "hidpi": {
+    "query": "(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)",
+    "description": "At 1.5×+ density, CSS 1px renders sub-pixel thin. Bump widths for visual consistency."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "Mobile-first responsive breakpoints. Used as SCSS variables ($screen-*) in @media queries. CSS custom properties are also generated for JS access and documentation.",
+  "breakpoints": [
+    { "name": "xs",  "width": 480,  "label": "Phone landscape",    "description": "Small phones in landscape, large phones in portrait" },
+    { "name": "sm",  "width": 768,  "label": "Tablet portrait",    "description": "Tablets in portrait, sidebar collapses to icon rail" },
+    { "name": "md",  "width": 992,  "label": "Tablet landscape",   "description": "Tablets in landscape, two-column layouts begin" },
+    { "name": "lg",  "width": 1200, "label": "Desktop",            "description": "Standard desktop, full sidebar visible" },
+    { "name": "xl",  "width": 1400, "label": "Large desktop",      "description": "Wide monitors, three-column layouts available" },
+    { "name": "xxl", "width": 1800, "label": "Ultra-wide",         "description": "Ultra-wide monitors, max content width applies" }
+  ]
+}

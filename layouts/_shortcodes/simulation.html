@@ -1,0 +1,13 @@
+{{- /* A simulation from static/demos/<name>/, in a same-origin iframe.
+
+       Sphinx inlined each simulation into a shadow root, which meant scoping
+       its CSS at build time and proxying `document` for its scripts. An
+       iframe isolates both for free. assets/js/docs.js keeps the frame's
+       data-theme in step with the page and sizes it to its content. */ -}}
+{{- $name := .Get "name" | default (.Get 0) -}}
+{{- $path := printf "static/demos/%s/index.html" $name -}}
+{{- if not (fileExists $path) }}{{ errorf "simulation %q: no %s" $name $path }}{{ end -}}
+<div class="section section--outline p-0 overflow-hidden docs-sim">
+  <iframe src="/demos/{{ $name }}/index.html" title="{{ .Page.Title }} simulation" data-simulation loading="lazy"></iframe>
+</div>
+<p class="type-small mt-2xs"><a href="/demos/{{ $name }}/index.html" target="_blank" rel="noopener">Open full screen <span class="icon-external-link" aria-hidden="true"></span></a></p>

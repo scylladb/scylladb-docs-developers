@@ -1,0 +1,52 @@
+// ══════════════════════════════════════════════════════════
+// BREADCRUMBS — hierarchical page-path trail
+// ──────────────────────────────────────────────────────────
+// WAI-ARIA breadcrumb pattern: <nav class="breadcrumbs"
+// aria-label="Breadcrumb"> wrapping an <ol>; every crumb before the
+// last is a link, the current page is a <span aria-current="page">.
+// The separator is CSS-generated (li + li::before) so the markup
+// stays a clean list. Promoted from ScyllaDB University's uni-crumbs.
+// ══════════════════════════════════════════════════════════
+
+.breadcrumbs {
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacer-3xs) var(--spacer-2xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacer-2xs);
+    margin-bottom: 0; // crumbs space via the ol gap, not the base content rhythm
+  }
+
+  li + li::before {
+    content: '/';
+    color: var(--text-disabled);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--motion-duration-fast) var(--motion-ease);
+
+    &:hover {
+      color: var(--text-link-hover);
+      text-decoration: underline;
+    }
+  }
+
+  [aria-current='page'] {
+    color: var(--text-emphasis);
+    font-weight: 600;
+  }
+}

@@ -1,0 +1,61 @@
+// ══════════════════════════════════════════════════════════
+// BADGES — tiny NON-interactive status / kind / count labels
+// ──────────────────────────────────────────────────────────
+// The label family taxonomy (see the Badges, Tags & Chips page):
+//   .badge  status, kind or count METADATA — never clickable, never a control.
+//           Unit kinds (reading / lab / quiz), "new", "todo", counts.
+//   .tag    content CLASSIFICATION (topics, versions) — static or a plain link.
+//   .chip   the INTERACTIVE one — filters, selections, input tokens
+//           (selected state, close button). See _chips.scss.
+//
+// Tints (soft fill + same-hue text, all theme-aware):
+//   semantic status  .badge--success / --info / --warning / --error
+//                    (via --status-* — reserve for real state, not decoration)
+//   category accents .badge--teal / --indigo / --purple / --magenta
+//                    (via the qualitative --category-* pairs — kinds, tracks)
+//   default          neutral (bg-muted + muted text)
+//
+// Flavor:
+//   .badge--upper    micro kind-label: mono, uppercase (overline tokens),
+//                    squarer corners — absorbs University's
+//                    uni-course-unit__kind (reading / lab / quiz pills).
+// ══════════════════════════════════════════════════════════
+
+// The upper micro-label look IS the default badge: mono + overline type
+// tokens + squarer radius. (The old rounded sentence-case pill read almost
+// identically to a .chip — no point duplicating it.)
+.badge {
+  --badge-bg: var(--bg-muted);
+  --badge-fg: var(--text-muted);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; // stretched badges (grid/flex tracks) keep the label centered
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  background: var(--badge-bg);
+  color: var(--badge-fg);
+  font-family: var(--font-mono);
+  font-size: var(--type-overline-size);
+  font-weight: 600;
+  line-height: var(--type-overline-line-height);
+  letter-spacing: var(--type-overline-letter-spacing);
+  text-transform: var(--type-overline-text-transform);
+}
+
+// ── Semantic status tints (theme-aware --status-*) ────────
+.badge--success { --badge-bg: var(--status-success-bg); --badge-fg: var(--status-success); }
+.badge--info    { --badge-bg: var(--status-info-bg);    --badge-fg: var(--status-info); }
+.badge--warning { --badge-bg: var(--status-warning-bg); --badge-fg: var(--status-warning); }
+.badge--error   { --badge-bg: var(--status-error-bg);   --badge-fg: var(--status-error); }
+
+// ── Category accents (qualitative --category-* pairs) ─────
+.badge--teal    { --badge-bg: var(--category-teal-bg);    --badge-fg: var(--category-teal); }
+.badge--indigo  { --badge-bg: var(--category-indigo-bg);  --badge-fg: var(--category-indigo); }
+.badge--purple  { --badge-bg: var(--category-purple-bg);  --badge-fg: var(--category-purple); }
+.badge--magenta { --badge-bg: var(--category-magenta-bg); --badge-fg: var(--category-magenta); }
+
+// .badge--upper is a DEPRECATED no-op alias — its look became the .badge
+// default (v0.5.54). Kept only so existing markup keeps rendering; drop it.

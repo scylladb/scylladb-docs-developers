@@ -1,0 +1,226 @@
+// ── Date Picker (single + range) ──
+// Date pickers ported/generalized from ScyllaDB Cloud's usage/billing selector.
+// Built on `react-day-picker` (v10): the DS supplies the *theming* (mapping the
+// library's `--rdp-*` custom properties + `.rdp-*` classes onto DS tokens) and
+// the *chrome* (trigger field, popover, presets rail, footer). The calendar
+// geometry and selection logic come from the library.
+//
+// Two variants share one base popover (`.drp`):
+//   • .date-range-picker — presets rail + two-month range calendar + from/to footer
+//   • .date-picker        — single calendar (+ an optional footer)
+//
+// Consumers must load the library's base stylesheet FIRST, then this bundle:
+//   import 'react-day-picker/style.css';   // base geometry
+//   import 'scylladb-ds.css';              // DS theming (this file) wins on specificity
+//
+// Anatomy:
+//   .form-field.drp-anchor         a .form-field wrapper (label context) around the trigger
+//   .drp-trigger + .form-label     the field button + its always-floating label
+//   .dropdown.drp                  the floating popover surface (shared base)
+//     + .date-range-picker | .date-picker   variant marker (layout)
+//   .drp-presets > .dropdown-item  quick-select rail (range; reuses .dropdown-item)
+//   .drp-body                      calendar (+ footer) column
+//     .drp-cal                     padding wrapper around <DayPicker>
+//     .drp-footer                  inputs · actions · error
+//       .drp-dates / .drp-sep      the date field(s) + the en-dash
+//       .drp-actions               the button pair
+//       .drp-error                 validation message row (reserves height)
+
+@use 'mixins' as *;
+
+// ── Trigger field ── a button that reads as a DS .form-field: the shared filled
+// surface + .form-input geometry (tall top padding for the floating label), with
+// the calendar glyph trailing like a select's arrow.
+.drp-trigger {
+  @include field-surface;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-2xs);
+  width: 100%;
+  min-width: 220px;
+  padding: 22px var(--spacer-xs) var(--spacer-2xs);
+  font-size: var(--type-input-value-size);
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible { @include field-focus-ring; }
+
+  // Narrower trigger for the single-date variant (a short value).
+  &--sm { min-width: 160px; }
+
+  .drp-trigger-icon { color: var(--text-muted); flex-shrink: 0; }
+  .drp-trigger-value {
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .drp-trigger-value--placeholder { color: var(--input-placeholder); }
+}
+
+// The label always floats (like a <select>, which always has a value), so the
+// trigger reads as a filled .form-field. Reuses the global .form-label.
+.drp-trigger + .form-label {
+  top: 8px;
+  transform: translateY(0);
+  font-size: var(--type-input-label-size);
+  font-weight: var(--type-input-label-weight);
+  font-variation-settings: var(--type-input-label-fvs);
+  color: var(--text-muted);
+}
+
+// The anchor is a .form-field wrapper: it already provides the relative position
+// + floating-label context and, like every .form-field (Input/Select), fills its
+// container. So no width/display override here — the picker matches sibling
+// fields. Place pickers in a grid/flex row to size them side by side; the
+// .drp-trigger min-width keeps them usable in a narrow column.
+
+// ── Popover base ── composes .dropdown (surface bg/border/radius/elevation) but
+// floats absolutely below the trigger (anchored by .drp-anchor's relative
+// position) and lays its content out as a row, dropping the menu's padding.
+.drp {
+  position: absolute;
+  top: calc(100% + var(--spacer-3xs));
+  left: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  padding: 0;
+  overflow: visible;
+  width: max-content;
+  max-width: min(96vw, 860px);
+}
+
+// Right-anchored variant for triggers near the viewport's right edge.
+.drp--end { left: auto; right: 0; }
+
+// ── Presets rail ── (range)
+.drp-presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-2xs);
+  border-right: var(--border-w) solid var(--border-color);
+}
+
+// Presets are canonical DS menu rows — reuse .dropdown-item; the rail only adds
+// a rounded hit area + no-wrap labels.
+.drp-presets .dropdown-item {
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+// ── Calendar + footer column ──
+.drp-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.drp-cal { padding: var(--spacer-2xs) var(--spacer-sm); overflow-x: auto; }
+
+// Keep multi-month calendars side by side in one row (library defaults to wrap).
+.drp .rdp-months { flex-wrap: nowrap; }
+
+// ── react-day-picker theming ──
+// Scoped under .drp so we only touch our own calendars, and given two-class
+// specificity so these win over the library's own `.rdp-root` defaults
+// regardless of stylesheet order.
+.drp .rdp-root {
+  --rdp-accent-color: var(--color-primary-600);
+  --rdp-accent-background-color: var(--color-secondary-100);
+  --rdp-range_middle-background-color: var(--color-secondary-100);
+  --rdp-range_middle-color: var(--text-color);
+  --rdp-range_start-color: var(--text-on-primary);
+  --rdp-range_end-color: var(--text-on-primary);
+  --rdp-today-color: var(--color-primary-600);
+
+  --rdp-day-height: 2rem;
+  --rdp-day-width: 2rem;
+  --rdp-day_button-width: 1.75rem;
+  --rdp-day_button-height: 1.75rem;
+  --rdp-day_button-border-radius: var(--radius-full);
+  --rdp-selected-border: var(--border-w) solid var(--rdp-accent-color);
+
+  --rdp-months-gap: var(--spacer-sm);
+  --rdp-nav-height: 2.25rem;
+  --rdp-nav_button-width: 1.75rem;
+  --rdp-nav_button-height: 1.75rem;
+
+  font-family: var(--font-family);
+  font-size: var(--type-body-small-size);
+  color: var(--text-color);
+}
+
+// Month title → compact DS label (library default is oversized `large; bold`).
+.drp .rdp-month_caption {
+  font-size: var(--type-body-size);
+  font-weight: 600;
+  color: var(--text-emphasis);
+}
+
+// Nav arrows read as ghost icon buttons; chevron tints with muted text.
+.drp .rdp-chevron { fill: var(--text-muted); }
+.drp .rdp-button_next,
+.drp .rdp-button_previous {
+  border-radius: var(--radius-sm);
+  &:hover { background: var(--bg-muted); }
+}
+
+.drp .rdp-weekday { color: var(--text-muted); }
+
+// Breathing room around every grid cell (weekday headers + day cells).
+.drp th,
+.drp td { padding: var(--spacer-3xs); }
+
+// The selected day keeps the bold library treatment but at the dense size.
+.drp .rdp-selected { font-size: inherit; }
+
+// Unify the selected day across BOTH pickers: a filled accent circle with
+// on-primary text — the same treatment the range endpoints already get — so a
+// single selected day matches a range endpoint. The range MIDDLE is excluded so
+// it keeps its subtle secondary tint bar.
+.drp .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+  background-color: var(--rdp-accent-color);
+  color: var(--text-on-primary);
+}
+
+// ── Footer ──
+.drp-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  border-top: var(--border-w) solid var(--border-color);
+}
+
+.drp-dates {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+}
+
+.drp-dates .form-input { width: 130px; text-align: center; }
+.drp-sep { color: var(--text-muted); }
+
+.drp-actions { display: flex; gap: var(--spacer-2xs); }
+
+.drp-error {
+  flex-basis: 100%;
+  min-height: 1.25rem;
+  font-size: var(--type-body-small-size);
+  color: var(--status-error);
+}
+
+// ── Responsive ── stack the presets rail on top on narrow screens.
+@media (max-width: 640px) {
+  .drp { flex-direction: column; }
+  .drp-presets {
+    flex-direction: row;
+    flex-wrap: wrap;
+    border-right: none;
+    border-bottom: var(--border-w) solid var(--border-color);
+  }
+}

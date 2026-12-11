@@ -1,0 +1,76 @@
+// ══════════════════════════════════════════════════════════
+// ScyllaDB Design System — shareable bundle entry
+// Compiles only the reusable layer (tokens + elements + components +
+// utilities + icon font). Excludes this editor app's shell, pages,
+// editors, sidebar, etc. Build with: node build-ds.js
+// ══════════════════════════════════════════════════════════
+
+// ── Tokens (generated from JSON) ──
+@use 'colors';        // --color-* palette
+@use 'semantic';      // theme tokens (--text-color, --bg-*, …) per [data-theme]
+@use 'borders';       // --radius-*, --border-w
+@use 'spacing';       // --spacer-*
+@use 'elevation';     // --shadow-* scale + .shadow-* (surface re-anchored)
+@use 'backgrounds';   // .bg-* presets + --page-bg per theme + .bg-page-themed
+@use 'gradients';     // --gradient-* tokens + .gradient-* (brand gradients)
+@use 'tokens';        // misc tokens
+
+// ── Element + component styles ──
+@use 'base';          // DS element styles (code, table, hr, info-box, …)
+@use 'scrollbar';     // global custom scrollbar (WebKit + Firefox), token-driven
+@use 'buttons';
+@use 'inputs';
+@use 'choice';
+@use 'alerts';
+@use 'tooltip';
+@use 'cards';
+@use 'cover';         // media cover area for cards
+@use 'covers';        // animated aurora presets (.cover-aurora-*)
+@use 'section';       // .surface/.card/.section + surface variable overrides
+@use 'backdrop';      // decorative section background art (.backdrop + presets)
+@use 'footer';        // brand footer
+@use 'code';
+@use 'table-list';
+@use 'styled-list';
+@use 'tree';          // folder/structure tree (menus, file trees, project structure)
+@use 'slider';
+@use 'tabs';
+@use 'tags';          // content classification labels (static / plain link)
+@use 'chips';         // Material-style chips (icon + close + selected) — the interactive labels
+@use 'badges';        // tiny non-interactive status/kind/count labels
+@use 'stats';         // "at a glance" metric strip
+@use 'dropdown';      // surface popover base (.dropdown) + appear animation
+@use 'modal';         // standard centered dialog (.modal / .modal-backdrop)
+@use 'collapsible';   // <details>-based disclosure & accordion
+@use 'date-picker';   // range date picker theming (react-day-picker + .drp-* chrome)
+@use 'progress';      // spinners + progress (loader kit)
+@use 'empty-state';   // centered "nothing here" pattern (mascot + message + quiet action)
+@use 'breadcrumbs';   // page-path trail (.breadcrumbs — nav > ol > li)
+@use 'hero';          // marketing banner block (.hero + --brand/--cover/--aurora)
+@use 'theme-switcher'; // .theme-toggle (light↔dark) + .appearance menu
+@use 'pagination';    // Merge Queue: pager for tables/lists (.pagination-*)
+@use 'toast';         // Merge Queue: notification stack (.toast-stack / .toast)
+@use 'segmented';     // Merge Queue: segmented control (.segmented)
+@use 'avatar';        // Merge Queue: avatar (.avatar / .avatar-group)
+@use 'topnav';        // horizontal nav (.tn-*) — composes with .dropdown
+@use 'sidebar';       // vertical app nav (.sidebar / .sb-*) — dark navigation rail
+@use 'toc';           // "On this page" right-rail TOC + scrollspy (.toc / .toc-*)
+@use 'data-table';    // sortable table + per-column filter menus (.data-table / .col-select* / .csd-*)
+@use 'search';        // global search (.gs-*) + AI chat modal (.aic-*)
+@use 'graph';         // topology/graph kit (.graph-* — Cluster/DC/Node/edges/PSC)
+@use 'charts';        // chart layout scaffolding (.chart-grid / .chart-container) — canvas charts themed in JS via dsChart()
+
+// ── Icons ──
+@use 'iconfont';      // @font-face + .icon-* glyphs
+@use 'icon-svg';      // mask-image fallbacks for feather names
+@use 'mascot';        // surface-aware .icon-scylla glyph (after iconfont)
+
+// ── Layout & utilities ──
+@use 'layouts';       // content scaffolds (.l-container / .l-grid / .l-span-*)
+@use 'layout';        // app shell scaffold (.app-shell / .app-side / .app-content / .topbar / .main); the Agora-app */body/#root globals live in app-only _app.scss
+@use 'layout-templates'; // full-page template helpers (.lt-app / .lt-grid12 / .lt-app-chart)
+@use 'page-header';   // content-level bar: .page-header / .filter-bar (+ .actions-bar in layout)
+@use 'typography';  // --type-* tokens + .type-* classes — AFTER components on purpose:
+                      // a composed .type-* utility must beat a component's own type (e.g.
+                      // .btn.type-mono). Tokens are custom properties, so late declaration is safe.
+@use 'utilities';     // spacing + text-color helpers

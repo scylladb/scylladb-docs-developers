@@ -1,0 +1,125 @@
+name: Build + deploy
+
+# Every merge to main goes to staging, then to production. Same shape as
+# scylladb-site-university.
+#
+#   pull_request to main → build + checks only, no secrets; preview-deploy.yml
+#                          deploys it and posts a sticky comment with the URL
+#   push to main         → staging (developers.scylladb.dev),
+#                          then production (developers.scylladb.com) once
+#                          someone approves it on the run page
+#   workflow_dispatch    → one environment at a given commit on main. Leave
+#                          `sha` empty for main's head; give an older one to
+#                          roll back. Production still needs the approval.
+#
+# Secrets (on the staging and production environments):
+#   CLOUDFLARE_API_TOKEN     # Cloudflare Pages: Edit only
+#   CLOUDFLARE_ACCOUNT_ID
+#
+# Environments: staging and production both allow main only; production has
+# a required reviewer, which is the approval click.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: Target environment
+        type: choice
+        options: [staging, production]
+        default: staging
+      sha:
+        description: Commit on main to deploy (full hash). Empty = main's head.
+        type: string
+        default: ""
+
+permissions: {}     # default-deny; each job opts into what it actually needs
+
+env:
+  HUGO_VERSION: 0.161.1
+  # SHA-256 of hugo_extended_<HUGO_VERSION>_linux-amd64.deb. Bump together
+  # with HUGO_VERSION (see .github/actions/install-hugo for how to refresh).
+  # Also pinned in deploy-env.yml (a reusable workflow can't pass env down).
+  HUGO_SHA256: c89632f5bd7727746df2560313dc5dbeebef0a8823566c6479dbdd3c4f06aad9
+
+jobs:
+  preview:
+    # Builds the PR's site and nothing else. This job runs the PR branch's own
+    # code and workflow file, so it gets no environment and no secrets.
+    # preview-deploy.yml picks the build up from a workflow_run, which always
+    # runs main's copy of that file, and deploys it.
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    concurrency:
+      group: preview-pr-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0      # enableGitInfo: "Last updated" dates
+          persist-credentials: false
+      - name: Install Hugo
+        uses: ./.github/actions/install-hugo
+        with:
+          version: ${{ env.HUGO_VERSION }}
+          sha256: ${{ env.HUGO_SHA256 }}
+      - name: Build site (relative baseURL; the preview hostname is dynamic)
+        env:
+          HUGO_ENVIRONMENT: production
+          HUGO_ENV: production
+        # --panicOnWarning: a broken internal link (render-link.html warns) or a
+        # nav entry with no page fails the PR instead of shipping.
+        run: hugo --gc --minify --panicOnWarning --baseURL /
+      - name: Check redirects point at real pages
+        run: ./scripts/check-redirects.sh public
+      - name: Block search-engine indexing on preview deploys
+        # APPENDS: Hugo generated _headers (layouts/home.headers) with the
+        # security headers, so overwriting would drop them on previews.
+        run: |
+          printf '\n/*\n  X-Robots-Tag: noindex, nofollow, noarchive\n' >> public/_headers
+          printf 'User-agent: *\nDisallow: /\n' > public/robots.txt
+      - name: Upload the built site for preview-deploy.yml
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: preview-site
+          path: public/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 3
+
+  staging:
+    if: github.event_name == 'push' || inputs.env == 'staging'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-env.yml
+    with:
+      environment: staging
+      sha: ${{ inputs.sha || github.sha }}
+      base_url: https://developers.scylladb.dev/
+      pages_project: scylladb-developers-staging
+      noindex: true
+    secrets: inherit
+
+  production:
+    # After staging on a push; on its own for a production dispatch.
+    needs: staging
+    if: >-
+      !cancelled() && (
+        (github.event_name == 'push' && needs.staging.result == 'success') ||
+        inputs.env == 'production'
+      )
+    permissions:
+      contents: read
+    uses: ./.github/workflows/deploy-env.yml
+    with:
+      environment: production
+      sha: ${{ inputs.sha || github.sha }}
+      base_url: https://developers.scylladb.com/
+      pages_project: scylladb-developers-prod
+      third_party: true
+    secrets: inherit

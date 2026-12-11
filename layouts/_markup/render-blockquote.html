@@ -1,0 +1,22 @@
+{{- /* GitHub-style alerts (> [!NOTE], [!TIP], [!WARNING], [!CAUTION],
+       [!IMPORTANT]) render as DS .alert; plain quotes stay blockquotes. */ -}}
+{{- if eq .Type "alert" -}}
+  {{- $t := lower .AlertType -}}
+  {{- $map := dict
+      "note"      (dict "cls" "alert--primary" "icon" "icon-info"          "label" "Note")
+      "tip"       (dict "cls" "alert--success" "icon" "icon-lightning"     "label" "Tip")
+      "important" (dict "cls" "alert--info"    "icon" "icon-info"          "label" "Important")
+      "warning"   (dict "cls" "alert--warning" "icon" "icon-warning-outline" "label" "Warning")
+      "caution"   (dict "cls" "alert--error"   "icon" "icon-error-outline"  "label" "Caution")
+  -}}
+  {{- $a := index $map $t | default (index $map "note") -}}
+  <div class="alert {{ $a.cls }} docs-alert" role="note">
+    <span class="alert-icon {{ $a.icon }}" aria-hidden="true"></span>
+    <div class="alert-body">
+      <div class="alert-title">{{ with .AlertTitle }}{{ . }}{{ else }}{{ $a.label }}{{ end }}</div>
+      {{ .Text }}
+    </div>
+  </div>
+{{- else -}}
+  <blockquote>{{ .Text }}</blockquote>
+{{- end -}}

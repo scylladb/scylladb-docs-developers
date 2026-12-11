@@ -1,0 +1,293 @@
+// ══════════════════════════════════════════════════════════
+// TOP NAVIGATION (showcase component — app only)
+// Horizontal nav modeled on the website's .hextra-nav-container, built from DS
+// tokens/components so it adapts to the active theme (light/dark/scylla).
+// ══════════════════════════════════════════════════════════
+
+// Full-bleed bar: the nav is an edge-to-edge fill (the inner .tn-bar centers
+// content to --layout-max-width), so no frame/radius — just a bottom hairline.
+.tn {
+  position: relative;
+  background: var(--topnav-bg);
+  border-bottom: var(--border-w) solid var(--topnav-border);
+  box-shadow: var(--shadow-1);
+}
+
+// Opt-in sticky bar — pins to the top of the viewport on scroll. Kept off the
+// base .tn so the showcase "Live preview" (a .tn embedded inside a card) doesn't
+// escape its container; real pages / demos add .tn--sticky on the top-level nav.
+.tn--sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-chrome); // app chrome layer (above page content)
+}
+
+.tn-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-sm);
+  height: 64px;
+  max-width: var(--layout-max-width); // unified with .l-container (rest of the site)
+  margin: 0 auto;
+  padding: 0 var(--layout-gutter);
+}
+
+// ── Brand ──
+.tn-brand {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: var(--spacer-xs);
+  text-decoration: none;
+}
+
+.tn-brand-mark {
+  display: block;
+  width: 150px;
+  height: 37px;
+  // Per-theme logo from the --logo-topnav token (Theme editor → Logo picker).
+  background: var(--logo-topnav) no-repeat left center;
+  background-size: contain;
+}
+
+// ── Items (desktop) ──
+.tn-items {
+  display: flex;
+  // Stretch the container AND the items to the full bar height — no dead strip
+  // under the triggers, so a hover-open item survives the pointer travelling
+  // down to its panel (see the .tn-panel::before bridge). Triggers stay
+  // vertically centered by the .tn-item's own align-items: center.
+  align-items: stretch;
+  align-self: stretch;
+  gap: var(--spacer-3xs);
+}
+
+.tn-item { display: inline-flex; align-items: center; position: relative; }
+// Mega items anchor their panel to the whole bar (.tn), not the trigger,
+// so the wide panel stays centered and never overflows the viewport edge.
+.tn-item--mega { position: static; }
+
+.tn-link,
+.tn-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-2xs) var(--spacer-xs);
+  border-radius: var(--radius-sm);
+  color: var(--topnav-text);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  transition: color var(--motion-duration-fast), background var(--motion-duration-fast);
+
+  &:hover { color: var(--topnav-text-hover); background: var(--topnav-hover-bg); }
+}
+
+.tn-chevron { transition: transform var(--motion-duration-fast); }
+.tn-open > .tn-trigger { color: var(--topnav-text-hover); background: var(--topnav-hover-bg); }
+.tn-open .tn-chevron { transform: rotate(180deg); }
+
+// ── Panels (extend the base .dropdown surface; add only nav-specific bits) ──
+.tn-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: var(--z-dropdown);
+  border-top: 3px solid var(--color-primary-500); // accent edge
+  padding: var(--spacer-sm);                        // override base vertical-only padding
+
+  // Invisible hover bridge over the 6px offset (+ the .tn border for mega panels,
+  // which anchor to .tn): the pseudo-element is part of the panel, so the pointer
+  // crossing the gap stays inside the .tn-item subtree and mouseleave never fires.
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: 12px; // ≥ the 6px offset + 3px accent border + the .tn border (mega)
+  }
+}
+
+.tn-dropdown {
+  left: 0;
+  min-width: 300px;
+
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; li { margin: 0; } }
+}
+
+// Mega — centered under the whole bar (offset parent is .tn)
+.tn-mega {
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 240px repeat(3, minmax(170px, 1fr)) 220px;
+  gap: var(--spacer-base);
+  width: min(92vw, 1120px);
+
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--spacer-3xs); li { margin: 0; } }
+}
+
+.tn-mega-heading {
+  margin-bottom: var(--spacer-2xs);
+  padding-bottom: var(--spacer-3xs);
+  border-bottom: var(--border-w) solid var(--border-faint);
+}
+
+.tn-mega-promo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+  justify-content: flex-end;
+  min-height: 180px;
+  padding: var(--spacer-sm);
+  border-radius: var(--radius-md);
+  background: var(--surface-dark-bg);
+  text-decoration: none;
+}
+.tn-mega-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--spacer-2xs);
+  color: var(--color-primary-400);
+}
+
+.tn-mega-cta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+  justify-content: center;
+  padding: var(--spacer-sm);
+  border-radius: var(--radius-md);
+  border: var(--border-w) solid var(--border-color);
+  background: var(--bg-surface-alt);
+}
+
+// Link row (mega columns + dropdown)
+.tn-link-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-color);
+  transition: background var(--motion-duration-fast);
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+.tn-link-icon { color: var(--color-primary-500); margin-top: 2px; flex-shrink: 0; }
+.tn-link-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+// ── Tools (search / theme / actions) ──
+.tn-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-xs);
+  margin-left: auto;
+}
+
+.tn-search { position: relative; display: inline-flex; align-items: center; }
+.tn-search-icon {
+  position: absolute;
+  left: var(--spacer-2xs);
+  z-index: 1;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.tn-search .form-input { padding-left: 28px; }
+
+.tn-actions { display: inline-flex; align-items: center; gap: var(--spacer-2xs); }
+
+// ── Account menu (signed-in user) ──
+// A .tn-item--dropdown living in .tn-tools: avatar-chip trigger + the standard
+// .dropdown panel with an id block on top. The consumer's auth JS mounts it,
+// fills the initials/name/email and drives open/close (tn-open) — the DS ships
+// the look only. Graduated from ScyllaDB University.
+.tn-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text, #fff);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.tn-account > .tn-dropdown {
+  left: auto;
+  right: 0;
+  // Size to the email up to a cap; overflow-wrap below only kicks in past it.
+  width: max-content;
+  min-width: 240px;
+  max-width: 320px;
+}
+
+// Who-am-I block at the top of the panel (name + email column).
+.tn-account-id {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--spacer-3xs) var(--spacer-sm);
+
+  .type-small { overflow-wrap: anywhere; }
+}
+
+// ── Hamburger + drawer (mobile) ──
+.tn-hamburger {
+  display: none;
+  margin-left: auto;
+  padding: var(--spacer-3xs);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-color);
+  cursor: pointer;
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+
+.tn-drawer {
+  border-top: var(--border-w) solid var(--border-color);
+  padding: var(--spacer-sm) var(--spacer-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-2xs);
+}
+.tn-drawer-group { display: flex; flex-direction: column; gap: 2px; padding-bottom: var(--spacer-2xs); }
+.tn-drawer-heading { margin-bottom: var(--spacer-3xs); }
+.tn-drawer-link {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  color: var(--text-color);
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+.tn-drawer-sub { padding-left: var(--spacer-sm); color: var(--text-muted); }
+.tn-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-xs);
+  padding-top: var(--spacer-2xs);
+  border-top: var(--border-w) solid var(--border-faint);
+}
+
+// ── Responsive ──
+@media (max-width: 1024px) {
+  .tn-items, .tn-tools { display: none; }
+  .tn-hamburger { display: inline-flex; }
+}
+@media (max-width: 720px) {
+  .tn-mega { grid-template-columns: 1fr; width: min(92vw, 380px); }
+}

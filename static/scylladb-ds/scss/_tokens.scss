@@ -1,0 +1,86 @@
+:root {
+  // Let height/width keyword values (auto, min-content, …) be animated, so
+  // components like .collapsible can tween from a fixed size to `auto`.
+  // Gracefully ignored where unsupported (the transition just snaps).
+  interpolate-size: allow-keywords;
+
+  // ── Layout ──
+  // Content scaffolding shared by .page, the content stage, and the .l-* layout
+  // primitives (see _layouts.scss). The 12-col grids hardcode the column count
+  // (CSS repeat() can't take a custom property).
+  --layout-max-width: 1600px;            // centered/left content cap
+  --layout-gutter: var(--spacer-md);     // min side gutter / padding
+  --layout-col-gap: var(--spacer-base);  // gap between grid columns
+
+  --sidebar-width: 260px;
+  // Drag-resize bounds for the .app-side-resizer handle + collapsed icon-rail
+  // width. The resize behavior JS (get-component sidebar) reads min/max from
+  // these; --sidebar-width-collapsed matches the flyout rail (--sb-rail-width).
+  --sidebar-width-min: 200px;
+  --sidebar-width-max: 420px;
+  --sidebar-width-collapsed: 56px;
+  // Fixed app-chrome height: .topbar and .sidebar-logo use it directly, and
+  // sticky in-page elements (e.g. .pg-preview-row) offset by it so they stick
+  // below the topbar instead of sliding under it.
+  --topbar-h: 64px;
+
+  // ── Motion ──
+  // Shared timing for UI transitions/animations. (Section to be expanded.)
+  --motion-duration-fast: 140ms;
+  --motion-duration-base: 220ms;
+  --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  // Overshoot / bounce easing — the curve passes 1 and settles back, giving a
+  // playful "pop" on entrance. Reserve it for celebratory/attention moments
+  // (completion overlays, achievement toasts), not routine UI feedback.
+  --motion-ease-bounce: cubic-bezier(0.2, 0.9, 0.3, 1.25);
+
+  // ── Scrim ──
+  // Dimmed overlay behind modals / drawers / off-canvas panels. One token so
+  // every dimmer matches (modals, the app-side drawer scrim, image lightboxes).
+  --scrim: color-mix(in srgb, var(--color-black) 55%, transparent);
+
+  // ── Z-index scale (Bootstrap-style) ──
+  // Always use these instead of literal z-index values, so the stacking order
+  // stays auditable in one place. Low-to-high:
+  --z-raised: 10;            // in-page sticky elements (editor preview rows, …)
+  --z-dropdown: 1000;        // dropdowns, popovers anchored to a control, search results
+  --z-sticky: 1020;          // sticky section chrome inside content
+  --z-chrome: 1030;          // app chrome: topbar, sidebar, app footer
+  --z-modal-backdrop: 1040;  // dimmed backdrop behind modals
+  --z-modal: 1050;           // modals / fullscreen overlays
+  --z-popover: 1070;         // detached popovers (above modals)
+  --z-tooltip: 1080;         // tooltips / hover hints
+  --z-toast: 1090;           // toasts — always on top
+
+  // ── Graph / topology (diagram visual language) ──
+  // Symbols + connection lines for infrastructure topology (Cluster · DC · Node ·
+  // database) and network / Private Service Connect diagrams. An edge carries
+  // meaning on three axes: ROLE = colour, TIER = stroke width, NATURE = line
+  // style. Documented + assembled on the Iconography page.
+  --graph-node: var(--color-primary-500);            // node fill (ScyllaDB instance)
+  --graph-node-ring: var(--color-primary-200);       // shard-ring accent
+  --graph-db: var(--color-secondary-500);            // database / keyspace cylinder
+  --graph-cluster-border: var(--border-strong);      // cluster boundary (solid)
+  --graph-zone-border: var(--border-color);          // DC / network zone (dashed)
+  --graph-zone-bg: var(--bg-surface-alt);            // zone tint
+
+  // Edge ROLE → semantic palette
+  --graph-edge-gossip: var(--border-strong);         // node-to-node gossip (neutral mesh)
+  --graph-edge-replication: var(--color-primary-500);// data replication (brand)
+  --graph-edge-client: var(--color-info-500);        // client / app traffic
+  --graph-edge-crossdc: var(--color-secondary-500);  // cross-DC / WAN link
+  --graph-edge-private: var(--color-secondary-600);  // private link / PSC rail
+
+  // Edge TIER (stroke width) + NATURE (dash array)
+  --graph-w-thin: 1px;       // control / gossip
+  --graph-w-base: 1.5px;     // default / client
+  --graph-w-thick: 2.5px;    // bulk replication
+  --graph-dash-logical: 6 4; // logical / tunnel / overlay
+  --graph-dash-optional: 2 4;// optional / planned / intermittent
+
+  // Node STATE (health) — reuse the status tokens
+  --graph-state-healthy: var(--status-success);
+  --graph-state-degraded: var(--status-warning);
+  --graph-state-down: var(--status-error);
+  --graph-state-joining: var(--status-info);
+}

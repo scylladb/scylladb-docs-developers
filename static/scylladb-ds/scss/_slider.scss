@@ -1,0 +1,205 @@
+// ══════════════════════════════════════════════════════════
+// RANGE SLIDER — ported from calculator.scylladb.com
+// Thin track, pill thumb with scale animation
+// ══════════════════════════════════════════════════════════
+
+$_track-h: 3px;
+$_ease: cubic-bezier(.22, .61, .36, 1);
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: var(--spacer-md);
+  border-radius: var(--radius-sm);
+  padding: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+
+  &:hover {
+    &::-webkit-slider-thumb { transform: scale(1.2); }
+    &::-webkit-slider-runnable-track {
+      background: var(--color-secondary-200);
+      box-shadow: 0 0 0 1px var(--color-secondary-200);
+    }
+    &::-moz-range-thumb { transform: scale(1.2); }
+    &::-moz-range-track {
+      background: var(--color-secondary-200);
+      box-shadow: 0 0 0 1px var(--color-secondary-200);
+    }
+  }
+
+  &:active {
+    &::-webkit-slider-thumb { background: var(--color-secondary-400); }
+    &::-moz-range-thumb { background: var(--color-secondary-400); }
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+
+    &::-webkit-slider-thumb {
+      transform: scale(.61) !important;
+      background: var(--text-disabled);
+      cursor: not-allowed;
+    }
+    &::-webkit-slider-runnable-track {
+      background: var(--bg-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    &::-moz-range-thumb {
+      transform: scale(.61) !important;
+      background: var(--text-disabled);
+      cursor: not-allowed;
+    }
+    &::-moz-range-track {
+      background: var(--bg-muted);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+  }
+
+  &::-moz-focus-outer { border: 0; }
+
+  &::-webkit-slider-runnable-track {
+    background: var(--color-secondary-100);
+    height: $_track-h;
+    border-radius: $_track-h;
+    transition: all var(--motion-duration-base) $_ease;
+    cursor: pointer;
+  }
+
+  &::-moz-range-track {
+    background: var(--color-secondary-100);
+    height: $_track-h;
+    border-radius: $_track-h;
+    transition: all var(--motion-duration-base) $_ease;
+    cursor: pointer;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: var(--spacer-sm);
+    height: var(--spacer-sm);
+    margin-top: calc((#{$_track-h} - var(--spacer-sm)) * .5);
+    border-radius: var(--spacer-sm);
+    border: 0;
+    transform: scale(.61);
+    background: var(--color-secondary-600);
+    cursor: pointer;
+    transition: transform var(--motion-duration-base) $_ease;
+  }
+
+  &::-moz-range-thumb {
+    width: var(--spacer-sm);
+    height: var(--spacer-sm);
+    border-radius: var(--spacer-sm);
+    border: 0;
+    transform: scale(.61);
+    background: var(--color-secondary-600);
+    cursor: pointer;
+    transition: transform var(--motion-duration-base) $_ease;
+  }
+}
+
+// ── Vertical variant ──
+input[type="range"].range-vertical {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: var(--spacer-md);
+  height: 100px;
+
+  &::-webkit-slider-runnable-track { width: $_track-h; }
+  &::-moz-range-track { width: $_track-h; }
+
+  &::-webkit-slider-thumb {
+    margin-top: 0;
+    margin-left: calc((#{$_track-h} - var(--spacer-sm)) * .5);
+  }
+}
+
+// ── Demo page ──
+.slider-demo-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-xs);
+}
+
+.slider-demo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-sm);
+
+  input[type="range"] { flex: 1; min-width: 0; }
+}
+
+.slider-demo-label {
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  text-transform: var(--type-small-label-text-transform);
+  letter-spacing: var(--type-small-label-letter-spacing);
+  color: var(--text-muted);
+  min-width: 90px;
+  flex-shrink: 0;
+}
+
+.slider-demo-value {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  color: var(--text-color);
+  min-width: 50px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.slider-demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+}
+
+.slider-demo-field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.slider-demo-field-label {
+  font-size: var(--type-body-size);
+  font-weight: 600;
+  color: var(--text-emphasis);
+}
+
+.slider-demo-field-value {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  background: var(--color-secondary-50);
+  color: var(--color-secondary-700);
+  padding: 2px var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+}
+
+.slider-demo-field-range {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--type-small-label-size);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.slider-demo-vertical-row {
+  display: flex;
+  gap: var(--spacer-xs);
+  justify-content: center;
+}
+
+.slider-demo-vertical-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacer-3xs);
+
+  .slider-demo-label { min-width: 0; text-align: center; }
+  .slider-demo-value { min-width: 0; text-align: center; }
+}

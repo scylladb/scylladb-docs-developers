@@ -1,0 +1,53 @@
+{{- /* Third-party scripts, gated on params.thirdParty so local `hugo server`
+       runs, previews and staging stay clean. The production build turns them
+       on with HUGO_PARAMS_THIRDPARTY=true (.github/workflows/deploy.yml).
+
+       The order is the point, and this has to sit as high in <head> as it can:
+
+       1. Consent default — everything denied until the visitor says otherwise.
+          Same values the WordPress site uses.
+       2. Osano CMP — the consent manager behind the floating preferences
+         button. Deliberately not `defer`: it has to run before GTM so it can
+         gate what the container fires. Same property as www and the WordPress
+         site; to give University its own, change params.osanoSrc.
+       3. Google Tag Manager — University's own container (params.gtmId), not
+         www's. HubSpot tracking, GA and the ad pixels are all tags inside it.
+
+       ChiliPiper chat has its own switch (params.chiliPiper.enabled). It reads
+       window.ChiliChat.config before its module script runs. */ -}}
+{{- if site.Params.thirdParty -}}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'functionality_storage': 'denied',
+      'personalization_storage': 'denied',
+      'security_storage': 'denied',
+    });
+  </script>
+  <script src="{{ site.Params.osanoSrc }}"></script>
+  {{- with site.Params.gtmId }}
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer',{{ . }});</script>
+  {{- end }}
+  {{- if site.Params.chiliPiper.enabled }}
+  <script>
+    window.ChiliChat = {
+      config: {
+        workspaceId: {{ site.Params.chiliPiper.workspaceId }},
+        tenantId: {{ site.Params.chiliPiper.tenantId }},
+        chatUrl: {{ site.Params.chiliPiper.chatUrl }},
+        eventsHandler: function () {},
+      },
+    };
+  </script>
+  <script type="module" crossorigin="anonymous" src="{{ site.Params.chiliPiper.embedSrc }}" defer></script>
+  {{- end }}
+{{- end -}}

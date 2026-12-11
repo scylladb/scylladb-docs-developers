@@ -1,0 +1,7 @@
+{{- /* data/nav.yaml flattened in reading order: a slice of pages. */ -}}
+{{- $out := slice -}}
+{{- range . -}}
+  {{- with site.GetPage .page }}{{ $out = $out | append . }}{{ end -}}
+  {{- with .children }}{{ $out = $out | append (partial "docs/flat.html" .) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

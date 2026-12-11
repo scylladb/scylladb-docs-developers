@@ -1,0 +1,29 @@
+{{- /* Markdown tables ride the DS base table styles (th small-label band,
+       hairline rows) + .table-hover row highlight — no local CSS. */ -}}
+<table class="table-hover"
+  {{- range $k, $v := .Attributes }}
+    {{- if $v }} {{ printf " %s=%q" $k $v | safeHTMLAttr }}{{ end }}
+  {{- end }}>
+  <thead>
+    {{- range .THead }}
+    <tr>
+      {{- range . }}
+      <th {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>
+        {{- .Text -}}
+      </th>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range . }}
+      <td {{- with .Alignment }} style="text-align: {{ . }}"{{ end }}>
+        {{- .Text -}}
+      </td>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

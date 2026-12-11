@@ -1,0 +1,24 @@
+// ── Shared SCSS mixins ──
+// Reusable declaration bundles shared across component partials. Mixins only —
+// this file emits no CSS on its own; it's pulled in via `@use 'mixins' as *`.
+
+// The "filled field" surface: the inset-shadow control look shared by text
+// inputs / selects (.form-input) and field-shaped triggers (.drp-trigger).
+// Callers add their own sizing / padding / typography, and apply
+// `@include field-focus-ring` under their focus selector (`:focus` for real
+// inputs, `:focus-visible` for button triggers).
+@mixin field-surface {
+  background: var(--input-bg);
+  border: none;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-inset);
+  font-family: var(--font-family);
+  color: var(--input-text);
+  outline: none;
+  transition: box-shadow 150ms ease;
+}
+
+// The focus ring for a filled field: a 2px --border-focus ring over the inset.
+@mixin field-focus-ring {
+  box-shadow: 0 0 0 2px var(--border-focus), var(--shadow-inset);
+}

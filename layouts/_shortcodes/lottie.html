@@ -1,0 +1,7 @@
+{{- /* Lottie animation (dotlottie web component), decorative. Param: src. */ -}}
+{{- if not (.Page.Store.Get "lottie") }}{{ .Page.Store.Set "lottie" true -}}
+<script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.6.2/dist/dotlottie-wc.js" type="module"></script>
+{{- end }}
+<div class="docs-figure docs-figure--aside docs-lottie" aria-hidden="true">
+  <dotlottie-wc src="{{ .Get "src" }}" speed="1" mode="forward" loop autoplay></dotlottie-wc>
+</div>

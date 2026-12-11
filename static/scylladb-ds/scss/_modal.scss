@@ -1,0 +1,108 @@
+// ══════════════════════════════════════════════════════════
+// MODAL — standard centered dialog + backdrop (non-morph).
+// Surface tokens are reset in _section.scss / _elevation.scss (`.modal` is in
+// those selector lists) so the dialog themes correctly — e.g. a light dialog on
+// the dark scylla page gets dark surface text.
+// ══════════════════════════════════════════════════════════
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal-backdrop);
+  // The backdrop is the scroll container: a tall modal scrolls as one piece
+  // (not an inner body scroll). `margin: auto` on .modal centers it when it
+  // fits and degrades to top-aligned + scrollable when it doesn't (auto margins
+  // never clip, unlike align-items: center).
+  display: flex;
+  padding: var(--spacer-base);
+  background: color-mix(in srgb, var(--bg-overlay, #000) 45%, transparent); // themeable scrim tint
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: modal-backdrop-in var(--motion-duration-fast) var(--motion-ease) both;
+}
+
+// Opt-in frosted backdrop: blurs the app behind the scrim (the dimmed color
+// still shows through). Use for moments that should feel like they take over
+// the screen — celebratory / completion overlays, media lightboxes — NOT for
+// routine dialogs, where blurring the app underneath is disorienting and
+// costs a compositor pass.
+.modal-backdrop--blur {
+  backdrop-filter: blur(4px);
+}
+
+.modal {
+  position: relative;
+  z-index: var(--z-modal);
+  width: 100%;
+  max-width: var(--modal-width, 32rem);
+  margin: auto;
+  background: var(--bg-surface);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-4);
+  display: flex;
+  flex-direction: column;
+  animation: modal-in var(--motion-duration-base) var(--motion-ease) both;
+
+  &--sm { --modal-width: 22rem; }
+  &--md { --modal-width: 32rem; }
+  &--lg { --modal-width: 48rem; }
+
+  // Opt-in overshoot entrance: the dialog scales up past 1 and settles back
+  // (the --motion-ease-bounce 1.25 overshoot). For celebratory moments
+  // (completion overlays, achievements) — the default modal-in stays calm.
+  &--bounce {
+    animation: modal-bounce-in var(--motion-duration-base) var(--motion-ease-bounce) both;
+  }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-sm);
+  padding: var(--spacer-sm) var(--spacer-base);
+  border-bottom: var(--border-w) solid var(--border-faint);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: var(--type-h5-size);
+  font-weight: 700;
+}
+
+.modal-body {
+  padding: var(--spacer-base);
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-sm) var(--spacer-base);
+  border-top: var(--border-w) solid var(--border-faint);
+}
+
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+// Bounce entrance — scale 0.92 → 1 (the overshoot lives in the easing curve,
+// not the keyframe) + fade. Ported from University's completion overlay.
+@keyframes modal-bounce-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-backdrop,
+  .modal,
+  .modal--bounce { animation: none; }
+}

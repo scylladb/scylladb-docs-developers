@@ -1,0 +1,115 @@
+{
+  "version": 3,
+  "presets": [
+    {
+      "name": "amber",
+      "label": "Amber",
+      "from": "warning-300",
+      "to": "error-400",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "ember",
+      "label": "Ember",
+      "from": "warning-300",
+      "to": "magenta-500",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "sky",
+      "label": "Sky",
+      "from": "primary-300",
+      "to": "info-500",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "navy",
+      "label": "Navy",
+      "from": "info-500",
+      "to": "info-800",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "purple",
+      "label": "Purple",
+      "from": "purple-600",
+      "to": "info-500",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "violet",
+      "label": "Violet",
+      "from": "magenta-500",
+      "to": "purple-600",
+      "angle": 160,
+      "tags": [
+        "brand"
+      ],
+      "family": "brand"
+    },
+    {
+      "name": "iris",
+      "label": "Iris",
+      "from": "purple-500",
+      "to": "secondary-800",
+      "angle": 160,
+      "tags": [
+        "cover"
+      ],
+      "family": "experimental"
+    },
+    {
+      "name": "crimson",
+      "label": "Crimson",
+      "from": "error-400",
+      "to": "magenta-800",
+      "angle": 160,
+      "tags": [
+        "cover"
+      ],
+      "family": "experimental"
+    },
+    {
+      "name": "fresh",
+      "label": "Fresh",
+      "from": "success-300",
+      "to": "primary-600",
+      "angle": 160,
+      "tags": [
+        "cover"
+      ],
+      "family": "experimental"
+    },
+    {
+      "name": "sandy",
+      "label": "Sandy",
+      "from": "warning-200",
+      "to": "warning-50",
+      "angle": 160,
+      "tags": [
+        "cover"
+      ],
+      "family": "experimental"
+    }
+  ]
+}

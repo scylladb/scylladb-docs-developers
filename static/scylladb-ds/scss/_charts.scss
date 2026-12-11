@@ -1,0 +1,204 @@
+// ══════════════════════════════════════════════════════════════════
+// Charts — layout scaffolding for canvas charts (Chart.js).
+//
+// The chart itself is drawn to <canvas> and themed in JS from DS tokens
+// (see src/data/chartTheme.ts / the ds://rules chart preset helper). These
+// classes only own the *layout* around the canvas: the responsive grid,
+// the sized plot box, and the empty state. A chart sits inside a `.card`
+// (the surface), so no background/border is declared here.
+// ══════════════════════════════════════════════════════════════════
+
+// Two-up responsive grid for chart cards; collapses to one column on narrow
+// viewports. Use `.chart-grid--3` for a denser three-up row.
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacer-sm);
+  margin-bottom: var(--spacer-sm);
+
+  &.chart-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .chart-grid,
+  .chart-grid.chart-grid--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+// The plot box. maintainAspectRatio:false charts fill this height; the height
+// is a class variant (not an inline style) so it stays token-adjacent.
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+
+  canvas {
+    // Chart.js sizes the canvas backing store; keep it from overflowing the box.
+    max-width: 100%;
+  }
+
+  &.chart-container--tall {
+    height: 360px;
+  }
+}
+
+// ── Segmented bar (CSS / DOM chart) ─────────────────────────────────
+// A horizontal stacked bar built from real DOM (not <canvas>), so it renders
+// in html2canvas / slide exports where a canvas chart can't. Ported from Iliad's
+// customer-status bar + the billing dashboard breakdown bar. Colors come from the
+// --chart-* tokens via the shared .chart-c--* modifiers (below).
+//
+// NOTE on export: the --chart-* tokens resolve to oklch(), which html2canvas can't
+// parse. To snapshot a bar to an image/slide, wrap the export node in a scope that
+// re-declares the --chart-* vars as literal sRGB (that is what Iliad's
+// `.export-for-slides` does) — the DS ships tokens, not that app-specific override.
+
+.chart-bar-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-sm);
+
+  & + & { margin-top: var(--spacer-2xs); }
+}
+
+.chart-bar-label {
+  flex: 0 0 auto;
+  min-width: 84px;
+  font-weight: 600;
+  font-size: var(--type-body-small-size);
+  color: var(--text-color);
+}
+
+.chart-bar {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--bg-muted);   // empty track shows for partial bars
+
+  &.chart-bar--sm { height: 24px; }
+  &.chart-bar--lg { height: 64px; }
+}
+
+.chart-bar__segment {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 100%;
+  color: var(--color-white);
+  font-weight: 700;
+  font-size: var(--type-subtitle-size);
+  font-variant-numeric: tabular-nums;
+  --chart-c: var(--chart-1);   // segment base color (set per .chart-c--* modifier)
+  background: var(--chart-c);
+  transition: width var(--motion-duration-base) var(--motion-ease);
+  // Halo in the segment's OWN color — invisible as a glow (same hue as the fill),
+  // it just knocks the texture grooves out around each glyph, so the value reads
+  // as a clean "cutout" of the texture without lowering contrast.
+  text-shadow:
+    0 0 3px var(--chart-c),
+    0 0 3px var(--chart-c),
+    0 0 5px var(--chart-c),
+    0 0 5px var(--chart-c),
+    0 0 8px var(--chart-c);
+
+  // 2px surface gap between adjacent segments (dataviz), drawn inside the box.
+  &:not(:last-child) { border-right: 2px solid var(--bg-surface); }
+}
+
+// ── Legend ──────────────────────────────────────────────────────────
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-2xs) var(--spacer-sm);
+  margin-top: var(--spacer-2xs);
+}
+
+.chart-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  font-size: var(--type-body-small-size);
+  color: var(--text-color);
+}
+
+.chart-legend__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: var(--chart-1);
+}
+
+// ── Shared color modifiers (segment or legend dot) ──────────────────
+// Series palette (--chart-1…8) + the reserved status ramp. Sets the solid fill;
+// segments additionally get a texture overlay (below), legend dots stay solid.
+@for $i from 1 through 8 {
+  .chart-c--s#{$i} { --chart-c: var(--chart-#{$i}); background: var(--chart-c); }
+}
+.chart-c--success { --chart-c: var(--chart-status-success); background: var(--chart-c); }
+.chart-c--warning { --chart-c: var(--chart-status-warning); background: var(--chart-c); }
+.chart-c--error   { --chart-c: var(--chart-status-error);   background: var(--chart-c); }
+.chart-c--info    { --chart-c: var(--chart-status-info);    background: var(--chart-c); }
+
+// ── Segment textures (colorblind / grayscale) ───────────────────────
+// A groove overlay per series/status, in the SAME order as the canvas
+// TEXTURE_KINDS, so a series reads with one texture across canvas + CSS bars.
+// Scoped to .chart-bar__segment — too fine for the 10px legend dot.
+$chart-groove: rgba(255, 255, 255, 0.5);
+$chart-tex-period: 6px;
+
+@mixin chart-tex($kind) {
+  @if $kind == diagonal {
+    background-image: repeating-linear-gradient(45deg, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == diagonal-back {
+    background-image: repeating-linear-gradient(-45deg, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == horizontal {
+    background-image: repeating-linear-gradient(to bottom, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == vertical {
+    background-image: repeating-linear-gradient(to right, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == grid {
+    background-image:
+      repeating-linear-gradient(to bottom, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period),
+      repeating-linear-gradient(to right, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == cross {
+    background-image:
+      repeating-linear-gradient(45deg, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period),
+      repeating-linear-gradient(-45deg, $chart-groove 0 1.3px, transparent 1.3px $chart-tex-period);
+  } @else if $kind == dot {
+    background-image: radial-gradient($chart-groove 1.3px, transparent 1.6px);
+    background-size: 8px 8px;
+  } @else if $kind == dash {
+    background-image: radial-gradient($chart-groove 1.3px, transparent 1.6px);
+    background-size: 11px 6px;   // wider stipple — distinct from the fine dot grid
+  }
+}
+
+$chart-series-tex: (1: diagonal, 2: dot, 3: diagonal-back, 4: grid, 5: horizontal, 6: cross, 7: vertical, 8: dash);
+@each $i, $k in $chart-series-tex {
+  .chart-bar__segment.chart-c--s#{$i} { @include chart-tex($k); }
+}
+// Status ramp textures mirror the doughnut slice order (success/warning/error/info).
+.chart-bar__segment.chart-c--success { @include chart-tex(diagonal); }
+.chart-bar__segment.chart-c--warning { @include chart-tex(dot); }
+.chart-bar__segment.chart-c--error   { @include chart-tex(diagonal-back); }
+.chart-bar__segment.chart-c--info    { @include chart-tex(grid); }
+
+// Empty state shown in place of a chart when a series has no data.
+.chart-nodata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 200px;
+  color: var(--text-muted);
+  font-size: var(--type-body-small-size);
+  font-style: italic;
+}

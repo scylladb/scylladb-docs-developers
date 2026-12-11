@@ -1,0 +1,174 @@
+// ── Page Header ──
+// The universal in-content bar that sits under the topbar, at the top of a
+// page / view / tab. It is a *composition slot*: the DS supplies the layout,
+// the named slots, responsiveness and tokens; the content inside (buttons,
+// links, chips, selects, toggles, dropdowns) is any existing DS component
+// dropped in — this file adds no new buttons. Consolidates the ~11 bespoke
+// Iliad "dashboard-header / page-header / {module}__header" shapes.
+//
+// Level boundaries:
+//   • global chrome  → .topnav / .topbar   (the app bar, whole-app)
+//   • CONTENT level   → .page-header        (this file — page / view / tab)
+//   • card level      → .card-header        (inside a single surface)
+//
+// Anatomy:
+//   .page-header                     flex row: title cluster left · actions right
+//     .page-header__titles           title cluster (grows, truncates)
+//       .page-header__eyebrow        optional kicker / overline
+//       .page-header__title          the heading (h1/h2-sized, margin reset)
+//       .page-header__subtitle       optional supporting line (muted)
+//       .page-header__meta           optional inline row: count tag + active-filter chips
+//     .page-header__actions          trailing cluster (buttons / links / toggles)
+//
+// Modifiers:
+//   .page-header--sticky    pins under the topbar on scroll (was .sticky-top-bar)
+//   .page-header--bordered  bottom hairline separating it from the content below
+//
+// Two companion bars live at the end of this file:
+//   .filter-bar   row of plain DS .form-field controls (+ .filter-bar__grow / __clear)
+//   (.actions-bar — the single-row toolbar — lives in _layout.scss)
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacer-sm) var(--spacer-base);
+  margin-bottom: var(--spacer-base);
+}
+
+// Title cluster. Grows to fill, and `min-width:0` lets a long title truncate
+// instead of shoving the actions off the row.
+.page-header__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-3xs);
+  min-width: 0;
+}
+
+.page-header__eyebrow {
+  margin: 0;
+  font-size: var(--type-overline-size);
+  line-height: var(--type-overline-line-height);
+  font-weight: var(--type-overline-weight);
+  font-variation-settings: var(--type-overline-fvs);
+  letter-spacing: var(--type-overline-letter-spacing);
+  text-transform: var(--type-overline-text-transform);
+  color: var(--text-muted);
+}
+
+// The heading. Sized like h2 by default and margin-reset so it sits flush in
+// the cluster (overrides the base h1/h2 element margins).
+.page-header__title {
+  margin: 0;
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line-height);
+  font-weight: var(--type-h2-weight);
+  font-variation-settings: var(--type-h2-fvs);
+  color: var(--text-emphasis);
+}
+
+.page-header__subtitle {
+  margin: 0;
+  font-size: var(--type-subtitle-size);
+  line-height: var(--type-subtitle-line-height);
+  font-weight: var(--type-subtitle-weight);
+  font-variation-settings: var(--type-subtitle-fvs);
+  letter-spacing: var(--type-subtitle-letter-spacing);
+  color: var(--text-muted);
+}
+
+// Inline meta row under the titles: record count (a .tag) + active-filter chips.
+.page-header__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacer-2xs);
+  margin-top: var(--spacer-3xs);
+}
+
+// Trailing action cluster. `margin-left:auto` pins it right even when the title
+// cluster is absent (the many "actions-only" views) or when the row wraps.
+.page-header__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--spacer-2xs);
+  margin-left: auto;
+}
+
+// ── Modifiers ──
+
+// Sticky under the topbar. Transparent by default — it only grows a surface once
+// it actually pins. A 0-height sentinel just above it + an IntersectionObserver
+// toggle .page-header--stuck when the sentinel scrolls under the topbar (mirrors
+// the .actions-bar--stuck pattern; see the reference JS in component-markup).
+.page-header--sticky {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: var(--z-sticky);
+  margin-bottom: 0;
+  padding-block: var(--spacer-sm);
+  background: transparent;
+  border-bottom: var(--border-w) solid transparent;
+  transition: background var(--motion-duration-base) var(--motion-ease),
+              border-color var(--motion-duration-base) var(--motion-ease),
+              box-shadow var(--motion-duration-base) var(--motion-ease);
+}
+
+.page-header-sentinel { height: 0; }
+
+// Pinned: an opaque page-colored bar (keeps the page's text tokens, so no
+// surface reset needed) with a hairline + soft shadow to lift it over content.
+.page-header--sticky.page-header--stuck {
+  background: var(--bg-page);
+  border-bottom-color: var(--border-color);
+  box-shadow: var(--shadow-2);
+}
+
+.page-header--bordered {
+  padding-bottom: var(--spacer-sm);
+  border-bottom: var(--border-w) solid var(--border-color);
+}
+
+// ── Responsive ──
+// Below the narrow breakpoint the two clusters stack; actions drop under the
+// title and align to the start of the row.
+@media (max-width: 640px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .page-header__actions {
+    margin-left: 0;
+  }
+}
+
+// ── Filter bar ──
+// A row of filter controls + an optional "Clear all". It does NOT reinvent a
+// labelled field — the children are plain DS .form-field elements (floating
+// label by default, or --compact for a static label above). The bar only owns
+// the row: wrap + bottom-align (so a taller field doesn't misalign the row) +
+// gap, and sizes the fields to content instead of the field's default full
+// width. Consolidates Iliad's .dashboard-filters / .communication-filters grids.
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--spacer-sm);
+
+  .form-field {
+    width: auto;
+    min-width: 160px;
+  }
+}
+
+// Stretch one field to eat the remaining row width (e.g. the search field).
+.filter-bar__grow { flex: 1 1 auto; }
+
+// "Clear all" trailer — sits on the control baseline at the end of the bar.
+.filter-bar__clear {
+  margin-left: auto;
+  align-self: flex-end;
+}

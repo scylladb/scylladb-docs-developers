@@ -1,0 +1,92 @@
+baseURL: https://developers.scylladb.dev/
+locale: en-us
+title: ScyllaDB Developers
+enableRobotsTXT: true
+enableGitInfo: true
+
+markup:
+  goldmark:
+    renderer:
+      # Raw HTML renders. Shortcodes nested in a {{< tab >}} (YouTube, labs)
+      # reach Goldmark as HTML via RenderString, so escaping it breaks tabs.
+      # Content only lands through reviewed pull requests, as it did with
+      # Sphinx's `.. raw:: html`. Prefer a shortcode over inline HTML; the
+      # Aerospike widgets use the `html` shortcode so they are easy to find.
+      unsafe: true
+    parser:
+      attribute:
+        block: true
+  highlight:
+    noClasses: false
+    guessSyntax: true
+
+params:
+  description: Guides, labs and interactive simulations for developers building on ScyllaDB.
+  # Edit-this-page links on every docs page.
+  repoEditURL: https://github.com/scylladb/scylladb-docs-developers/edit/main/content/
+  # Third-party scripts (Osano consent manager + Google Tag Manager). Off by
+  # default so local runs, CI, previews and staging stay free of vendor
+  # scripts; the production build sets HUGO_PARAMS_THIRDPARTY=true. Same IDs
+  # as university (the www property). Load order lives in
+  # layouts/_partials/head/third-party.html.
+  thirdParty: false
+  osanoSrc: "https://cmp.osano.com/AzqQI7U96xOXu7ZBM/6964ea41-151a-4fd8-8597-06ea0666abcd/osano.js"
+  gtmId: "GTM-KQTH34X"
+  chiliPiper:
+    enabled: false
+
+sitemap:
+  changefreq: weekly
+  priority: 0.7
+  filename: sitemap.xml
+
+disableKinds: ["taxonomy", "term"]
+
+# The DS bundle in static/scylladb-ds is committed in full (synced from
+# scylladb-design-system with `just sync-ds`), but only its runtime part ships:
+# css + fonts/ + assets/ + VERSION. Declaring mounts overrides Hugo's
+# defaults, so every default the site uses is re-declared here.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: content
+      target: content
+    - source: data
+      target: data
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+      files:
+        - "! scylladb-ds/scss"
+        - "! scylladb-ds/tokens"
+        - "! scylladb-ds/rules"
+        - "! scylladb-ds/component-markup.json"
+        - "! scylladb-ds/changelog.json"
+        - "! scylladb-ds/README.md"
+        - "! demos/*/README.md"
+        - "! demos/*/docs"
+        - "! demos/*/.gitignore"
+
+mediaTypes:
+  # Cloudflare Pages reads _headers with no file extension.
+  text/x-pages-headers:
+    suffixes: [""]
+
+outputFormats:
+  Headers:
+    mediaType: text/x-pages-headers
+    baseName: _headers
+    isPlainText: true
+    notAlternative: true
+  LLMs:
+    mediaType: text/plain
+    baseName: llms
+    isPlainText: true
+    notAlternative: true
+
+outputs:
+  home: ["html", "Headers", "LLMs"]
+  page: ["html"]
+  section: ["html"]

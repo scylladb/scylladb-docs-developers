@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "rules": {
+    "ratio": 1.25,
+    "rounding": "floor",
+    "description": "Minor third scale (1.25×). Sizes computed as floor(base × ratio^step). Product UI uses 14px base for information density. Marketing uses 18px base for readability and visual impact."
+  },
+  "fonts": {
+    "primary": {
+      "family": "Roboto Flex",
+      "fallback": "system-ui, -apple-system, sans-serif",
+      "src": "roboto-flex.woff2",
+      "weight": "100 1000",
+      "stretch": "25% 151%"
+    },
+    "code": {
+      "family": "Roboto Mono",
+      "fallback": "Consolas, 'Liberation Mono', monospace",
+      "src": "roboto-mono.woff2",
+      "weight": "100 700"
+    }
+  },
+  "profiles": {
+    "heading": {
+      "weight": 600,
+      "fontVariationSettings": "'GRAD' 30, 'YTLC' 490, 'opsz' 28",
+      "description": "Semibold with grade for crispness. Optical size tuned for display use."
+    },
+    "body": {
+      "weight": 400,
+      "fontVariationSettings": "'wdth' 80, 'YTLC' 490",
+      "description": "Condensed width (80%) for information density. Lower YTLC for tighter vertical fit."
+    },
+    "subtitle": {
+      "weight": 300,
+      "fontVariationSettings": "'wdth' 100, 'GRAD' 0, 'XOPQ' 96, 'XTRA' 468, 'YOPQ' 79, 'YTAS' 750, 'YTDE' -203, 'YTFI' 738, 'YTLC' 514, 'YTUC' 712",
+      "description": "Light weight at full width. Fine-tuned parametric axes optimized for comfortable long-form reading."
+    },
+    "bold": {
+      "weight": 700,
+      "fontVariationSettings": "'wdth' 100, 'GRAD' 0, 'XOPQ' 96, 'XTRA' 468, 'YOPQ' 79, 'YTAS' 750, 'YTDE' -203, 'YTFI' 738, 'YTLC' 514, 'YTUC' 712",
+      "description": "Full-width bold for emphasis. Same axis tuning as subtitle for visual consistency."
+    },
+    "label": {
+      "weight": 600,
+      "fontVariationSettings": "'opsz' 50",
+      "description": "Semibold with high optical size for legibility at very small sizes."
+    },
+    "button": {
+      "weight": 500,
+      "fontVariationSettings": "'wdth' 100",
+      "description": "Medium weight at full width for button labels."
+    },
+    "heading-www": {
+      "weight": 400,
+      "fontVariationSettings": "'opsz' 60, 'wdth' 110",
+      "description": ""
+    }
+  },
+  "scales": {
+    "product": {
+      "base": 14,
+      "ratio": 1.248,
+      "label": "Product UI",
+      "description": "Compact scale for data-dense application interfaces. Body text at wdth:80 saves horizontal space."
+    },
+    "marketing": {
+      "base": 16,
+      "ratio": 1.33,
+      "label": "Website / Marketing",
+      "description": "Spacious scale for landing pages, docs, and marketing. Larger base improves scanability."
+    }
+  },
+  "styles": [
+    {
+      "name": "h1",
+      "step": 4,
+      "profile": "heading-www",
+      "lineHeight": 1.167,
+      "category": "heading",
+      "description": "Page titles, hero text",
+      "profiles": {
+        "product": "heading"
+      }
+    },
+    {
+      "name": "h2",
+      "step": 3,
+      "profile": "heading",
+      "lineHeight": 1.2,
+      "category": "heading",
+      "description": "Section headings"
+    },
+    {
+      "name": "h3",
+      "step": 2,
+      "profile": "heading",
+      "lineHeight": 1.167,
+      "category": "heading",
+      "description": "Subsection headings"
+    },
+    {
+      "name": "h4",
+      "step": 1,
+      "profile": "heading",
+      "lineHeight": 1.235,
+      "category": "heading",
+      "description": "Card titles, group labels"
+    },
+    {
+      "name": "h5",
+      "step": 0,
+      "profile": "heading",
+      "lineHeight": 1.334,
+      "category": "heading",
+      "description": "Small headings, sidebar titles"
+    },
+    {
+      "name": "h6",
+      "step": -1,
+      "profile": "heading",
+      "lineHeight": 1.6,
+      "category": "heading",
+      "description": "Overline text, widget labels"
+    },
+    {
+      "name": "subtitle",
+      "step": 1,
+      "profile": "subtitle",
+      "lineHeight": 1.65,
+      "letterSpacing": "0.02em",
+      "category": "body",
+      "description": "Lead paragraphs, introductory text"
+    },
+    {
+      "name": "body",
+      "step": 0,
+      "profile": "body",
+      "lineHeight": 1.3,
+      "category": "body",
+      "description": "Default body text"
+    },
+    {
+      "name": "body-small",
+      "step": -1,
+      "profile": "body",
+      "lineHeight": 1.3,
+      "category": "body",
+      "description": "Secondary text, captions, metadata"
+    },
+    {
+      "name": "bold",
+      "step": 0,
+      "profile": "bold",
+      "lineHeight": 1.4,
+      "category": "body",
+      "description": "Emphasized inline text"
+    },
+    {
+      "name": "small-label",
+      "step": -1,
+      "profile": "label",
+      "lineHeight": 1.23,
+      "letterSpacing": "0.2em",
+      "textTransform": "uppercase",
+      "category": "utility",
+      "description": "Overlines, badge text, micro-labels"
+    },
+    {
+      "name": "overline",
+      "step": -1,
+      "profile": "label",
+      "font": "code",
+      "lineHeight": 1.4,
+      "letterSpacing": "0.12em",
+      "textTransform": "uppercase",
+      "category": "utility",
+      "description": "Eyebrow / kicker label above a heading — mono, uppercase (accent color applied separately)"
+    },
+    {
+      "name": "input-label",
+      "step": 0,
+      "profile": "label",
+      "lineHeight": 1,
+      "category": "utility",
+      "description": "Form field labels"
+    },
+    {
+      "name": "input-value",
+      "step": 1,
+      "profile": "body",
+      "lineHeight": 1.5,
+      "category": "utility",
+      "description": "Form field values, input text"
+    },
+    {
+      "name": "code",
+      "step": 0,
+      "font": "code",
+      "lineHeight": 1.6,
+      "category": "utility",
+      "description": "Code blocks, terminal output, monospace content"
+    },
+    {
+      "name": "btn-lg",
+      "step": 1,
+      "profile": "button",
+      "lineHeight": 1.733,
+      "category": "utility",
+      "description": "Large button label — prominent CTA (.btn--lg)"
+    },
+    {
+      "name": "btn-md",
+      "step": 0.5,
+      "profile": "button",
+      "lineHeight": 1.733,
+      "category": "utility",
+      "description": "Default button label — bare .btn"
+    },
+    {
+      "name": "btn-sm",
+      "step": 0.5,
+      "profile": "button",
+      "lineHeight": 1.2,
+      "category": "utility",
+      "description": "Small button label (.btn--sm)"
+    },
+    {
+      "name": "btn-xs",
+      "step": 0,
+      "profile": "button",
+      "lineHeight": 1.2,
+      "category": "utility",
+      "description": "Extra-small button label (.btn--xs)"
+    }
+  ]
+}

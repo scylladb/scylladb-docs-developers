@@ -1,0 +1,6 @@
+{{- /* Responsive iframe. Params: src, title, ratio (16x9 | 1x1 | 4x3). */ -}}
+{{- $ratio := .Get "ratio" | default "16x9" -}}
+<div class="section section--outline p-0 overflow-hidden docs-embed docs-embed--{{ $ratio }}">
+  <iframe src="{{ .Get "src" }}" title="{{ .Get "title" | default "Embedded content" }}" loading="lazy"
+    allow="clipboard-write; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>

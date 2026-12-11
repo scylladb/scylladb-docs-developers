@@ -1,6 +1,14 @@
-.idea
-.venv
+# Hugo build output
+/public/
+/resources/
+.hugo_build.lock
+hugo_stats.json
+
+# Node (wrangler)
+node_modules/
+.wrangler/
+
+# OS / editors
 .DS_Store
-__pycache__
-/env
-_build
+.idea/
+.vscode/

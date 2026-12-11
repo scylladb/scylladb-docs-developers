@@ -1,0 +1,11 @@
+{{- /* Image with optional caption. theme="light"|"dark" shows it in that
+       theme only (light/dark diagram pairs). A width in px floats the figure
+       beside the text on wide screens; a % width sets its share of the column. */ -}}
+{{- $w := .Get "width" -}}
+{{- $style := "" -}}
+{{- if hasSuffix $w "px" }}{{ $style = printf "max-width:%s" $w }}{{ else if $w }}{{ $style = printf "width:%s" $w }}{{ end -}}
+{{- $theme := .Get "theme" -}}
+<figure class="docs-figure{{ if hasSuffix $w "px" }} docs-figure--aside{{ end }}{{ with $theme }} only-{{ . }}{{ end }}"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" class="img-fluid img-rounded" loading="lazy">
+  {{- with .Get "caption" }}<figcaption class="type-small text-muted">{{ . | $.Page.RenderString }}</figcaption>{{ end }}
+</figure>

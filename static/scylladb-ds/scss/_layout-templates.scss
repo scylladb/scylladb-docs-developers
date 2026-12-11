@@ -1,0 +1,245 @@
+// ══════════════════════════════════════════════════════════
+// LAYOUT TEMPLATES — gallery cards, schematic thumbnails, and the
+// standalone full-page preview shell (#preview=<id>).
+// ══════════════════════════════════════════════════════════
+
+// ── Gallery ──
+.lt-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--spacer-base);
+}
+
+// .lt-card = layout only; colours/border/radius come from .card.
+.lt-card {
+  position: relative;          // positioning context for the .stretched-link action
+  overflow: hidden;            // clip the flush thumbnail stage to the card radius
+}
+
+.lt-card-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  padding: var(--spacer-sm);
+  background: var(--bg-surface-alt);
+  border-bottom: var(--border-w) solid var(--border-faint);
+  display: flex;
+}
+
+.lt-card--planned .lt-card-stage { opacity: 0.7; }
+
+.lt-card-flag {
+  position: absolute;
+  top: var(--spacer-2xs);
+  right: var(--spacer-2xs);
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  border-radius: var(--radius-sm);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  text-transform: uppercase;
+  letter-spacing: var(--type-small-label-letter-spacing);
+}
+
+.lt-card-body { display: flex; flex-direction: column; gap: var(--spacer-2xs); }
+
+.lt-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacer-2xs);
+}
+
+.lt-card-tags { display: inline-flex; gap: var(--spacer-3xs); flex-shrink: 0; }
+
+.lt-tag {
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  border-radius: var(--radius-pill, var(--radius-sm));
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: var(--type-small-label-size);
+  white-space: nowrap;
+}
+
+.lt-card-desc { flex-grow: 1; }
+.lt-card-actions { margin-top: var(--spacer-2xs); }
+
+// ── Schematic thumbnails ──
+// Symbolic region maps. Filled blocks = chrome; outlined blocks = content.
+.lt-thumb {
+  flex: 1;
+  display: flex;
+  gap: 6px;
+  border-radius: var(--radius-sm);
+  font-size: 0;
+
+  // Shared region tokens.
+  --lt-chrome: var(--color-primary-400);
+  --lt-block: color-mix(in srgb, var(--text-muted) 22%, transparent);
+  --lt-line: color-mix(in srgb, var(--text-muted) 30%, transparent);
+}
+
+.lt-thumb-bar { height: 12%; min-height: 8px; background: var(--lt-chrome); border-radius: 3px; }
+
+// App shell: sidebar column + (bar over content grid).
+.lt-thumb--app { gap: 6px; }
+.lt-thumb-side { width: 22%; background: var(--lt-chrome); border-radius: 3px; }
+.lt-thumb-col { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.lt-thumb-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  span { background: var(--lt-block); border-radius: 3px; }
+}
+
+// Marketing: bar, hero band, two rows, tall footer.
+.lt-thumb--mkt { flex-direction: column; gap: 6px; }
+.lt-thumb-hero { flex: 1.4; background: var(--lt-block); border-radius: 3px; }
+.lt-thumb-rows {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  span { background: var(--lt-line); border-radius: 3px; }
+}
+.lt-thumb-foot { height: 18%; background: var(--lt-chrome); opacity: 0.85; border-radius: 3px; }
+
+// Learning unit: rail | gutter | content | toc | gutter (mirrors .learn-shell).
+.lt-thumb--learn {
+  gap: 6px;
+  .lt-thumb-nav { width: 20%; }
+  .lt-thumb-gutter { flex: 0.5; }
+  .lt-thumb-doc { flex: 1.6; }
+  .lt-thumb-toc { width: 14%; background: var(--lt-block); border-radius: 3px; }
+}
+
+// University: bar, split (nav + doc), footer.
+.lt-thumb--uni { flex-direction: column; gap: 6px; }
+.lt-thumb-split { flex: 1; display: flex; gap: 6px; }
+.lt-thumb-nav { width: 26%; background: var(--lt-block); border-radius: 3px; }
+.lt-thumb-doc {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  span { height: 18%; background: var(--lt-line); border-radius: 3px; }
+  span:first-child { width: 70%; }
+}
+
+// ── Page scaffolds (root classes) ──
+// One class per layout template, applied to the page root (<body> in a consuming
+// site, or the template's wrapper div in the app preview). The bundle deliberately
+// does not style bare <body>: a consumer opts into a template by putting its class
+// on the root. A scaffold owns the page-level FLOW (how chrome / content / footer
+// stack) AND the base type ramp — so text that merely inherits (footer tagline,
+// prose) lands on the same tokens as .type-*-classed chrome, instead of browser
+// defaults. The page BACKGROUND stays the site's choice (set it on the root
+// yourself). Canonical skeletons: component-markup `layout-templates` /
+// skill-usage.md → Page scaffolds.
+.lt-mkt,
+.lt-app {
+  font-family: var(--font-family);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+  font-weight: var(--type-body-weight);
+  font-variation-settings: var(--type-body-fvs);
+  color: var(--text-color);
+}
+
+// Marketing page (.lt-mkt): topnav → main (grows) → footer, footer pinned to the
+// viewport bottom on short pages. margin:0 matters when the class sits on <body>.
+.lt-mkt {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  > main { flex: 1 0 auto; }
+}
+
+// ── Learning unit shell (.learn-shell) ──
+// The 3-column learning/docs content layout (University unit pages): a fixed
+// course rail on the left, a flexible content column with the "On this page"
+// TOC hugging its RIGHT EDGE, and elastic empty gutters on both sides (grid
+// areas keep the gutter cells empty). Consumers re-tune the tracks via
+// --learn-cols (e.g. the University lab mode swaps the TOC for a wide dock).
+.learn-shell {
+  // Content grows to the available space (capped at a comfortable reading
+  // width); the empty gutters are auto so they collapse on smaller viewports
+  // instead of starving the content column.
+  // First track = the course rail; --learn-rail-w makes it drag-resizable
+  // (reuse the .app-side-resizer handle + the sidebar-resize reference JS,
+  // writing --learn-rail-w on :root). The 280px default is a var() FALLBACK
+  // on purpose — a local declaration here would shadow the root inline
+  // override the resize JS writes.
+  --learn-cols: var(--learn-rail-w, 280px) auto minmax(auto, 1100px) 240px auto;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas: 'rail' 'content' 'toc';
+  width: 100%;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: var(--learn-cols);
+    grid-template-areas: 'rail . content toc .';
+  }
+}
+
+.learn-rail    { grid-area: rail; min-width: 0; }
+.learn-content { grid-area: content; min-width: 0; }
+.learn-toc     { grid-area: toc; min-width: 0; }
+
+// ── Standalone preview shell ──
+.lt-preview-root { position: relative; width: 100%; }
+
+// The preview's app-shell fills the viewport rather than the editor content stage.
+.lt-app { min-height: 100vh; }
+
+.lt-preview-exit {
+  position: fixed;
+  left: var(--spacer-sm);
+  bottom: var(--spacer-sm);
+  z-index: var(--z-toast);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  padding: var(--spacer-3xs) var(--spacer-xs);
+  border-radius: var(--radius-pill, var(--radius-md));
+  background: var(--bg-surface);
+  border: var(--border-w) solid var(--border-color);
+  box-shadow: var(--shadow-3);
+  color: var(--text-color);
+  font-size: var(--type-body-small-size);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+
+// Placeholder chart block in the app-shell preview content.
+.lt-app-chart {
+  height: 180px;
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--border-faint) 1px, transparent 1px) 0 0 / 100% 36px,
+    color-mix(in srgb, var(--color-primary-400) 12%, var(--bg-surface));
+}
+
+// Local 12-col grid for preview content (reuses the global .l-span-* helpers
+// without the .l-grid-full side gutters, since it sits inside padded containers).
+.lt-grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--layout-col-gap);
+  row-gap: var(--spacer-base);
+}
+
+// ── Marketing preview ──
+.lt-mkt-hero {
+  padding-block: var(--spacer-xl) var(--spacer-lg);
+}
+.lt-mkt-title { max-width: 16ch; }
+.lt-mkt-sub { max-width: 52ch; margin-top: var(--spacer-sm); }
+.lt-mkt-cta { margin-top: var(--spacer-base); gap: var(--spacer-sm); }
+.lt-mkt-section { padding-block: var(--spacer-lg); }

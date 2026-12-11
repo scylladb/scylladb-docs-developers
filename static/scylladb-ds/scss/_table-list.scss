@@ -1,0 +1,200 @@
+// ══════════════════════════════════════════════════════════
+// TABLE-LIST — bordered list with grid rows
+// Token editors, settings panels — and, with the density / header /
+// no-dividers modifiers, content lists like University's curriculum
+// section cards (header + badge rows + meta + chevron).
+//
+// Anatomy:
+//   .tl                    the frame (a surface — token reset like .card)
+//     .tl-header           optional header band (hairline below)
+//       .tl-header-aside   leading mono accent (section number, kicker)
+//       .tl-header-info    column wrap for title + desc
+//         .tl-header-title heading (a link inside inherits + hovers)
+//         .tl-header-desc  muted description
+//     .tl-row              grid row — consumer sets grid-template-columns.
+//                          May be an <a> (a.tl-row resets link colors).
+//       .tl-swatch / .tl-info (.tl-name + .tl-desc) / .tl-value / .tl-chev
+//       .tl-title = content-row title (sans, 500, emphasis) — the content
+//       voice; .tl-name stays the mono token/settings voice
+//
+// Density (row + frame padding; default = dense editor rows):
+//   .tl--sm    slightly roomier rows
+//   .tl--base  content rows + a little frame padding
+//   .tl--md    generous: curriculum-card look (frame --spacer-sm)
+// Rows:
+//   .tl--no-dividers  no hairlines between rows; rows get a radius so the
+//                     built-in hover reads as a pill (curriculum style).
+//                     Row hover is built in (--bg-surface-alt); a local row
+//                     state (e.g. an is-complete background) wins — it
+//                     carries higher specificity than .tl-row:hover.
+// ══════════════════════════════════════════════════════════
+
+.tl {
+  // A surface (see _section.scss token reset) — like .sl and .card.
+  --tl-pad: 0;
+  --tl-row-pad-block: var(--spacer-3xs);
+  --tl-row-pad-inline: var(--spacer-xs);
+
+  background: var(--bg-surface);
+  color: var(--text-color);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  padding: var(--tl-pad);
+}
+
+.tl-row {
+  display: grid;
+  align-items: center;
+  gap: var(--spacer-xs);
+  padding: var(--tl-row-pad-block) var(--tl-row-pad-inline);
+  border-bottom: var(--border-w) solid var(--border-faint);
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  &:last-child { border-bottom: none; }
+  &:hover { background: var(--bg-surface-alt); }
+}
+
+// Rows may be links (curriculum units): keep the surface text color —
+// a.tl-row:hover is (0,2,1), so it also beats the base a:hover rule.
+a.tl-row {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover { color: inherit; }
+}
+
+// ── Density ───────────────────────────────────────────────
+.tl--sm {
+  --tl-row-pad-block: var(--spacer-2xs);
+}
+
+.tl--base {
+  --tl-row-pad-block: var(--spacer-xs);
+  --tl-row-pad-inline: var(--spacer-sm);
+  --tl-pad: var(--spacer-2xs);
+}
+
+.tl--md {
+  --tl-row-pad-block: var(--spacer-xs);
+  --tl-row-pad-inline: var(--spacer-sm);
+  --tl-pad: var(--spacer-sm);
+}
+
+// ── Divider-less rows (curriculum style) ──────────────────
+.tl--no-dividers .tl-row {
+  border-bottom: none;
+  border-radius: var(--radius-md);
+}
+
+// ── Header band ───────────────────────────────────────────
+.tl-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-sm);
+  padding: var(--tl-row-pad-block) var(--tl-row-pad-inline) var(--spacer-2xs);
+  margin-bottom: var(--spacer-3xs);
+  border-bottom: var(--border-w) solid var(--border-faint);
+}
+
+.tl-header-aside {
+  font-family: var(--font-mono);
+  font-size: var(--type-h2-size);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-link);
+  flex-shrink: 0;
+}
+
+.tl-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.tl-header-title {
+  margin: 0;
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line-height);
+  font-weight: 500;
+  color: var(--text-emphasis);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: var(--text-link-hover); }
+  }
+}
+
+.tl-header-desc {
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+}
+
+// Content-row title — the sans-serif voice for content lists (curriculum
+// units, catalog rows). Token/settings rows keep the mono .tl-name.
+.tl-title {
+  font-weight: 500;
+  color: var(--text-emphasis);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ── Trailing affordance ───────────────────────────────────
+// Chevron slot for link rows ("this row goes somewhere").
+.tl-chev {
+  color: var(--text-muted);
+  font-size: var(--type-body-size);
+}
+
+.tl-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  border: var(--border-w) solid var(--border-color);
+  flex-shrink: 0;
+}
+
+// "On surface" variant — the colour shown floating on a surface tile, so text /
+// border tokens read against the surface background they actually sit on.
+.tl-swatch--on-surface {
+  box-shadow: inset 0 0 0 4px var(--bg-surface);
+}
+
+.tl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.tl-name {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  font-weight: 600;
+  color: var(--text-code);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-desc {
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-value {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+

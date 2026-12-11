@@ -1,0 +1,91 @@
+// ══════════════════════════════════════════════════════════
+// TREE — folder/structure tree (menus, file trees, project structure).
+// Markup: <ul.tree> > <li.tree-node> > .tree-row[.tree-icon + .tree-main
+// (.tree-head + .tree-detail)], with a nested <ul.tree.tree--nested>.
+// The icon is the bullet; the detail line aligns under the label (inside
+// .tree-main), not under the icon. See the Tree React component.
+// ══════════════════════════════════════════════════════════
+
+.tree {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tree-node {
+  position: relative;
+}
+
+.tree-row {
+  display: flex;
+  align-items: flex-start;
+  padding: var(--spacer-3xs) 0;
+}
+
+// Fixed icon column (== the nesting indent), so labels align with or without an
+// icon and the connector guides line up with the bullet centre.
+.tree-bullet {
+  flex-shrink: 0;
+  width: var(--spacer-base);
+  display: inline-flex;
+  justify-content: center;
+  margin-top: 2px; // nudge onto the label's cap height
+}
+
+.tree-icon {
+  color: var(--text-muted);
+}
+
+.tree-main {
+  flex: 1;
+  min-width: 0; // let the detail line wrap
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tree-head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  flex-wrap: wrap;
+}
+
+.tree-label {
+  color: var(--text-color);
+}
+
+// Second line: description, aligned under the label.
+.tree-desc {
+  margin: 0;
+}
+
+// ── Connector lines (folder-tree guides) ──
+.tree--nested {
+  padding-left: var(--spacer-base);
+}
+
+// Vertical line down the gutter; the horizontal tick reaches across to each node.
+.tree--nested > .tree-node::before {
+  content: "";
+  position: absolute;
+  left: calc(-0.5 * var(--spacer-base));
+  top: 0;
+  bottom: 0;
+  border-left: var(--border-w) solid var(--border-faint);
+}
+
+// Last child: vertical stops at the tick (so it reads as └ instead of ├).
+.tree--nested > .tree-node:last-child::before {
+  bottom: auto;
+  height: 0.95em;
+}
+
+.tree--nested > .tree-node::after {
+  content: "";
+  position: absolute;
+  left: calc(-0.5 * var(--spacer-base));
+  top: 0.95em;
+  width: calc(0.5 * var(--spacer-base));
+  border-top: var(--border-w) solid var(--border-faint);
+}

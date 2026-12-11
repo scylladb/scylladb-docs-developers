@@ -1,0 +1,742 @@
+/* ═══════════════════════════════════════════════════════════
+   BRAND: Signal blue + IBM Plex Sans Condensed / Inter (preview)
+
+   Loaded after the DS bundle and override.css, so it only remaps tokens:
+   nothing here styles a component. Drop the <link> in baseof.html and the
+   site is back on the DS defaults.
+
+   Palette (light):  accent #006CCB, hover #0057A6, ink #17222D,
+                     muted #586674, divider #E1E7ED, soft #F5F6F7, paper #FFF
+   Palette (dark):   button #006CCB, link #389BFF, page #111820,
+                     raised #1B2631, divider #2D3B48, text #F1F5F8,
+                     muted #B0BDCA
+
+   The primary ramp is anchored on 400/600/700 (the three blues above) and
+   filled in OKLCH at the same hue. The gray ramp is the slate neutrals.
+   Every text pair the palette puts on screen clears 4.5:1; the one ramp step
+   that doesn't carry white text (500) is moved off the DS spots that used it.
+
+   Fonts are self-hosted from Fontsource (OFL, licences alongside) rather than
+   Google Fonts, the same way the bundle ships Roboto Flex.
+   ═══════════════════════════════════════════════════════════ */
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/brand/inter-latin-wght-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/brand/inter-latin-ext-wght-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/brand/inter-latin-wght-italic.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter";
+    font-style: italic;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/fonts/brand/inter-latin-ext-wght-italic.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Sans Condensed has no variable build, so the two weights in use. */
+@font-face {
+    font-family: "IBM Plex Sans Condensed";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/brand/ibm-plex-sans-condensed-latin-500-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Sans Condensed";
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("/fonts/brand/ibm-plex-sans-condensed-latin-ext-500-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "IBM Plex Sans Condensed";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/brand/ibm-plex-sans-condensed-latin-600-normal.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "IBM Plex Sans Condensed";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("/fonts/brand/ibm-plex-sans-condensed-latin-ext-600-normal.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+:root {
+    --font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-heading: "IBM Plex Sans Condensed", "Inter", system-ui, sans-serif;
+
+    --color-primary-50: #EFF6FF;
+    --color-primary-100: #D9EAFF;
+    --color-primary-200: #B7D7FF;
+    --color-primary-300: #84BBFD;
+    --color-primary-400: #389BFF;
+    --color-primary-500: #1B7ADB;
+    --color-primary-600: #006CCB;
+    --color-primary-700: #0057A6;
+    --color-primary-800: #003F7B;
+    --color-primary-900: #012B56;
+    --color-primary-950: #041B35;
+
+    --color-gray-50: #F5F6F7;
+    --color-gray-100: #ECF0F3;
+    --color-gray-200: #E1E7ED;
+    --color-gray-300: #C9D3DC;
+    --color-gray-400: #B0BDCA;
+    --color-gray-500: #7D8A97;
+    --color-gray-600: #586674;
+    --color-gray-700: #2D3B48;
+    --color-gray-800: #1B2631;
+    --color-gray-900: #111820;
+    --color-gray-950: #0B1117;
+}
+
+/* Type scale. Inter sets larger than the DS's Roboto Flex at 'wdth' 80, so
+   the same pixel sizes read about 10% bigger. Body drops to 14px, the 15px
+   floor under it becomes 13px so there is a step again, and the marketing
+   heading ramp comes down one step. Both product and marketing tokens, as
+   override.css does, since .scale-marketing remaps one onto the other. The
+   home hero has its own clamp and is untouched. */
+:root {
+    --type-body-size: 14px;
+    --type-marketing-body-size: 14px;
+    --type-bold-size: 14px;
+    --type-marketing-bold-size: 14px;
+    --type-body-small-size: 13px;
+    --type-marketing-body-small-size: 13px;
+    --type-small-label-size: 13px;
+    --type-marketing-small-label-size: 13px;
+    --type-overline-size: 13px;
+    --type-marketing-overline-size: 13px;
+    --type-h6-size: 14px;
+    --type-marketing-h6-size: 14px;
+    --type-marketing-h1-size: 40px;
+    --type-marketing-h2-size: 30px;
+    --type-marketing-h3-size: 24px;
+    --type-marketing-h4-size: 19px;
+    --type-marketing-subtitle-size: 18px;
+
+    /* Headings at 500, not the DS 600. Set on the tokens so components that
+       read them (.hero__title and friends) follow, not just bare h1-h4. */
+    --type-h1-weight: 500;
+    --type-marketing-h1-weight: 500;
+    --type-h2-weight: 500;
+    --type-marketing-h2-weight: 500;
+    --type-h3-weight: 500;
+    --type-marketing-h3-weight: 500;
+    --type-h4-weight: 500;
+    --type-marketing-h4-weight: 500;
+
+    /* Lighter labels: overlines and small labels were mono or Inter at 600,
+       uppercase, tracked out to 0.12-0.2em, which is most of what made the
+       page feel dense. Inter 500 with a little tracking keeps them legible as
+       labels without shouting. */
+    --type-overline-family: var(--font-family);
+    --type-marketing-overline-family: var(--font-family);
+    --type-overline-weight: 500;
+    --type-marketing-overline-weight: 500;
+    --type-overline-letter-spacing: 0.06em;
+    --type-marketing-overline-letter-spacing: 0.06em;
+    --type-small-label-weight: 500;
+    --type-marketing-small-label-weight: 500;
+    --type-small-label-letter-spacing: 0.08em;
+    --type-marketing-small-label-letter-spacing: 0.08em;
+}
+
+/* Landing page: override.css runs it a step above the DS marketing scale
+   (58/43/32/24, 18px body, an 88px hero) with 84px between sections. That
+   reads loud and packed. Pulled back to a calmer scale with more air between
+   sections and between a heading and what it introduces, closer to
+   mintlify.com's proportions (36px section heads, 16-18px body). */
+.uni-landing-page {
+    --type-marketing-h1-size: 40px;
+    --type-marketing-h2-size: 36px;
+    --type-marketing-h3-size: 26px;
+    --type-marketing-h4-size: 20px;
+    --type-marketing-h5-size: 17px;
+    --type-marketing-subtitle-size: 20px;
+    --type-marketing-body-size: 16px;
+    --type-marketing-bold-size: 16px;
+    --type-marketing-body-small-size: 14px;
+}
+
+.uni-hero-title {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-variation-settings: normal;
+}
+
+.uni-landing-page .hero__lead {
+    font-size: 20px;
+    line-height: 1.5;
+}
+
+.uni-landing-grid .uni-card .card-section p {
+    font-size: 15px;
+}
+
+/* The certificate band's title sits with the section heads, not the hero. */
+.uni-cert-band .hero__title {
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-line-height);
+}
+
+/* Flat page, as on mintlify.com (#FFFFFF light, #08090A dark): the gradient
+   backdrop goes, and cards separate from the page by their border and
+   shadow rather than by a tinted ground. The layer itself stays, since
+   override.css makes html and body transparent and .uni-bg is the only
+   thing painting the page; it just paints one flat colour. */
+.uni-bg,
+html[data-theme="dark"] .uni-bg {
+    background-color: var(--bg-page);
+    background-image: none;
+    animation: none;
+}
+
+/* Light. The DS uses :root for light, so this matches it. */
+:root {
+    --bg-page: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-surface-alt: #F5F6F7;
+    --text-emphasis: #17222D;
+    /* Body a step softer than headings (11:1 on white), so hierarchy comes
+       from contrast rather than weight. */
+    --text-color: #33404C;
+    --text-muted: #586674;
+    --text-link: #006CCB;
+    --text-link-hover: #0057A6;
+    --border-color: #E1E7ED;
+    --border-strong: #C9D3DC;
+    --border-focus: #006CCB;
+    --btn-primary-bg: #006CCB;
+    --btn-primary-hover: #0057A6;
+    --btn-primary-text: #FFFFFF;
+    --nav-text-hover: #006CCB;
+    --topnav-text-hover: #006CCB;
+    --pagination-item-active-bg: #006CCB;
+    /* The selected rail row carries faint meta text (minutes, quiz); a 100
+       tint keeps it at 4.8:1 where the DS 200 left it under 4:1. */
+    --nav-active-bg: #D9EAFF;
+}
+
+html[data-theme="dark"] {
+    --bg-page: #08090A;
+    --bg-surface: #1B2631;
+    --bg-surface-alt: #111820;
+    --bg-muted: #111820;
+    --text-emphasis: #F1F5F8;
+    --text-color: #D3DBE2;
+    --text-muted: #B0BDCA;
+    --text-link: #389BFF;
+    --text-link-hover: #84BBFD;
+    --border-color: #2D3B48;
+    --border-focus: #389BFF;
+    --btn-primary-bg: #006CCB;
+    --btn-primary-hover: #0057A6;
+    --topnav-bg: #08090A;
+    --topnav-border: #1B2631;
+    --pagination-item-active-bg: #006CCB;
+    /* Same rail row: no blue keeps gray meta text readable at the accent, so
+       the row sits a step deeper and the faint text a step lighter
+       (4.8:1 on the row, 8:1 on the page). */
+    --nav-active-bg: #003F7B;
+    --nav-text-faint: #A3B0BD;
+}
+
+/* IBM Plex Sans Condensed for the display ramp only. h5/h6 and small titles
+   stay Inter: the condensed face reads as a voice at size and as cramped
+   at 14px. */
+h1, h2, h3, h4,
+.type-h1, .type-h2, .type-h3, .type-h4 {
+    font-family: var(--font-heading);
+    font-variation-settings: normal;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+h1, .type-h1 {
+    letter-spacing: -0.01em;
+}
+
+/* ── Covers: one Signal blue, light and gridded ────────────────────────
+   override.css gives each track its own hue (sky, teal, navy, amber, green,
+   terracotta) through the .cover-grad-* presets, and puts a glass hex badge
+   on a saturated gradient. Under the Signal blue palette that reads as six
+   off-brand colours and a lot of weight. So: every preset resolves to the
+   same blues, and the card cover becomes a pale field with a faint grid
+   fading out from the middle and the mascot sitting on it plainly, after
+   mintlify.com's quickstart cards.
+
+   The presets also paint the course hero (.hero--grad, which wants a dark
+   ramp under white text), the pressed track chip and the path-card count
+   pill, so --cover-bg stays a dark Signal ramp for the hero and the card
+   cover draws its own background below. */
+.cover-grad-sky,
+.cover-grad-iris,
+.cover-grad-navy,
+.cover-grad-ember,
+.cover-grad-violet,
+.cover-grad-crimson {
+    --cover-bg: linear-gradient(135deg, #003F7B 0%, #006CCB 100%);
+    --cover-ink: #006CCB;
+    --cover-tint: #389BFF;
+}
+
+/* The dark-mode lift for the navy chip was only needed because navy
+   vanished on the dark page; one blue for every chip makes it moot. */
+html[data-theme="dark"] .uni-track-chip.cover-grad-navy[aria-pressed="true"] {
+    background: var(--cover-ink);
+}
+
+.uni-card .cover--mascot {
+    --grid-line: rgba(0, 108, 203, 0.10);
+    background: #EFF6FF;
+    overflow: hidden;
+}
+
+html[data-theme="dark"] .uni-card .cover--mascot {
+    --grid-line: rgba(56, 155, 255, 0.12);
+    background: #0B1A2B;
+}
+
+/* The grid on its own layer so it can fade toward the edges without fading
+   the mascot. 16px cells, 1px lines. */
+.uni-card .cover--mascot::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-position: center;
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+
+/* Mascot without the glass: no badge face, no rim, no lens filter. */
+.uni-card .cover-hex {
+    width: auto;
+    height: auto;
+}
+
+.uni-card .cover-hex::before,
+.uni-card .cover-hex::after {
+    content: none;
+}
+
+.uni-card .cover-hex img,
+.uni-card .cover-hex img {
+    width: 64px;
+    transform: none;
+    filter: none;
+}
+
+/* Track badge on the mascot's shoulder: with one blue and one mascot on
+   every cover, this is what tells the tracks apart. The icon per track comes
+   from data/track_art.yaml. The white ring cuts it out of the mascot the way
+   an avatar status dot does. */
+.uni-card .cover-hex {
+    position: relative;
+}
+
+.uni-cover-badge {
+    position: absolute;
+    /* In front of the mascot, which override.css lifts to z-index 1 for the
+       old glass layers. */
+    z-index: 2;
+    right: -10px;
+    bottom: -4px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: var(--radius-full);
+    background: #006CCB;
+    color: #FFFFFF;
+    font-size: 15px;
+    box-shadow: 0 0 0 3px #EFF6FF;
+}
+
+html[data-theme="dark"] .uni-cover-badge {
+    box-shadow: 0 0 0 3px #0B1A2B;
+}
+
+/* The same track badge on the landing's path cards, in flow above the
+   title rather than pinned to a mascot. */
+.uni-track-badge {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: var(--spacer-xs);
+    border-radius: var(--radius-full);
+    background: #006CCB;
+    color: #FFFFFF;
+    font-size: 17px;
+}
+
+/* More air in the landing's card grids: wider gutters between cards, and
+   inside a path card a clearer step from badge to title to description. */
+.uni-landing-page .uni-path-grid,
+.uni-landing-page .uni-landing-grid {
+    gap: 1.5rem;
+}
+
+.uni-path-card .card-section {
+    padding: 2rem;
+}
+
+.uni-path-card .uni-track-badge {
+    margin-bottom: 1.25rem;
+}
+
+.uni-path-card h4 + p {
+    margin-top: 0.625rem !important;
+    line-height: 1.6;
+}
+
+/* Badge glyphs are DS brand icons (assets/brand-icons/), set per badge as
+   --brand-icon by the templates. The files are drawn in cyan #24D5F2, off
+   the Signal palette, so each is used as a mask over currentColor (white on
+   the blue disc) rather than shown as an image. */
+.uni-cover-badge::before,
+.uni-track-badge::before {
+    content: "";
+    width: 70%;
+    height: 70%;
+    background: currentColor;
+    -webkit-mask: var(--brand-icon) center / contain no-repeat;
+    mask: var(--brand-icon) center / contain no-repeat;
+}
+
+.uni-cover-badge {
+    width: 32px;
+    height: 32px;
+}
+
+.uni-track-badge {
+    width: 44px;
+    height: 44px;
+}
+
+/* The hero's accent word: override.css paints "University" with a
+   gradient. The title reads plainly in one ink instead, and colour is kept
+   for the things that act (buttons, links, badges). */
+.uni-hero-title__accent,
+html[data-theme="dark"] .uni-hero-title__accent {
+    color: inherit;
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+}
+
+/* ── Page frame ────────────────────────────────────────────────────────
+   The www home frame (scylladb-site-www assets/css/site.css, "HOME FRAME";
+   DESIGN.md there, Layout): one 76rem content column with 1px rules down
+   both edges from 768px, a full-width hairline between sections, and the
+   sections left-aligned inside the column (bar the hero, below). Same
+   numbers as www so the sites line up when you move between them.
+   .uni-frame goes on <main> (landing and catalog); sections are its direct
+   children (no .l-container) so the hairlines run edge to edge. */
+.uni-frame {
+    --frame: 76rem;
+    --gutter: max(1.25rem, calc((100% - var(--frame)) / 2 + 3rem));
+    position: relative;
+    overflow-x: clip;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+@media (min-width: 768px) {
+    /* With the frame lines showing (at 1.25rem in), keep content 1.5rem
+       inside them. */
+    .uni-frame {
+        --gutter: max(2.75rem, calc((100% - var(--frame)) / 2 + 3rem));
+    }
+
+    .uni-frame::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: min(var(--frame), calc(100% - 2.5rem));
+        transform: translateX(-50%);
+        border-left: 1px solid var(--border-color);
+        border-right: 1px solid var(--border-color);
+        pointer-events: none;
+    }
+}
+
+.uni-frame > section {
+    position: relative;
+    margin: 0;
+    padding: 5rem var(--gutter);
+    text-align: left;
+}
+
+/* The section padding is the whole gap; a heading's own top margin would
+   push it off the rule above. */
+.uni-frame > section > :first-child {
+    margin-top: 0;
+}
+
+.uni-frame > section + section {
+    border-top: 1px solid var(--border-color);
+}
+
+/* Hero: the DS quiet .hero, centred. www left-aligns its hero because the
+   Cloud console sits beside it; ours are type only, so left-aligned they
+   would leave half the column empty. The section text-align above would
+   beat .hero--center, so restate it. */
+.uni-frame > .uni-frame-hero {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    text-align: center;
+}
+
+/* The landing is the front door. Its height follows the screen, not the
+   padding: at least 40svh, content centred, so a row of course cards
+   stays above the fold. --hero-cap stops that growth on very tall
+   screens. No max-height: the hero always grows with its content, so
+   nothing overflows on a short or zoomed screen. Based on the DS
+   .hero--display (v0.6.100). */
+.uni-frame > .uni-landing-hero {
+    --hero-cap: 40rem;
+    --hero-min-h: min(40svh, var(--hero-cap));
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--hero-min-h);
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+}
+
+/* Certificates: the brand panel sits inside the column, like www's
+   closing CTA panel, on the same tighter band. */
+.uni-frame > .uni-cert-wrap {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.uni-cert-band {
+    margin: 0;
+}
+
+/* ── Two-tone headings ─────────────────────────────────────────────────
+   www's .www-head: one heading carries both the claim (ink) and its
+   explanation (muted), at one size, left-aligned, with the section's single
+   action on the right. Replaces the h2 + grey intro paragraph. Same size,
+   weight and measure as www. */
+.uni-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin: 0 0 3rem;
+}
+
+.uni-head h2 {
+    margin: 0;
+    max-width: 46ch;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(1.5rem, 2.1vw, 1.875rem);
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--text-emphasis);
+    text-wrap: pretty;
+}
+
+.uni-head__muted {
+    color: var(--text-muted);
+}
+
+.uni-head .btn {
+    flex: none;
+}
+
+/* Beside the help cards the heading gets the narrower column, so it keeps
+   no bottom margin of its own. */
+.uni-help .uni-head {
+    margin: 0;
+}
+
+/* Cover hover, after the isometric grid floor in scylladb.com/product's
+   animations: on hover the flat grid tips back into an isometric plane, a
+   soft Signal blue glow comes up under the mascot, and the mascot lifts.
+   The grid is oversized so the tilted plane still fills the cover. Under
+   reduced motion the hover state applies without the transition. */
+.uni-card .cover--mascot::before {
+    inset: -40%;
+    transform-origin: 50% 50%;
+    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.uni-card .cover--mascot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 55% at 50% 62%, rgba(0, 108, 203, 0.22), transparent 70%);
+    opacity: 0;
+    transition: opacity 500ms ease;
+    pointer-events: none;
+}
+
+html[data-theme="dark"] .uni-card .cover--mascot::after {
+    background: radial-gradient(ellipse 45% 55% at 50% 62%, rgba(56, 155, 255, 0.28), transparent 70%);
+}
+
+.uni-card .cover-hex {
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.uni-card:hover .cover--mascot::before,
+.uni-card:focus-visible .cover--mascot::before {
+    transform: perspective(500px) rotateX(58deg) rotateZ(-45deg) scale(1.1);
+}
+
+.uni-card:hover .cover--mascot::after,
+.uni-card:focus-visible .cover--mascot::after {
+    opacity: 1;
+}
+
+.uni-card:hover .cover-hex,
+.uni-card:focus-visible .cover-hex {
+    transform: translateY(-6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uni-card .cover--mascot::before,
+    .uni-card .cover--mascot::after,
+    .uni-card .cover-hex {
+        transition: none;
+    }
+}
+
+/* The grid layer is 180% of the cover now (inset -40%), so the edge fade has
+   to start and end proportionally sooner to land inside the visible cover. */
+.uni-card .cover--mascot::before {
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 17%, transparent 47%);
+    mask-image: radial-gradient(ellipse at center, #000 17%, transparent 47%);
+}
+
+/* ── Landing: phones and tablets ───────────────────────────────────────
+   The landing was laid out for desktop and scaled down unchanged: a 52px
+   gutter each side (a 360px phone kept 256px for content), 128px between
+   sections, 36px section heads, desktop padding in the certificate band,
+   and hero buttons stacking at two different widths. */
+
+/* The grids' 18rem minimum can't exceed the column it sits in. */
+.uni-landing-page .uni-landing-grid,
+.uni-landing-page .uni-path-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+}
+
+@media (max-width: 767px) {
+    .uni-landing-page {
+        --layout-gutter: 20px;
+        --type-marketing-h2-size: 28px;
+        --type-marketing-h4-size: 18px;
+    }
+
+    .uni-frame > section {
+        padding-top: 3.5rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .uni-frame > .uni-frame-hero {
+        padding-top: 3rem;
+        padding-bottom: 3.5rem;
+    }
+
+    .uni-landing-page .hero__lead {
+        font-size: 18px;
+    }
+
+    .uni-head {
+        margin-bottom: 2rem;
+    }
+
+    /* Hero CTAs: one column, equal width. The template emits the primary
+       first, so the stack and the tab order agree. */
+    .uni-landing-page .hero .hero__actions {
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        max-width: 22rem;
+        margin-inline: auto;
+    }
+
+    .uni-landing-page .hero .hero__actions .btn {
+        justify-content: center;
+    }
+
+    .uni-landing-page .uni-landing-grid,
+    .uni-landing-page .uni-path-grid {
+        gap: 1rem;
+    }
+
+    .uni-path-card .card-section {
+        padding: 1.5rem;
+    }
+
+    .uni-cert-band {
+        padding: 2rem 1.25rem;
+    }
+
+    .uni-help-card .card-section {
+        padding: 1.25rem;
+    }
+}
+
+/* Tablets: the three featured courses fall into two columns, which left the
+   third alone on a row; it spans the full width instead. The help block
+   stacks its intro above two cards side by side rather than squeezing both
+   cards into a narrow right-hand column. */
+@media (min-width: 600px) and (max-width: 1023px) {
+    /* Two columns set outright: auto-fit's two 18rem tracks plus the gap
+       don't fit below ~632px, which dropped small tablets to one column. */
+    .uni-landing-page .uni-landing-grid,
+    .uni-landing-page .uni-path-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .uni-landing-page .uni-landing-grid > :last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .uni-help {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .uni-help__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

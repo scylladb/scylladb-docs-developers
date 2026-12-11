@@ -1,0 +1,143 @@
+@use 'surface-gradients' as sg;
+
+// ── Surface variable overrides ──
+// Inside a surface, content uses the --surface-* variants of the theme tokens.
+// Needed because some themes have a dark page but light surfaces (e.g. scylla:
+// white cards on a dark aurora page → darker text, darker shadows). Each
+// --surface-* falls back to its base token in the generator, so this is a no-op
+// where a theme doesn't override it. (Shadows are re-anchored to
+// --surface-shadow-color in _elevation.scss.)
+// Data containers (.sl styled lists, .tl table-lists, .table-surface wrappers)
+// are surfaces too — they group records the way a card groups content.
+.surface, .card, .section, .dropdown, .morph-box, .modal, .collapsible, .accordion, .sl, .tl, .table-surface, .hero--panel {
+  --text-emphasis: var(--surface-text-emphasis);
+  --text-color: var(--surface-text-color);
+  --text-muted: var(--surface-text-muted);
+  --text-disabled: var(--surface-text-disabled);
+  --text-code: var(--surface-text-code);
+  --text-link: var(--surface-text-link);
+  --text-link-hover: var(--surface-text-link-hover);
+  --bg-muted: var(--surface-bg-muted);
+  --bg-code: var(--surface-bg-code);
+  --bg-surface-alt: var(--surface-bg-alt);
+  --border-color: var(--surface-border-color);
+  --border-faint: var(--surface-border-faint);
+  --border-strong: var(--surface-border-strong);
+  --section-outline-border: var(--surface-section-outline-border);
+  --tab-active-indicator: var(--surface-tab-active-indicator);
+  --tab-hover-bg: var(--surface-tab-hover-bg);
+  // .icon-scylla follows the surface too (like the logo): its glyph switches to
+  // the --icon-scylla-surface variant here. See _mascot.scss.
+  --icon-scylla-content: var(--icon-scylla-surface);
+  // Re-resolve `color` against the surface's own --text-color — otherwise the
+  // element keeps the concrete color inherited from :root and the override above
+  // would only reach descendants that explicitly use var(--text-color).
+  color: var(--text-color);
+}
+
+.surface {
+  background: var(--bg-surface);
+}
+
+.section {
+  background: var(--bg-surface);
+  // Borderless by default (like .card) — elevation does the separating; the
+  // transparent --border-w keeps layout stable for the gradient variants below.
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-2);
+  padding: var(--spacer-sm);
+  margin-bottom: var(--spacer-sm);
+
+  // Brand gradient in the border ring / blurred behind as a colored shadow.
+  &--gradient-border { @include sg.gradient-border; }
+  &--gradient-glow { @include sg.gradient-glow; }
+}
+
+// ── Outline flavor ──
+// Border-only grouping: no fill, no shadow — frames content on whatever
+// background it sits on (quiz questions, form groups). Canonical element is
+// <fieldset> (valid around ANY flow content, not just form controls): its
+// <legend class="section-legend"> hangs on the outline natively — no
+// background masking tricks needed.
+//   <fieldset class="section section--outline">
+//     <legend class="section-legend">Title</legend>
+//     …
+//   </fieldset>
+.section--outline {
+  background: none;
+  box-shadow: none;
+  // Dedicated, themeable frame token (Theme Editor → Borders): falls back to
+  // --border-color on the page / --surface-border-color inside a surface.
+  border-color: var(--section-outline-border);
+  min-inline-size: 0; // fieldset quirk: allow normal shrinking
+
+  // NOT a filled surface: undo the surface token reset above — content keeps
+  // the tokens of the background behind the outline (page or parent surface).
+  --text-emphasis: inherit;
+  --text-color: inherit;
+  --text-muted: inherit;
+  --text-disabled: inherit;
+  --text-code: inherit;
+  --text-link: inherit;
+  --text-link-hover: inherit;
+  --bg-muted: inherit;
+  --bg-code: inherit;
+  --bg-surface-alt: inherit;
+  --border-color: inherit;
+  --border-faint: inherit;
+  --border-strong: inherit;
+  // Inherit = read the PARENT context's value: base token on the page, the
+  // surface remap when the outline sits inside a card/section.
+  --section-outline-border: inherit;
+  --tab-active-indicator: inherit;
+  --tab-hover-bg: inherit;
+  --icon-scylla-content: inherit;
+  color: inherit;
+}
+
+// The hanging title on the outline. Consumer may add type classes
+// (.type-overline for an eyebrow flavor); default reads as a bold label.
+.section-legend {
+  padding-inline: var(--spacer-2xs);
+  font-weight: 600;
+  color: var(--text-emphasis);
+}
+
+// ── Forced surface variants (theme-independent) ──
+// A dark/light surface usable in any theme. As a *context* class (.surface-dark
+// / .surface-light) it only remaps tokens for the subtree (text/components adapt)
+// without setting its own background — pair it with a .bg-* on the same element.
+// As a component modifier (.card--dark/.section--light …) the base .card/.section
+// `background: var(--bg-surface)` picks up the overridden fill automatically.
+// Shadows re-anchor via the existing --surface-shadow-color (see _elevation.scss).
+@mixin surface-scope($p) {
+  // direct-content tokens
+  --text-emphasis: var(--surface-#{$p}-text-emphasis);
+  --text-color: var(--surface-#{$p}-text-color);
+  --text-muted: var(--surface-#{$p}-text-muted);
+  --text-disabled: var(--surface-#{$p}-text-disabled);
+  --text-code: var(--surface-#{$p}-text-code);
+  --border-color: var(--surface-#{$p}-border-color);
+  --border-strong: var(--surface-#{$p}-border-strong);
+  --border-faint: var(--surface-#{$p}-border-faint);
+  --bg-surface: var(--surface-#{$p}-bg);
+  --bg-surface-alt: var(--surface-#{$p}-bg-alt);
+  --bg-muted: var(--surface-#{$p}-bg-muted);
+  // --surface-* indirection so nested .surface/.card/.section adapt too
+  --surface-text-emphasis: var(--surface-#{$p}-text-emphasis);
+  --surface-text-color: var(--surface-#{$p}-text-color);
+  --surface-text-muted: var(--surface-#{$p}-text-muted);
+  --surface-text-disabled: var(--surface-#{$p}-text-disabled);
+  --surface-text-code: var(--surface-#{$p}-text-code);
+  --surface-border-color: var(--surface-#{$p}-border-color);
+  --surface-border-strong: var(--surface-#{$p}-border-strong);
+  --surface-border-faint: var(--surface-#{$p}-border-faint);
+  --surface-bg-alt: var(--surface-#{$p}-bg-alt);
+  --surface-bg-muted: var(--surface-#{$p}-bg-muted);
+  --surface-shadow-color: var(--surface-#{$p}-shadow-color);
+  color: var(--text-color);
+}
+
+.surface-light, .card--light, .section--light { @include surface-scope(light); }
+.surface-dark,  .card--dark,  .section--dark  { @include surface-scope(dark); }

@@ -1,0 +1,75 @@
+{{- /* Footer — Agora DS `.ds-footer` (always a dark surface, theme-aware),
+       carrying the live www.scylladb.com footer content: Product / Resources /
+       Company columns, the GitHub star chip + social row, the legal link row
+       and the trademark line. Links live in data/footer.yaml; site-relative
+       hrefs there are resolved against its `base` because University sits on
+       a different host than the marketing site. */ -}}
+{{- $f := hugo.Data.footer -}}
+{{- $base := $f.base -}}
+
+{{- /* Star count from the GitHub API at build time (Hugo caches the fetch).
+       Production builds only — a dev server shouldn't hang on a network call,
+       and any failure (offline, rate limit, schema change) falls back to the
+       value in the data file rather than breaking the build. */ -}}
+{{- $stars := $f.github.stars_fallback -}}
+{{- if hugo.IsProduction -}}
+  {{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s" $f.github.repo)) -}}
+    {{- with .Value -}}
+      {{- with (unmarshal .Content).stargazers_count -}}
+        {{- $stars = lang.FormatNumberCustom 0 . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<footer class="ds-footer">
+  <div class="ds-footer__top">
+    <div class="ds-footer__brand">
+      <a href="{{ $base }}/" class="ds-footer__logo-link" aria-label="ScyllaDB home"><span class="ds-footer__logo"></span></a>
+      <p class="ds-footer__tagline">{{ $f.tagline }}</p>
+      <div class="ds-footer__social">
+        <a class="ds-footer__social-link uni-footer-stars" href="{{ $f.github.href }}" target="_blank" rel="noopener" aria-label="ScyllaDB on GitHub — {{ $stars }} stars">
+          {{- partial "footer-icon.html" "github" -}}
+          <span class="uni-footer-stars-count">{{ $stars }}</span>
+        </a>
+        {{- range $f.social -}}
+          <a class="ds-footer__social-link" href="{{ .href }}" target="_blank" rel="noopener" aria-label="ScyllaDB on {{ .label }}">{{ partial "footer-icon.html" .icon }}</a>
+        {{- end -}}
+      </div>
+    </div>
+
+    <div class="ds-footer__cols">
+      {{- range $f.columns -}}
+        <div class="ds-footer__col">
+          <h3 class="ds-footer__col-head">{{ .head }}</h3>
+          <ul>
+            {{- range .links -}}
+              <li>
+                <a href="{{ if hasPrefix .h "/" }}{{ $base }}{{ end }}{{ .h }}">{{ .l }}</a>
+                {{- with .badge }}<span class="uni-footer-badge">{{ . }}</span>{{ end -}}
+              </li>
+            {{- end -}}
+          </ul>
+        </div>
+      {{- end -}}
+    </div>
+  </div>
+
+  <div class="ds-footer__bottom">
+    <ul class="ds-footer__legal-links">
+      {{- range $f.legal -}}
+        <li><a href="{{ if hasPrefix .h "/" }}{{ $base }}{{ end }}{{ .h }}">{{ .l }}</a></li>
+      {{- end -}}
+      {{/* The one feedback affordance that is on every page (#156) — the
+           catalog and course pages included, not just lessons. */}}
+      <li><a href="#" data-feedback-open>Send feedback</a></li>
+      {{/* Opens the Osano preferences drawer, same as calculator.scylladb.com.
+           Only when Osano is actually loaded (params.thirdParty), otherwise
+           the link would do nothing. */}}
+      {{- if site.Params.thirdParty }}
+      <li><a href="#" onclick="window.Osano && Osano.cm.showDrawer('osano-cm-dom-info-dialog-open'); return false;">Do Not Sell or Share My Personal Information</a></li>
+      {{- end }}
+    </ul>
+    <p class="ds-footer__legal">{{ now.Year }} {{ $f.copy }}</p>
+  </div>
+</footer>

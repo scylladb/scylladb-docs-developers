@@ -1,0 +1,943 @@
+/*
+ * override.css — shared ScyllaDB site styles (from scylladb-site-university)
+ *
+ * Composed exclusively from DS semantic tokens (scylladb-ds.css).
+ * This file must be loaded AFTER the DS bundle and BEFORE the TRANSITIONAL
+ * custom.css, so DS variables are resolved before use.
+ *
+ * Components added per Phase 2 task:
+ *   Task 5: progress bar (uni-progress / uni-progress__bar / uni-progress__label).
+ *   Labels (chips/badges/tags) use the DS v0.5.27 taxonomy (no local CSS).
+ *   Breadcrumbs use the DS .breadcrumbs component (no local CSS).
+ *   (Later tasks will add catalog, course, section, unit components here.)
+ *
+ * Button mapping note — NO new button CSS needed; DS .btn classes apply directly:
+ *   scylla-btn             → .btn
+ *   scylla-btn--primary    → .btn
+ *   scylla-btn--ghost      → .btn .btn--outlined
+ *   scylla-btn--sm         → .btn .btn--sm
+ *   scylla-btn--text       → .btn .btn--text
+ *
+ * DS tokens confirmed present in scylladb-ds.css (grep verified):
+ *   --text-color, --text-muted, --text-link, --text-link-hover
+ *   --bg-surface, --bg-page, --bg-surface-alt
+ *   --border-color
+ *   --color-primary-50, --color-primary-100, --color-primary-400,
+ *   --color-primary-600, --color-primary-700, --color-primary-800
+ *   --btn-primary-bg          (semantic; adapts light/dark/scylla)
+ *   --status-warning, --status-warning-bg
+ *   --status-info,    --status-info-bg
+ *   --radius-full, --radius-sm, --radius-md
+ *   --spacer-3xs, --spacer-2xs, --spacer-xs
+ *
+ * Concern — purple (video badge): DS has no semantic --status-purple-* token.
+ *   Fallback uses raw palette --color-purple-100 / --color-purple-700 (light-
+ *   biased; acceptable contrast in dark but not fully theme-adaptive).
+ */
+
+/* ═══════════════════════════════════════════════════════════
+   BASE
+   The DS bundle applies font-family / color / background ONLY to .type-*
+   and .bg-page-themed classes — it never styles bare <html>/<body>.
+   University uses semantic uni-* classes + bare elements, so without this
+   the page falls back to serif + unthemed colors (and dark/scylla break,
+   since body bg/text would not follow the theme). Set the brand font +
+   themed page colors on <body> here. (See docs/ds-asks.md — the bundle
+   should ship a base body rule per theme.)
+   ═══════════════════════════════════════════════════════════ */
+body {
+    font-family: var(--font-family);
+    color: var(--text-color);
+    /* The DS page background (tinted gray-100 in light, themed in dark/scylla)
+       — surfaces (.card/.section) read as raised against it. */
+    background: var(--bg-page);
+}
+
+/* Honor the HTML `hidden` attribute. Many components (completion overlay,
+   course progress bar, catalog ribbon/progress/userline/empty-state, quiz
+   result, lab reopen) start `hidden` and are revealed by JS toggling the
+   attribute. A component rule that sets `display:` otherwise overrides
+   `[hidden]` and shows the element permanently (e.g. the course-complete
+   modal firing on page load). This guarantees hidden stays hidden until JS
+   reveals it. */
+[hidden] {
+    display: none !important;
+}
+
+/* Theme switching: the DS .appearance picker (topnav.html) — Light/Dark/
+   System rows (scylla temporarily hidden pending theme polish), no local
+   CSS. Behavior: assets/js/theme-toggle.js. */
+
+/* Backdrop: shipped by the DS bundle (_backdrop.scss) since it graduated from
+   experimental — the vendored copy is gone. .backdrop--wave uses the bundle's
+   own hero-wave asset. */
+
+/* Headings: since DS v0.5.22 the bundle ships element defaults for the full
+   h1–h6 ramp (type tokens + margins + emphasis colors), remapped by
+   .scale-marketing automatically — the local h1–h6 map is gone. */
+
+/* ═══════════════════════════════════════════════════════════
+   TOPNAV BRAND
+   "ScyllaDB | University", the docs.scylladb.com pattern: the logo goes to
+   www, the product name goes home (#129, #220). The DS ships .tn-brand for
+   a single mark, so the group and the product link are local.
+
+   The product name was once here in --text-muted and read as chrome rather
+   than a destination (3278186 swapped it for a nav item). It now takes the
+   nav items' own colour and hover, so it looks like the link it is.
+   ═══════════════════════════════════════════════════════════ */
+
+.tn-brand-group {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacer-xs);
+    flex-shrink: 0;
+    margin-right: var(--spacer-xs);
+}
+
+/* .tn-brand carries the group's right margin in the DS; the group owns it now. */
+.tn-brand-group > .tn-brand {
+    margin-right: 0;
+}
+
+.tn-brand-product {
+    color: var(--topnav-text);
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    border-left: var(--border-w) solid var(--topnav-text);
+    padding-left: var(--spacer-xs);
+    transition: color var(--motion-duration-fast);
+}
+
+.tn-brand-product:hover,
+.tn-brand-product:focus-visible {
+    color: var(--topnav-text-hover);
+}
+
+/* The group's right margin spaces it from .tn-items, which the DS hides at
+   the same breakpoint the hamburger appears. Without the items it only
+   narrows the room left for "University". */
+@media (max-width: 1024px) {
+    .tn-brand-group {
+        margin-right: 0;
+    }
+}
+
+/* Stays visible with the menu collapsed: the drawer has no "University"
+   entry any more, so this is the only way home. To make room, the bar takes
+   the landing's 20px phone gutter (brand.css) instead of the DS's 52px, and
+   the narrowest phones get a slightly smaller logo so it clears the
+   hamburger. */
+@media (max-width: 767px) {
+    .tn {
+        --layout-gutter: 20px;
+    }
+}
+
+@media (max-width: 380px) {
+    .tn-brand-group {
+        gap: var(--spacer-2xs);
+    }
+
+    .tn-brand-mark {
+        width: 128px;
+        height: 32px;
+    }
+
+    .tn-brand-product {
+        padding-left: var(--spacer-2xs);
+    }
+}
+
+/* ── Type scale: the small step was too small ──────────────────────────
+   The DS ships body-small at 11px on the product scale and 12px on marketing,
+   against a 14/16px body. Eleven pixels is not a small body size, it is a
+   caption size, and it is carrying real content here: card descriptions, the
+   results count, footer legal, meta rows. Raised at the root so every use
+   moves together rather than being patched one component at a time.
+
+   Both tokens, because .scale-marketing remaps --type-body-small-size to the
+   marketing one — changing only the first would leave every marketing page
+   untouched, which is most of this site. The step BELOW body is preserved in
+   each scale, so the hierarchy is intact; it is just no longer a cliff. */
+:root {
+    /* A 15px floor under every text step, and 16px for body.
+
+       The DS scale runs 14px body / 11px small / 11px label / 11px overline on
+       the product side and 16/12/12/12 on marketing. The bottom three are
+       caption sizes, and on this site they carry real content: card
+       descriptions, the results count, footer legal, the stat row, every
+       badge. Nothing here is a dense product UI that earns 11px.
+
+       So the steps below body collapse to one 15px step, and the product body
+       joins marketing at 16. The hierarchy under body is carried by colour,
+       weight, case and tracking instead of by a 3px size drop — which is what
+       was distinguishing them at these sizes anyway. */
+    --type-body-size: 16px;
+    --type-bold-size: 16px;
+    /* h6 is a heading, and it shipped at 11px product / 12px marketing —
+       below the floor AND below body. Admin uses it for section headings
+       ("Course aggregates", the generated report titles) and the topnav mega
+       promo uses it for card titles, so these are real headings rendering
+       smaller than the copy under them. 16px, which is where the floor and
+       "not smaller than body" agree. */
+    --type-h6-size: 16px;
+    --type-marketing-h6-size: 16px;
+    --type-body-small-size: 15px;
+    --type-marketing-body-small-size: 15px;
+    --type-small-label-size: 15px;
+    --type-marketing-small-label-size: 15px;
+    --type-overline-size: 15px;
+    --type-marketing-overline-size: 15px;
+}
+
+/* ── Marketing scale: make it reach bare text ──────────────────────────
+   .lt-mkt sets `font-size: var(--type-body-size)` on the BODY, and
+   .scale-marketing sits on <main> INSIDE it. The scale class only remaps
+   tokens — it never restates the font-size — so the base size was resolved
+   once at body against the product token (14px) and inherited from there.
+   Anything without a type class kept 14px on a page whose own body token
+   says 16: the course overview bullet lists, the curriculum meta line, plain
+   paragraphs. The tokens said one thing and the text did another.
+
+   Restating the declaration inside the scope resolves it against the
+   marketing token instead. Elements carrying a type class are unaffected —
+   they set their own size — so this only moves the text that was falling
+   through to the wrong scale. */
+.scale-marketing {
+    font-size: var(--type-body-size);
+}
+
+/* ── Quiz badge: legible in dark ───────────────────────────────────────
+   .badge--info resolves to info-400 on info-950 in the dark theme — a
+   saturated blue on a near-black of the same hue, which is the lowest
+   contrast pairing in the badge set. The lab (warning) and reading (teal)
+   tints clear it; only info does not. Two steps apart instead of five. */
+html[data-theme="dark"] .badge--info {
+    --badge-fg: var(--color-info-200);
+    --badge-bg: var(--color-info-900);
+}
+
+/* ── Topnav: no shadow, and a readable item size ───────────────────────
+   The DS .tn carries a border-bottom AND --shadow-1. Two separators doing one
+   job, and the soft one blurs the edge of a bar that is otherwise crisp. The
+   hairline stays; the shadow goes.
+
+   The item size is no longer set here. .tn-link takes `font: inherit` from
+   the body and its label is a .type-bold, and both of those now resolve to
+   16px off the tokens above — which also reaches the mobile drawer links, a
+   copy of the same labels that a nav-only rule missed. */
+.tn {
+    box-shadow: none;
+}
+
+/* ── Announcement bar (#155) ───────────────────────────────────────────
+   DS .alert carries the palette (one --alert-accent / --alert-bg pair per
+   variant), so the variants cost nothing here. What a full-width bar above the
+   nav needs on top of that: no rounded corners, no bottom margin, one hairline
+   at the bottom only, and a centred row that can wrap on a phone.
+
+   In normal flow above .tn--sticky on purpose — the bar scrolls away, the nav
+   then sticks to the top, and nothing needs a magic offset. */
+.uni-announce {
+    position: relative;
+    margin: 0;
+    border-radius: 0;
+    border-width: 0 0 var(--border-w);
+    /* Right padding clears the dismiss button, which is taken out of the flow
+       below so the message stays centred on the bar rather than on what is
+       left of it. */
+    padding: var(--spacer-2xs) var(--spacer-xl) var(--spacer-2xs) var(--spacer-base);
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacer-sm);
+    flex-wrap: wrap;
+}
+.uni-announce__msg {
+    text-align: center;
+}
+/* The CTA inherits the alert's accent rather than the DS button palette: on
+   .alert--warning a primary-blue button is a second colour saying the same
+   thing, and on a tinted ground it reads as an unrelated control. The
+   underline is .alert a — right for a link in a paragraph, wrong on a button. */
+.uni-announce a.uni-announce__cta,
+.uni-announce a.uni-announce__cta:hover {
+    border: var(--border-w) solid currentColor;
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.uni-announce__close {
+    position: absolute;
+    right: var(--spacer-sm);
+    top: 50%;
+    transform: translateY(-50%);
+    padding: var(--spacer-3xs);
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ── Footer: bigger, and on dark-surface tokens ────────────────────────
+   The footer paints itself --footer-bg (gray-900) in BOTH themes, but takes
+   its text from the page's theme-dependent semantic tokens. In the light
+   theme that is a dark grey on a dark ground: the column links, the legal row
+   and the copyright all measured 2.48:1, the worst text on the site, and it
+   is where the product and legal links live.
+
+   The fix is the DS Surface Token Reset — remap the semantic tokens to their
+   --surface-dark-* counterparts for the subtree, so everything inside
+   resolves against the surface it is actually on rather than against the
+   page. Theme-independent by construction, which is what a fixed-dark region
+   needs. --text-link has no dark-surface counterpart, so it takes a light
+   step off the primary ramp.
+
+   On top of that the links go up a step and out of muted: they were at body
+   size in --text-muted, which made the smallest text on the page also the
+   faintest. */
+.ds-footer {
+    --text-emphasis: var(--surface-dark-text-emphasis);
+    --text-color: var(--surface-dark-text-color);
+    --text-muted: var(--surface-dark-text-muted);
+    --text-link: var(--color-primary-300);
+    --border-color: var(--surface-dark-border-color);
+    --border-faint: var(--surface-dark-border-faint);
+    color: var(--text-color);
+}
+
+.ds-footer__col a {
+    font-size: var(--type-body-large-size, 1.125rem);
+    color: var(--text-color);
+}
+
+.ds-footer__tagline {
+    font-size: var(--type-body-size);
+    color: var(--text-color);
+}
+
+.ds-footer__bottom {
+    font-size: var(--type-body-size);
+    color: var(--text-color);
+}
+
+.ds-footer__legal-links a {
+    color: var(--text-color);
+}
+
+.ds-footer__col-head {
+    font-size: var(--type-body-size);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LABELS: promoted into the DS label taxonomy (bundle v0.5.27) —
+   uni-chip(s) → .tags/.tag (non-interactive content labels),
+   uni-badge/--reading/--lab → .badge.badge--upper + tint
+   (reading=badge--teal, lab=badge--warning, quiz=badge--info),
+   uni-track-chip(s) → .chip-set + .chip.chip--clickable with
+   aria-pressed selected state. No local label CSS remains.
+   ═══════════════════════════════════════════════════════════ */
+
+/* ═══════════════════════════════════════════════════════════
+
+   UNIT PAGE  (Task 9a — courses-unit.html)
+   ─ 3-col shell (left lesson rail | unit body | resources+TOC
+     rail), lab "cinema" dock + layout modes (split/theater/full),
+     hide/reopen, TOC scrollspy.
+   Reference: scylla-uni-shell / -rail / -lab-dock* in custom.css
+     lines 5646–5688, 6257–6711, 7333–7530.
+   DS tokens: --bg-surface, --bg-surface-alt, --bg-page, --bg-code,
+     --border-color, --border-faint, --text-color, --text-emphasis,
+     --text-muted, --text-link, --text-link-hover, --text-code,
+     --color-primary-50/300/700/900/950, --btn-primary-bg,
+     --status-success/success-bg, --radius-sm/md/lg/full,
+     --spacer-*, --font-mono.
+   Raw hex: #fff and white-alpha on the always-dark lab dock chrome
+     (terminal surface stays dark in every theme — same rationale as
+     the course hero).
+   ═══════════════════════════════════════════════════════════ */
+
+/* local nav-height constant (replaces hextra --navbar-height) */
+.uni-unit-shell {
+    --uni-nav-h: 4rem;
+}
+
+/* ── 3-col grid shell ─────────────────────────────────────────
+   The grid comes from the DS .learn-shell scaffold (v0.5.41): rail / content /
+   adjacent TOC areas + elastic empty gutters. Local: height + the lab-mode
+   track retune (wide dock replaces the TOC area, no gutters). */
+main.uni-unit-shell {
+    min-height: calc(100vh - var(--uni-nav-h));
+}
+main.uni-unit-shell--lab {
+    /* First track = --learn-rail-w like the base shell, so the drag-resize
+       (and its persisted width) works identically in lab mode. */
+    --learn-cols: var(--learn-rail-w, 280px) 0 minmax(0, 1fr) minmax(420px, 45vw) 0;
+}
+
+/* ── Rail resizer ─────────────────────────────────────────────
+   The rail scrolls (overflow-y), which would clip a handle inside it — so the
+   handle is a shell-level overlay pinned to the column seam. left tracks
+   --learn-rail-w, so it follows the drag; look/cursor from DS .app-side-resizer. */
+main.uni-unit-shell {
+    position: relative;
+}
+main.uni-unit-shell > .uni-rail-resizer {
+    left: calc(var(--learn-rail-w, 280px) - 5px);
+    right: auto;
+}
+/* DS hides the handle < 1200px (app-shell drawer); the learn rail exists from
+   1024px, so re-show it there. Below 1024 the DS rule keeps it hidden. */
+@media (min-width: 1024px) {
+    main.uni-unit-shell > .uni-rail-resizer {
+        display: block;
+    }
+}
+
+/* ── Side rails ───────────────────────────────────────────── */
+/* Left rail chrome comes from DS .sidebar--static (right hairline + frosted
+   navigation-bg); full height so the edge runs viewport top-to-bottom. The
+   right TOC sits bare on --bg-page; padding = DS .p-base utility. */
+@media (min-width: 1024px) {
+    main.uni-unit-shell .uni-rail--left,
+    main.uni-unit-shell .learn-toc:not(.uni-lab-dock) {
+        position: sticky;
+        top: var(--uni-nav-h);
+        align-self: start;
+        max-height: calc(100vh - var(--uni-nav-h));
+        overflow-y: auto;
+    }
+    main.uni-unit-shell .uni-rail--left {
+        height: calc(100vh - var(--uni-nav-h));
+    }
+}
+@media (max-width: 1023px) {
+    main.uni-unit-shell .uni-rail--left,
+    main.uni-unit-shell .learn-toc:not(.uni-lab-dock) {
+        display: none;
+    }
+}
+
+/* ── Left rail — rides the DS sidebar skin ───────────────────
+   .sidebar.sidebar--static on the aside (navigation-bg + nav tokens), rows
+   are .sb-item(.sb-active), section heads .sb-section (v0.5.59). Local:
+   the completion indicator, lesson title/meta sizing, the eyebrow. */
+/* Back-to-course link: DS .btn.btn--outlined — no local CSS. */
+
+/* Lesson list: bare <ol>; row look comes from .sb-item. */
+.uni-rail__lessons {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.uni-rail__lessons li {
+    /* rows space themselves (.sb-item margins) — not the base content rhythm */
+    margin-bottom: 0;
+}
+.uni-rail__lessons .sb-item {
+    /* Two-line row: dot | title / meta — dot hugs the first line. */
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 var(--spacer-2xs);
+    align-items: start;
+}
+/* Completion indicator — empty circle by default; a fonticon check when the
+   unit is done (JS adds .is-complete from progress). */
+/* Completion indicator: plain DS icon-font glyphs — radio (todo) /
+   check-circle (done), colors from the nav/status tokens. */
+.uni-rail__dot {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    grid-row: 1 / span 2;
+    margin-top: 2px; /* optical alignment with the title's first line */
+}
+.uni-rail__dot::before {
+    content: var(--glyph-radio);
+    font-family: 'fonticon';
+    font-size: 0.9rem;
+    line-height: 1;
+    color: var(--nav-text-faint);
+}
+.uni-rail__lesson.is-current .uni-rail__dot::before {
+    color: var(--nav-text-active);
+}
+.uni-rail__lesson.is-complete .uni-rail__dot::before {
+    content: var(--glyph-check-circle);
+    color: var(--status-success);
+}
+/* Quiz attempted and not passed (#142). A quiz does not block the next unit,
+   so without a state of its own it reads exactly like a unit never opened —
+   and the first sign anything is outstanding is the missing certificate. */
+.uni-rail__lesson.is-outstanding .uni-rail__dot::before {
+    content: var(--glyph-error-outline);
+    color: var(--status-warning);
+}
+.uni-rail__lesson.is-outstanding .uni-rail__lesson-meta {
+    color: var(--status-warning);
+}
+/* Title type = DS .type-small (in the markup). */
+.uni-rail__lesson-title {
+    grid-column: 2;
+}
+.uni-rail__lesson-meta {
+    grid-column: 2;
+    font-size: 0.74rem;
+    color: var(--nav-text-faint);
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+/* Right rail — resource links */
+/* Resources — DS .tl.tl--sm.tl--no-dividers rows (icon-font glyphs,
+   .tl-title, .tl-chev); local: column template + <button> row reset. */
+.uni-res .tl-row {
+    grid-template-columns: auto 1fr auto;
+}
+.uni-res button.tl-row {
+    width: 100%;
+    background: none;
+    border: 0;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+/* ── Unit body column ─────────────────────────────────────── */
+/* Surface + padding ride DS: .section (bg + surface token reset) + the
+   .p-* utilities (.mb-0.p-md on the article). The reading-column cap moved
+   into the DS .learn-shell tracks (minmax(auto, 1100px)) — no local rule. */
+main.uni-unit-shell--lab .uni-unit-main {
+    max-width: none;
+    padding: 1.5rem 1.5rem 2rem;
+}
+
+/* Unit hero: replaced by the DS quiet hero (.hero.hero--sm). */
+
+/* Unit body content (markdown + partials) */
+.uni-unit-content {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--text-color);
+}
+/* Headings ride the DS ramp; local = only the scrollspy offset under the
+   sticky nav. */
+.uni-unit-content h2,
+.uni-unit-content h3 {
+    scroll-margin-top: calc(var(--uni-nav-h, 4rem) + 1rem);
+}
+
+/* Inline code + pre ride the DS base `code` / `pre code` styles (v0.5.39).
+   Fenced code blocks ride the DS .code-block (frame + .code-lang badge +
+   .code-copy, Chroma .highlight aware) as of v0.5.36 — no local CSS. */
+/* Markdown tables: DS base table styles + .table-hover via the render-table
+   hook (layouts/_markup/render-table.html) — no local CSS. */
+
+/* Google-slides embed */
+/* Slides/video embeds: DS .section--outline.p-0.overflow-hidden + .ratio-16x9
+   (see .uni-embed iframe rule above) — no local CSS. */
+
+/* Prev / next unit nav */
+/* Prev/next nav: base <hr> + .hstack.gap-xs (next pinned via .ml-auto).
+   Local: DS .btn is nowrap + overflow:hidden, which clips long unit titles
+   from both ends. Let these wrap, cap each at half the row, and stack them
+   on narrow screens. */
+.uni-unit-nav {
+  align-items: stretch;
+}
+.uni-unit-nav .btn {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: calc(50% - var(--spacer-xs) / 2);
+  white-space: normal;
+  text-wrap: balance;
+}
+.uni-unit-nav .btn--outlined {
+  justify-content: flex-start;
+  text-align: left;
+}
+.uni-unit-nav .btn--primary {
+  justify-content: flex-end;
+  text-align: right;
+}
+.uni-unit-nav .btn > [class^="icon-"] {
+  flex-shrink: 0;
+}
+@media (max-width: 479px) {
+  .uni-unit-nav {
+    flex-direction: column;
+  }
+  .uni-unit-nav .btn {
+    max-width: none;
+  }
+}
+
+/* ── On-this-page TOC (scrollspy) ─────────────────────────── */
+/* "On this page": DS .toc (sticky rail, active marker, .toc-content scroll
+   offsets) — no local rules. */
+
+/* ═══════════════════════════════════════════════════════════
+
+   TOP NAV (.tn) — static open/close only.
+   Placement comes from the DS: full-width .tn bar (inner .tn-bar centers to
+   --layout-max-width), page flow from .lt-mkt on <body>. The DS ships .tn
+   styling only (its React app conditionally mounts panels), so we hide closed
+   panels and reveal on .tn-open.
+   ═══════════════════════════════════════════════════════════ */
+.tn-panel {
+    display: none;
+}
+.tn-item--mega.tn-open > .tn-mega {
+    display: grid;
+}
+.tn-item--dropdown.tn-open > .tn-dropdown {
+    display: block;
+}
+/* DS sets .tn-drawer{display:flex}, which beats the UA [hidden] rule — so the
+   drawer shows on desktop. This author rule restores hidden semantics. */
+.tn-drawer[hidden] {
+    display: none;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   LANDING  (/)
+   uni-landing-page / uni-hero-ctas / uni-head (brand.css) /
+   uni-landing-grid / uni-path-grid / uni-path-card
+   (cert/help bands are DS .hero--panel; sectioning is DS
+   .l-container + .mt-lg/.text-center — uni-landing-section is gone)
+   Course cards reuse .uni-card (CATALOG section above).
+   ═══════════════════════════════════════════════════════════ */
+
+/* Page container ── same shell as .uni-catalog-page. Width discipline is the
+   DS .l-container's job (one wrapper in the template); the landing caps it at
+   72rem by re-scoping the DS token — legit consumer var override. */
+.uni-landing-page {
+    display: block;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    width: 100%;
+    min-height: calc(100vh - var(--navbar-height, 4rem));
+    /* Width, gutters and section rhythm: the landing frame in brand.css. */
+}
+
+/* Hero CTA row */
+/* Hero CTAs ride DS .hero__actions (centered by .hero--center). */
+
+/* ── Landing type: one step up ────────────────────────────────────────
+   The overview page runs a step above the DS marketing scale — 58/43/18
+   against the shipped 50/37/16 — so the front door carries more weight than
+   the pages behind it. Scoped to .uni-landing-page on purpose: the catalog
+   and the course pages keep the DS scale, because they are read rather than
+   scanned and the DS sizes are right for that.
+
+   Redefining the MARKETING tokens is enough, and this is why: .scale-marketing
+   sits on the same <main> as .uni-landing-page and resolves --type-h1-size
+   from --type-marketing-h1-size on that same element. Setting the product
+   tokens here as well would do nothing the marketing ones do not already do,
+   and would quietly bump the topnav and footer chrome, which are outside
+   .uni-landing-page and should stay on the product scale.
+
+   The ratios are the lab's "Large" step, rounded to whole px and nudged where
+   rounding would collapse two steps onto the same size. */
+.uni-landing-page {
+    --type-marketing-h1-size: 58px;
+    --type-marketing-h2-size: 43px;
+    --type-marketing-h3-size: 32px;
+    --type-marketing-h4-size: 24px;
+    --type-marketing-h5-size: 19px;
+    /* Equal to the root value rather than a step above it: the floor binds
+       before the landing's extra step does, at this end of the ladder. */
+    --type-marketing-h6-size: 16px;
+    --type-marketing-subtitle-size: 24px;
+    --type-marketing-body-size: 18px;
+    /* A step above the site's 15px floor, the way the rest of this block sits
+       a step above the DS marketing scale. These were 14px, which was a step
+       up from the DS at the time and is under the floor now. */
+    --type-marketing-body-small-size: 16px;
+    --type-marketing-bold-size: 18px;
+}
+
+/* ── Landing hero type ────────────────────────────────────────────────
+   Typography only: the hero stays the DS quiet .hero.hero--center — no
+   panel, no art, no eyebrow. What is local is the type itself, because
+   the DS marketing h1 is a FIXED 50px at weight 400 (--type-marketing-h1-*):
+   it neither scales with the viewport nor carries enough optical weight to
+   anchor a landing page. Logged in docs/ds-asks.md as a request for a fluid
+   display step; drop these rules if the bundle ships one.
+
+   The ramp below is the other half of the fix. Before, .hero__lead and the
+   description paragraph were both muted grey and the description had no
+   measure cap, so it ran WIDER than the title and the two lines competed.
+   Now: title (emphasis) → lead (text color, 21px) → description (muted,
+   16px), each capped to a readable measure. */
+.uni-hero-title {
+    /* 44px floor (the 19-char title still clears a 360px phone on one line)
+       → 8vw through the middle → 88px cap from ~1100px up. Floor, rate and
+       cap move together with the token step above, so the middle of the range
+       keeps the same shape. The h1 is on this local clamp rather than
+       --type-h1-size, so it needs its own step or it would be the one thing
+       on the page that did not grow. */
+    font-size: clamp(2.75rem, 8vw, 5.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    /* Roboto Flex axes. 'wght' + 'GRAD' add optical weight (GRAD thickens
+       strokes WITHOUT changing advance widths, so the line does not reflow);
+       'opsz' 60 is the DS marketing setting, correct for display sizes. */
+    font-variation-settings: 'opsz' 60, 'wdth' 110, 'wght' 500, 'GRAD' 40;
+}
+
+/* Brand gradient on the second word — the only decorative move on the page.
+   Marketing register: brand teal → brand indigo, no status colors. Steps are
+   chosen per theme for contrast against the page behind them. */
+.uni-hero-title__accent {
+    /* The Glacier pair, matching the backdrop. Was primary-600 →
+       secondary-600; the `secondary` ramp sits at oklch hue ~290 and read as
+       purple on the word, which is the one thing the re-skin is getting rid
+       of. Raw hex rather than tokens because no DS ramp covers a cold teal →
+       steel blue run at these lightnesses — logged as DS ask #6. */
+    --uni-hero-accent-from: #0f6b8c;
+    --uni-hero-accent-to: #1d4e7a;
+
+    /* Fallback first: if background-clip is unsupported or stripped, the word
+       still renders in brand teal rather than transparent. */
+    color: var(--uni-hero-accent-from);
+    background-image: linear-gradient(100deg, var(--uni-hero-accent-from) 10%, var(--uni-hero-accent-to) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    /* The descender of the 'y' is clipped by the text box on some engines
+       without this. */
+    padding-bottom: 0.06em;
+}
+
+html[data-theme="dark"] .uni-hero-title__accent {
+    /* The light pair is near-black on a dark page — lift both ends. */
+    --uni-hero-accent-from: #7fd4e8;
+    --uni-hero-accent-to: #5b9fd4;
+}
+
+/* High-contrast / forced-colors: gradients are discarded and the transparent
+   fill would erase the word. Hand the whole title back to the system colors. */
+@media (forced-colors: active) {
+    .uni-hero-title__accent {
+        background-image: none;
+        -webkit-text-fill-color: currentColor;
+        color: CanvasText;
+    }
+}
+
+/* Lead: promoted out of muted grey, so the three lines step down in tone as
+   well as size — 25% → 46% → 58% lightness, 88px → 24px → 18px.
+
+   The measure tightens with the step. These caps are in ch, which grows with
+   the font size, so at 24px the DS 56ch lead ran wide enough to rival the
+   title again — the exact problem the cap was added to fix. */
+.uni-landing-page .hero__lead {
+    color: var(--text-color);
+    max-width: 46ch;
+}
+
+/* Supporting detail. Before, this line had no measure cap at all and ran
+   WIDER than the title; 56ch matches the DS .hero__lead measure and sets it
+   as two clean lines rather than three with an orphan. */
+.uni-hero-desc {
+    max-width: 50ch;
+    margin: var(--spacer-2xs) auto 0;
+}
+
+/* Landing sections: retired — the DS .l-container (72rem via the page-scoped
+   --layout-max-width above) + .mt-lg + .text-center utilities replaced the
+   local uni-landing-section wrapper. */
+
+/* Featured course card copy. The partial sets .type-small, which is right in
+   the catalog's dense grid but leaves these three at 14px muted next to path
+   cards at 18px — the one paragraph on the landing still hard to read. Landing
+   only: 16px sits between the two without making a 220-character description
+   bulky, and out of muted for the same reason as the section intros. The
+   catalog keeps .type-small as-is. */
+.uni-landing-grid .uni-card .card-section p {
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+/* Featured course cards ── reuses .uni-card */
+.uni-landing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+    text-align: left;
+}
+
+/* Learning path cards ── 18rem min caps the 72rem container at three
+   columns, so the six tracks read as a 3×2 grid (collapsing 2→1 below). */
+.uni-path-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+    text-align: left;
+}
+
+/* ── Path cards: room to breathe, and the track's colour ───────────────
+   Rides DS .card--hoverable + .card-section--fill, count as .tag, decorative
+   .btn--icon.btn--xs arrow. Two local jobs.
+
+   SPACING. The DS section padding is even on all four sides, and
+   .card-section--fill pins the last child to the foot — so on a card whose
+   description runs long (Application Development is four lines) the count row
+   ends up hard against the copy above it and near the bottom edge, while a
+   short card has a pool of space in the middle. A minimum gap above the foot
+   row fixes the crowded case without touching the roomy one, and a little
+   more padding all round stops the text meeting the frame.
+
+   COLOUR. Each card carries the .cover-grad-* class of the track it links to,
+   so the six read as the same six categories as the covers and the filter
+   chips. It lands on the count pill and nowhere else. A coloured rule along
+   the card's top edge was tried and removed: a row of cards each topped with
+   its own accent stripe is a house style rather than a decision, and it read
+   as one. One tinted element per card says the same thing without the tell.
+
+   The accent flips end of the ramp per theme: the inks are dark by design and
+   would vanish on a dark card, the tints are light and would wash out on a
+   white one. */
+.uni-path-card {
+    --path-accent: var(--cover-ink);
+}
+
+html[data-theme="dark"] .uni-path-card {
+    --path-accent: var(--cover-tint);
+}
+
+.uni-path-card .card-section {
+    padding: var(--spacer-base);
+}
+
+/* .card-section--fill already pushes the foot row down; this is the floor
+   under that gap, for the cards where the copy nearly fills the height. */
+.uni-path-card .card-section > .hstack:last-child {
+    padding-top: var(--spacer-base);
+}
+
+.uni-path-card .tag {
+    color: var(--path-accent);
+    border-color: currentColor;
+    background: none;
+}
+
+
+
+
+/* Certificates + help bands: promoted into the DS as the .hero--panel tone
+   (quiet framed band) — the local uni-cert-band / uni-help-band rules are
+   gone; .mt-lg supplies the vertical rhythm, the DS .l-container the width. */
+
+/* Account menu — injected into .tn-tools by assets/js/account.js when signed
+   in. Composes DS .tn-item--dropdown/.tn-panel/.dropdown-item; local rules
+   cover only the avatar and the right-edge panel alignment. */
+/* Account menu (avatar chip, right-aligned dropdown, id block): official DS
+   .tn members as of v0.5.71 — no local CSS. account.js still mounts the item
+   and toggles .tn-open. */
+
+/* ═══════════════════════════════════════════════════════════
+
+   FOOTER — DS .ds-footer with the www content (data/footer.yaml).
+   Only two things aren't in the DS: the GitHub star chip (a social link that
+   carries a count, so it can't stay a fixed-width circle) and the "New" badge
+   next to a column link.
+   ═══════════════════════════════════════════════════════════ */
+
+.uni-footer-stars {
+    width: auto;
+    gap: var(--spacer-3xs);
+    padding: 0 var(--spacer-2xs);
+    border-radius: var(--radius-pill, 999px);
+}
+
+.uni-footer-stars-count {
+    font-size: var(--type-body-small-size);
+    font-weight: 600;
+    line-height: 1;
+}
+
+/* The DS flexes this row but leaves the markers on — strip them here. */
+.ds-footer__legal-links {
+    list-style: none;
+    padding-left: 0;
+}
+
+.uni-footer-badge {
+    display: inline-block;
+    margin-left: var(--spacer-3xs);
+    padding: 0 var(--spacer-3xs);
+    border-radius: var(--radius-sm);
+    background: var(--color-primary-600);
+    color: #fff;
+    /* The 15px floor applies here too — it is a word, not an ornament. */
+    font-size: var(--type-body-small-size);
+    font-weight: 600;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PAGE BACKDROP — Glacier. One fixed layer behind every page, part of the
+   theme rather than a preference.
+
+   There is no picker and nothing stored: the layer is markup in
+   _default/baseof.html and the palette is here, so the page fills are
+   transparent unconditionally. That transparency used to be gated on
+   <html data-uni-bg>, set by assets/js/backgrounds.js when the reader had
+   the backdrop switched on; the script, the appearance-menu rows and the
+   localStorage['scylladb-ds-bg'] preference are all gone. The DS Atmo canvas
+   is not loaded either.
+   ═══════════════════════════════════════════════════════════ */
+
+html,
+body,
+.app-shell,
+.main {
+    background: transparent !important;
+}
+
+/* ── Glacier: a navy floor rising to a steel-ice crest, one linear ramp over
+   three stops. The bright end is a desaturated ice blue (h≈203) rather than
+   Material 500, so the crest reads cold instead of primary-blue.
+
+   18s — the source pen panned in 6s, which reads as a flicker behind body
+   copy. 200% of the viewport on each axis gives the ramp somewhere to travel
+   without either end stop ever reaching the visible field. ── */
+
+.uni-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: #ffffff;
+    background-image: linear-gradient(155deg, #ffffff 0%, #edf4f8 48%, #cbdde8 100%);
+    background-size: 200% 200%;
+    animation: uni-bg-pan 18s ease infinite;
+}
+
+/* Dark Glacier: the same ramp and travel, floored in navy. */
+html[data-theme="dark"] .uni-bg {
+    background-color: #061421;
+    background-image: linear-gradient(155deg, #061421 0%, #0e3050 48%, #1e5f84 100%);
+}
+
+@keyframes uni-bg-pan {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .uni-bg {
+        animation: none;
+    }
+}
+
+/* ═══════════════════════════════════════════════════════════

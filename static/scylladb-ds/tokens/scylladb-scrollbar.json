@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "description": "Custom scrollbar tokens (WebKit pseudo-elements + Firefox standard properties). Generated into scss/_scrollbar.scss by generate-scrollbar.js; edited live via the Scrollbar Editor.",
+  "scrollbar": {
+    "size": 10,
+    "radius": 8,
+    "track": "transparent",
+    "thumb": "var(--border-strong)",
+    "thumbHover": "var(--color-primary-300)"
+  }
+}

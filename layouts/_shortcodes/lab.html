@@ -1,0 +1,7 @@
+{{- /* Instruqt hands-on lab, in the page. Param: src (the embed URL). */ -}}
+<div class="section section--outline p-0 overflow-hidden docs-lab">
+  <iframe src="{{ .Get "src" }}" title="Hands-on lab" loading="lazy"
+    sandbox="allow-forms allow-modals allow-popups allow-same-origin allow-scripts allow-popups-to-escape-sandbox"
+    allow="clipboard-read; clipboard-write; fullscreen" allowfullscreen></iframe>
+</div>
+<p class="type-small text-muted mt-2xs"><a href="{{ .Get "src" }}" target="_blank" rel="noopener">Open the lab in a new tab</a></p>

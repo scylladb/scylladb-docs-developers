@@ -1,0 +1,4 @@
+{{- /* Raw HTML passthrough. Markdown escapes raw HTML (hugo.yaml,
+       goldmark unsafe: false); this is the one deliberate way round it, for
+       interactive widgets the Markdown can't express. Keep it rare. */ -}}
+{{ .Inner | safeHTML }}

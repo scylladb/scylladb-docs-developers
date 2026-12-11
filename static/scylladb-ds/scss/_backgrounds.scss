@@ -1,0 +1,23 @@
+// ══════════════════════════════════════════════════════════
+// BACKGROUNDS — page / surface background presets
+// Auto-generated from scylladb-backgrounds.json
+// Run: node generate-backgrounds.js
+//
+// Each preset is one `background` shorthand exposed both as a .bg-<name>
+// utility class and (when assigned) as --page-bg on a [data-theme].
+// .bg-page-themed reads --page-bg with a fallback to the theme --bg-page.
+// ══════════════════════════════════════════════════════════
+
+// ── Preset utility classes ──
+.bg-depth-light { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'140'%20height%3D'140'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.65'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%20opacity%3D'0.040'%2F%3E%3C%2Fsvg%3E") 0 0 / 140px 140px repeat, radial-gradient(1400px 800px at 50% 0%, color-mix(in oklch, var(--color-accent-50) 70%, transparent), transparent 85%) center / cover no-repeat fixed, radial-gradient(1600px 900px at 50% 100%, color-mix(in oklch, var(--color-secondary-200) 65%, transparent), transparent 80%) center / cover no-repeat fixed, linear-gradient(180deg, #e8eaf2 0%, #eee9f3 100%) center / cover no-repeat fixed; }
+.bg-depth-dark { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'140'%20height%3D'140'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.65'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%20opacity%3D'0.060'%2F%3E%3C%2Fsvg%3E") 0 0 / 140px 140px repeat, radial-gradient(1400px 800px at 50% 0%, color-mix(in oklch, var(--color-accent-900) 95%, transparent), transparent 90%) center / cover no-repeat fixed, radial-gradient(1600px 900px at 50% 100%, color-mix(in oklch, var(--color-secondary-950) 95%, transparent), transparent 85%) center / cover no-repeat fixed, linear-gradient(180deg, #0d0f1e 0%, #0c0a20 100%) center / cover no-repeat fixed; }
+.bg-depth-scylla { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'140'%20height%3D'140'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.65'%20numOctaves%3D'2'%20stitchTiles%3D'stitch'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%20opacity%3D'0.060'%2F%3E%3C%2Fsvg%3E") 0 0 / 140px 140px repeat, radial-gradient(1400px 800px at 50% 0%, color-mix(in oklch, var(--color-info-700) 40%, transparent), transparent 85%) center / cover no-repeat fixed, radial-gradient(1600px 900px at 50% 100%, color-mix(in oklch, var(--color-gray-950) 77%, transparent), transparent 80%) center / cover no-repeat fixed, linear-gradient(180deg, #0a1520 0%, #0d0e2a 100%) center / cover no-repeat fixed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-depth-light { background-attachment: scroll; }
+  .bg-depth-dark { background-attachment: scroll; }
+  .bg-depth-scylla { background-attachment: scroll; }
+}
+
+// ── Page background helper ──
+.bg-page-themed { background: var(--page-bg, var(--bg-page)); }

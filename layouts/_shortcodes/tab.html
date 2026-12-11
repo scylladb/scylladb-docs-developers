@@ -1,0 +1,8 @@
+{{- /* One tab inside {{< tabs >}}. Its body is Markdown. */ -}}
+{{- $title := .Get "title" | default (.Get 0) -}}
+{{- with .Parent -}}
+  {{- $tabs := .Store.Get "tabs" | default slice -}}
+  {{- .Store.Set "tabs" ($tabs | append (dict "title" $title "body" ($.Inner | $.Page.RenderString (dict "display" "block")))) -}}
+{{- else -}}
+  {{- errorf "tab shortcode outside tabs in %s" .Position -}}
+{{- end -}}
