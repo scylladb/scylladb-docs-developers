@@ -1,0 +1,137 @@
+// ══════════════════════════════════════════════════════════
+// CODE — block and inline code display with copy support
+// ══════════════════════════════════════════════════════════
+
+// ── Block ──
+
+.code-block {
+  position: relative; // anchors the optional .code-lang corner badge
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacer-xs);
+  background: var(--bg-code);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: var(--spacer-xs) var(--spacer-sm);
+  margin-block: 0 var(--spacer-sm); // same flow rhythm as <p>
+
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-line-height);
+  color: var(--text-code);
+  overflow-x: auto;
+
+  pre {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  // Comments derive from the theme's code color (dimmed); .p/.v accents are
+  // deliberate fixed syntax colors. The --light variants below are forced
+  // light surfaces (theme-independent by design), so they keep primitives.
+  .c { color: color-mix(in oklch, var(--text-code) 55%, transparent); }
+  .p { color: var(--color-primary-300); }
+  .v { color: var(--color-warning-300); }
+}
+
+.code-block--light {
+  background: var(--color-gray-50);
+  color: var(--color-primary-800);
+
+  .c { color: var(--color-gray-400); }
+  .p { color: var(--color-primary-600); }
+  .v { color: var(--color-warning-600); }
+}
+
+// ── Language badge (optional) ──
+// The tag IS the DS badge — canonical markup, as the block's first child:
+//   <span class="badge badge--upper badge--purple code-lang">cql</span>
+// .code-lang only pins it to the top-left corner (tab shape: outer corners
+// follow the block, only bottom-right keeps the badge radius); the sibling
+// rule pushes the code below it.
+
+.code-lang {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: calc(var(--radius-sm) - var(--border-w)) 0 var(--radius-sm) 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+// Hugo/Chroma: `{{ highlight }}` wraps the <pre> in a .highlight div — make it
+// behave like the bare <pre> child (fills the flex row, no own chrome).
+.code-block .highlight {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+
+  pre {
+    margin: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+}
+
+// Headroom under the corner badge for whatever holds the code — a bare <pre>,
+// Chroma's .highlight wrapper, or any other container. Scoped under
+// .code-block (and AFTER the .highlight zeroing above) so it outranks it.
+.code-block .code-lang + * {
+  margin-top: var(--spacer-sm);
+}
+
+// ── Copy button ──
+
+.code-copy {
+  flex-shrink: 0;
+  padding: var(--spacer-3xs);
+  background: none;
+  border: none;
+  border-radius: var(--radius-sm);
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity var(--motion-duration-fast), background var(--motion-duration-fast);
+
+  &:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, .1);
+  }
+
+  svg { display: block; width: 16px; height: 16px; }
+}
+
+.code-block--light .code-copy:hover {
+  background: var(--color-gray-200);
+}
+
+// ── Inline ──
+
+.code-inline {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg-code);
+  border-radius: var(--radius-sm);
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-line-height);
+  color: var(--text-code);
+  white-space: nowrap;
+}
+
+.code-inline--light {
+  background: var(--color-gray-50);
+  color: var(--color-primary-800);
+}

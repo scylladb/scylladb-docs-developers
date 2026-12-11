@@ -1,0 +1,83 @@
+// ══════════════════════════════════════════════════════════
+// ALERTS — inline status messages (info / success / warning / error)
+// Fully driven by the --status-* semantic pairs, which adapt per
+// theme (e.g. info-600 on info-50 in light, info-400 on info-950 in
+// dark/scylla) — so an alert reads correctly on any page or surface.
+// Supersedes the legacy .info-box.
+// ══════════════════════════════════════════════════════════
+
+.alert {
+  // Variant remaps these two; everything else derives from them.
+  --alert-accent: var(--status-info);
+  --alert-bg: var(--status-info-bg);
+
+  // display:flex would beat the UA's [hidden] rule — keep the attribute working
+  // for JS-toggled alerts (validation results, async banners).
+  &[hidden] { display: none; }
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-xs) var(--spacer-sm);
+  border: var(--border-w) solid color-mix(in oklch, var(--alert-accent) 35%, transparent);
+  border-radius: var(--radius-md);
+  background: var(--alert-bg);
+  color: var(--alert-accent);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+  margin-bottom: var(--spacer-base);
+
+  a { color: inherit; text-decoration: underline; }
+
+  // The global `strong { color: var(--text-emphasis) }` resolves against the
+  // page/surface, not the alert bg — inside an alert everything stays in the
+  // accent color, which the --status-* pair guarantees readable.
+  strong, .alert-title { color: inherit; }
+}
+
+.alert--info    { --alert-accent: var(--status-info);    --alert-bg: var(--status-info-bg); } // explicit alias of the default
+.alert--success { --alert-accent: var(--status-success); --alert-bg: var(--status-success-bg); }
+.alert--warning { --alert-accent: var(--status-warning); --alert-bg: var(--status-warning-bg); }
+.alert--error   { --alert-accent: var(--status-error);   --alert-bg: var(--status-error-bg); }
+
+// Brand-accent callout (notes/tips — NOT a status): no --status-primary pair
+// exists, so the wash derives from the accent itself and stays theme-safe.
+.alert--primary {
+  --alert-accent: var(--color-primary-600);
+  --alert-bg: color-mix(in oklch, var(--color-primary-600) 10%, transparent);
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  margin-top: 2px; // optical alignment with the first text line
+}
+
+.alert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.alert-title {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.alert-close {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 2px;
+  margin: 0 calc(var(--spacer-3xs) * -1);
+  border-radius: var(--radius-sm);
+  line-height: 0;
+  opacity: .7;
+  transition: opacity var(--motion-duration-fast) var(--motion-ease),
+              background var(--motion-duration-fast) var(--motion-ease);
+
+  &:hover {
+    opacity: 1;
+    background: color-mix(in oklch, var(--alert-accent) 14%, transparent);
+  }
+}

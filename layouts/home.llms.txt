@@ -1,0 +1,7 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ range (partial "docs/flat.html" hugo.Data.nav) -}}
+- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end -}}

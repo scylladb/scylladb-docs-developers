@@ -1,0 +1,179 @@
+{{- /* Top navigation — faithful Hugo port of Agora's TopNav.tsx (.tn).
+       Driven by data/topnav.yaml (shape = TopNavConfig). The DS ships the
+       styling only; open/close + mobile behavior is the small script below.
+       Closed panels are hidden via .tn rules in override.css. */ -}}
+{{- $c := hugo.Data.topnav -}}
+<div class="tn tn--sticky" data-tn>
+  <div class="tn-bar">
+    {{- /* Logo → www, product name → the product's own homepage, as docs does.
+           Two links, not one: the logo is the company mark and leaving the site
+           is the right destination for it, but it was also the only thing in
+           the corner that looked clickable, so "go home" took you off the site
+           (#129). `product` is optional — omit it and this renders as before. */ -}}
+    <span class="tn-brand-group">
+      <a class="tn-brand" href="{{ $c.brand.href }}" aria-label="{{ $c.brand.label }}"><span class="tn-brand-mark" role="img" aria-label="{{ $c.brand.label }}"></span></a>
+      {{- with $c.brand.product -}}
+        <a class="tn-brand-product type-bold" href="{{ $c.brand.productHref | default "/" }}">{{ . }}</a>
+      {{- end -}}
+    </span>
+
+    <nav class="tn-items">
+      {{- range $i, $item := $c.items -}}
+        {{- if eq $item.type "link" -}}
+          <a class="tn-item tn-link" href="{{ $item.href }}"><span class="type-bold">{{ $item.label }}</span></a>
+        {{- else -}}
+          <div class="tn-item tn-item--{{ $item.type }}" data-tn-item>
+            <button type="button" class="tn-trigger" aria-haspopup="menu" aria-expanded="false" data-tn-trigger>
+              <span class="type-bold">{{ $item.label }}</span>
+              <span class="tn-chevron icon-chevron-down" aria-hidden="true"></span>
+            </button>
+            {{- if eq $item.type "mega" -}}
+              {{- with $item.mega -}}
+                <div class="dropdown tn-panel tn-mega" role="menu">
+                  {{- with .promo -}}
+                    <a class="tn-mega-promo surface-dark" href="{{ .href }}">
+                      {{ with .icon }}<span class="icon-{{ . }}" aria-hidden="true" style="font-size:26px"></span>{{ end }}
+                      <span class="type-h6">{{ .title }}</span>
+                      {{ with .desc }}<span class="type-small text-muted">{{ . }}</span>{{ end }}
+                      {{ with .cta }}<span class="tn-mega-promo-cta"><span class="type-small">{{ . }}</span><span class="icon-arrow-right" aria-hidden="true"></span></span>{{ end }}
+                    </a>
+                  {{- end -}}
+                  {{- range .columns -}}
+                    <div class="tn-mega-col">
+                      <div class="type-small tn-mega-heading text-emphasis">{{ .heading }}</div>
+                      <ul>{{ range .links }}<li>{{ partial "tn-linkrow.html" . }}</li>{{ end }}</ul>
+                    </div>
+                  {{- end -}}
+                  {{- with .cta -}}
+                    <div class="tn-mega-cta">
+                      <div class="type-bold">{{ .title }}</div>
+                      {{ with .desc }}<div class="type-small text-muted mb-xs">{{ . }}</div>{{ end }}
+                      <a class="btn btn--sm" href="{{ .href }}">{{ .button }}</a>
+                    </div>
+                  {{- end -}}
+                </div>
+              {{- end -}}
+            {{- else -}}
+              <div class="dropdown tn-panel tn-dropdown" role="menu">
+                <ul>{{ range $item.links }}<li>{{ partial "tn-linkrow.html" . }}</li>{{ end }}</ul>
+              </div>
+            {{- end -}}
+          </div>
+        {{- end -}}
+      {{- end -}}
+    </nav>
+
+    <div class="tn-tools">
+      {{- if $c.themeToggle -}}
+        {{- /* DS canonical .appearance picker (theme rows only; no background
+               rows and no Full-width row). The page backdrop is baked into the
+               theme — see PAGE BACKDROP in assets/css/override.css — so there
+               is nothing to pick.
+               Theme behavior in assets/js/theme-toggle.js (DS state convention:
+               pref in localStorage['scylladb-ds-theme'], resolved theme on
+               <html data-theme>). The .dropdown surface re-derives its own
+               tokens, so it reads correctly inside the dark .tn bar.
+               NOTE: the Scylla theme row is temporarily hidden (visual bugs in
+               University) — restore the menuitemradio row + JS/init prefs once
+               the theme is polished. */ -}}
+        <div class="appearance">
+          <button type="button" class="btn btn--icon btn--sm" aria-haspopup="menu" aria-expanded="false" aria-label="Appearance" data-appearance-btn>
+            <span class="icon-monitor" aria-hidden="true" data-appearance-icon></span>
+          </button>
+          <div class="dropdown appearance-menu" role="menu" hidden>
+            <span class="dropdown-label">Appearance</span>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-pref="light">
+              <span class="icon-sun" aria-hidden="true"></span>
+              <span class="appearance-label">Light</span>
+              <span class="icon-check appearance-check" aria-hidden="true" hidden></span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-pref="dark">
+              <span class="icon-moon" aria-hidden="true"></span>
+              <span class="appearance-label">Dark</span>
+              <span class="icon-check appearance-check" aria-hidden="true" hidden></span>
+            </button>
+            <button type="button" class="dropdown-item" role="menuitemradio" aria-checked="false" data-theme-pref="system">
+              <span class="icon-monitor" aria-hidden="true"></span>
+              <span class="appearance-label">System</span>
+              <span class="icon-check appearance-check" aria-hidden="true" hidden></span>
+            </button>
+          </div>
+        </div>
+      {{- end -}}
+      {{- with $c.actions -}}
+        <div class="tn-actions">
+          {{- range . -}}
+            <a class="btn btn--sm{{ if eq .variant "text" }} btn--text{{ else if eq .variant "outlined" }} btn--outlined{{ end }}" href="{{ .href }}">{{ .label }}</a>
+          {{- end -}}
+        </div>
+      {{- end -}}
+    </div>
+
+    <button type="button" class="tn-hamburger" aria-label="Menu" aria-expanded="false" data-tn-toggle>
+      <span class="icon-menu" aria-hidden="true" style="font-size:22px"></span>
+    </button>
+  </div>
+
+  {{- /* Mobile drawer */ -}}
+  <div class="tn-drawer" data-tn-drawer hidden>
+    {{- range $c.items -}}
+      {{- if eq .type "link" -}}
+        <a class="tn-drawer-link" href="{{ .href }}"><span class="type-bold">{{ .label }}</span></a>
+      {{- else -}}
+        <div class="tn-drawer-group">
+          <div class="type-small text-muted tn-drawer-heading">{{ .label }}</div>
+          {{- $links := .links -}}{{- if eq .type "mega" -}}{{- $links = slice -}}{{- range .mega.columns -}}{{- range .links -}}{{- $links = $links | append . -}}{{- end -}}{{- end -}}{{- end -}}
+          {{- range $links -}}<a class="tn-drawer-link tn-drawer-sub" href="{{ .href }}">{{ with .icon }}<span class="icon-{{ . }}" aria-hidden="true"></span>{{ end }}<span>{{ .title }}</span></a>{{- end -}}
+        </div>
+      {{- end -}}
+    {{- end -}}
+    <div class="tn-drawer-footer">
+      {{- with $c.actions -}}{{- range . -}}<a class="btn btn--sm{{ if eq .variant "text" }} btn--text{{ else if eq .variant "outlined" }} btn--outlined{{ end }}" href="{{ .href }}">{{ .label }}</a>{{- end -}}{{- end -}}
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    document.querySelectorAll('[data-tn]').forEach(function (tn) {
+      var items = tn.querySelectorAll('[data-tn-item]');
+      function closeAll(except) {
+        items.forEach(function (it) {
+          if (it === except) return;
+          it.classList.remove('tn-open');
+          var t = it.querySelector('[data-tn-trigger]'); if (t) t.setAttribute('aria-expanded', 'false');
+        });
+      }
+      items.forEach(function (it) {
+        var trigger = it.querySelector('[data-tn-trigger]');
+        var panel = it.querySelector('.tn-panel');
+        // Hover intent: close after a grace period so the pointer can travel to
+        // the panel (also diagonally, briefly leaving the item); re-entering the
+        // item or the panel cancels the pending close.
+        var timer = null;
+        function cancelClose() { if (timer) { clearTimeout(timer); timer = null; } }
+        function open() { cancelClose(); closeAll(it); it.classList.add('tn-open'); trigger.setAttribute('aria-expanded', 'true'); }
+        function close() { cancelClose(); it.classList.remove('tn-open'); trigger.setAttribute('aria-expanded', 'false'); }
+        function scheduleClose() { cancelClose(); timer = setTimeout(close, 300); }
+        trigger.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (it.classList.contains('tn-open')) close(); else open();
+        });
+        it.addEventListener('mouseenter', open);
+        it.addEventListener('mouseleave', scheduleClose);
+        if (panel) {
+          panel.addEventListener('mouseenter', cancelClose);
+          panel.addEventListener('mouseleave', scheduleClose);
+        }
+      });
+      document.addEventListener('click', function (e) { if (!tn.contains(e.target)) closeAll(null); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { closeAll(null); var d = tn.querySelector('[data-tn-drawer]'); if (d) d.hidden = true; }
+      });
+      var ham = tn.querySelector('[data-tn-toggle]'), drawer = tn.querySelector('[data-tn-drawer]');
+      if (ham && drawer) ham.addEventListener('click', function () { drawer.hidden = !drawer.hidden; ham.setAttribute('aria-expanded', drawer.hidden ? 'false' : 'true'); });
+    });
+  })();
+</script>
+{{- /* Signed-in account menu is injected by assets/js/account.js (bundled in
+       baseof) — it hides the Sign In action and mounts the avatar dropdown. */ -}}

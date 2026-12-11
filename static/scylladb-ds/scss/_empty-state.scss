@@ -1,0 +1,26 @@
+// ══════════════════════════════════════════════════════════
+// EMPTY STATE — the centered "nothing here" pattern: mascot art, one plain
+// message line, one quiet action. Deliberately minimal: regular body text
+// (no bold), action = .btn--sm.btn--outlined. Born in University's catalog
+// ("No courses match your filters").
+// ══════════════════════════════════════════════════════════
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacer-xs);
+  padding: var(--spacer-md) var(--spacer-sm);
+  text-align: center;
+
+  p { margin: 0; }
+}
+
+// The mascot illustration (assets/mascot/*.svg — magnifying-glass is the
+// canonical "no results" pick).
+.empty-state-art {
+  width: 88px;
+  max-width: 100%;
+  height: auto;
+}

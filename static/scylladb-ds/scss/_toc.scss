@@ -1,0 +1,87 @@
+// ══════════════════════════════════════════════════════════
+// TABLE OF CONTENTS — "On this page" right-rail nav + scrollspy
+// In-page wayfinding: a sticky list of the section headings on the page, with
+// the current section highlighted as you scroll (scrollspy — behavior JS in the
+// React Toc component / get-component toc). Theme-aware via semantic tokens.
+// ══════════════════════════════════════════════════════════
+
+.toc {
+  position: sticky;
+  // Sit below the sticky topbar; a base-spacer of breathing room above.
+  top: calc(var(--topbar-h, 64px) + var(--spacer-base));
+  align-self: start;            // in a grid/flex row, don't stretch full height
+  max-height: calc(100vh - var(--topbar-h, 64px) - var(--spacer-lg));
+  overflow-y: auto;
+  font-size: var(--type-body-small-size);
+}
+
+.toc-title {
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  font-variation-settings: var(--type-small-label-fvs);
+  text-transform: var(--type-small-label-text-transform);
+  letter-spacing: var(--type-small-label-letter-spacing);
+  color: var(--text-muted);
+  margin-bottom: var(--spacer-2xs);
+  padding-left: var(--spacer-sm);
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  // The rail the active marker rides on.
+  border-left: var(--border-w) solid var(--border-color);
+}
+
+.toc-item { margin: 0; }
+
+.toc-link {
+  display: block;
+  padding: var(--spacer-3xs) var(--spacer-sm);
+  // Pull left so the marker border overlaps the list's rail line.
+  margin-left: calc(var(--border-w) * -1);
+  border-left: 2px solid transparent;
+  color: var(--text-muted);
+  text-decoration: none;
+  line-height: 1.4;
+  transition: color var(--motion-duration-fast) var(--motion-ease),
+    border-color var(--motion-duration-fast) var(--motion-ease);
+
+  &:hover { color: var(--text-color); }
+
+  // Set by the scrollspy on the section currently in view.
+  &.is-active {
+    color: var(--text-link);
+    border-left-color: var(--text-link);
+    font-weight: 600;
+  }
+}
+
+// Nested headings — one indent step per depth. The React <Toc> emits both the
+// class and data-depth (relative to the shallowest item), so consumers can style
+// arbitrary depth off [data-depth] if a single sub level isn't enough.
+.toc-link--sub  { padding-left: var(--spacer-base); }
+.toc-link--sub2 { padding-left: var(--spacer-lg); }
+
+// Content headings the TOC points at need a scroll offset so smooth-scroll /
+// deep-links don't tuck them under the sticky topbar. Two ways:
+//   • per-heading: add .toc-target to each target, OR
+//   • once, on the content container: put .toc-content on the wrapper and every
+//     id'd heading inside gets the offset (ideal for markdown→HTML content).
+.toc-target,
+.toc-content :is(h2, h3, h4, h5, h6)[id] {
+  scroll-margin-top: calc(var(--topbar-h, 64px) + var(--spacer-sm));
+}
+
+// ── Showcase demo layout (docs only) ───────────────────────
+.toc-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: var(--spacer-lg);
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+    .toc { display: none; }   // the rail collapses on narrow content
+  }
+}

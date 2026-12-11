@@ -1,0 +1,721 @@
+{
+  "$comment": "Maintained catalog of canonical HTML markup per component, served by the MCP (get-component) and shipped in dist-ds/. Keys match the SCSS module names in scss/ (buttons, cards, …). Each component has `examples` ({label, html}); interactive ones may also carry `js` ({label, code}) — a framework-agnostic vanilla-JS REFERENCE for the behavior (resize, open/close, toggle) that consumers adapt to React/Vue/Hugo, not a drop-in. Keep markup in sync with the showcase pages' HTML/Usage tabs and skill-usage.md — the HTML tab is the source of truth. Classes only, no inline styles; reference var(--…) tokens, never raw values.",
+  "version": 1,
+  "components": {
+    "buttons": {
+      "desc": "Contained (filled) buttons. Bare .btn is the neutral default; .btn--primary is explicit opt-in. Don't pass a size for normal buttons (md is default). .btn--loading shows a spinner + hides the label + blocks clicks; the React <Button> adds it automatically while an async onClick (one returning a Promise) is pending — see the reference JS for the framework-agnostic pattern.",
+      "examples": [
+        {
+          "label": "Default + primary",
+          "html": "<button class=\"btn\">Cancel</button>\n<button class=\"btn btn--primary\">Save changes</button>"
+        },
+        {
+          "label": "Colors",
+          "html": "<button class=\"btn btn--secondary\">Secondary</button>\n<button class=\"btn btn--error\">Delete</button>\n<button class=\"btn btn--success\">Confirm</button>"
+        },
+        {
+          "label": "Sizes",
+          "html": "<button class=\"btn btn--lg btn--primary\">Get started</button>\n<button class=\"btn\">Default</button>\n<button class=\"btn btn--sm\">Small</button>\n<button class=\"btn btn--xs\">Tiny</button>"
+        },
+        {
+          "label": "Icon + FAB",
+          "html": "<button class=\"btn btn--icon\" aria-label=\"Edit\"><span class=\"icon-edit\" aria-hidden=\"true\"></span></button>\n<button class=\"btn btn--fab btn--primary\" aria-label=\"Add\"><span class=\"icon-plus\" aria-hidden=\"true\"></span></button>"
+        },
+        {
+          "label": "Loading / disabled",
+          "html": "<button class=\"btn btn--primary btn--loading\">Saving</button>\n<button class=\"btn\" disabled>Disabled</button>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Spinner on an async click",
+          "code": "// Toggle .btn--loading around an async action so the click shows a spinner, and\n// ignore repeat clicks until it settles. (Agora's React <Button> does this for\n// you when its onClick returns a Promise; this is the portable pattern.)\nasync function runWithSpinner(btn, action) {\n  if (btn.classList.contains('btn--loading')) return; // already pending\n  btn.classList.add('btn--loading');\n  btn.setAttribute('aria-busy', 'true');\n  try {\n    await action();\n  } finally {\n    btn.classList.remove('btn--loading');\n    btn.removeAttribute('aria-busy');\n  }\n}\n\nconst btn = document.querySelector('.btn--save');\nbtn.addEventListener('click', () => runWithSpinner(btn, () => api.save(form)));"
+        }
+      ]
+    },
+    "cards": {
+      "desc": "Anything with a border + background starts with .card (it wires theme colors). Add your own class for LAYOUT only — never re-declare background/border/radius/color. Don't nest .card inside .section. Headings in .card-header get .m-0. .card-section--fill fills the card as a column and pins its last row to the bottom - equal-height link-card grids with mixed description lengths (v0.5.82).",
+      "examples": [
+        {
+          "label": "Basic",
+          "html": "<div class=\"card\">\n  <div class=\"card-section\">Card body content.</div>\n</div>"
+        },
+        {
+          "label": "Header / footer",
+          "html": "<div class=\"card\">\n  <div class=\"card-header\"><h3 class=\"m-0\">Title</h3></div>\n  <div class=\"card-section\">Body.</div>\n  <div class=\"card-divider\"></div>\n  <div class=\"card-footer\"><button class=\"btn btn--primary\">Action</button></div>\n</div>"
+        },
+        {
+          "label": "Modifiers",
+          "html": "<div class=\"card card--sm card--hoverable\">Compact, lifts on hover.</div>\n<div class=\"card card--dashed card--flush\">Dashed, no padding.</div>"
+        }
+      ]
+    },
+    "inputs": {
+      "desc": "Text inputs & fields. .form-field wraps a label + control; .form-input is the control. Variants: --error, --sm, --compact, --disabled on the field; --textarea on the input. .input-clear = the shared round clear-field icon button (muted → error tint on hover) used next to any clearable input (global search, column filter); show it only while the field has content.",
+      "examples": [
+        {
+          "label": "Field",
+          "html": "<div class=\"form-field\">\n  <label class=\"form-label\" for=\"email\">Email</label>\n  <input class=\"form-input\" id=\"email\" type=\"email\" placeholder=\"you@scylladb.com\">\n</div>"
+        },
+        {
+          "label": "Error + helper",
+          "html": "<div class=\"form-field form-field--error\">\n  <label class=\"form-label\" for=\"pw\">Password</label>\n  <input class=\"form-input\" id=\"pw\" type=\"password\">\n  <p class=\"form-helper\">Must be at least 8 characters.</p>\n</div>"
+        },
+        {
+          "label": "Textarea",
+          "html": "<div class=\"form-field\">\n  <label class=\"form-label\" for=\"notes\">Notes</label>\n  <textarea class=\"form-input form-input--textarea\" id=\"notes\" rows=\"4\"></textarea>\n</div>"
+        }
+      ]
+    },
+    "selects": {
+      "desc": "Native select styled with .form-input (or .form-select). Compact variant .form-input--compact. For rich menus use the .dropdown component.",
+      "examples": [
+        {
+          "label": "Select",
+          "html": "<div class=\"form-field\">\n  <label class=\"form-label\" for=\"region\">Region</label>\n  <select class=\"form-input\" id=\"region\">\n    <option>us-east-1</option>\n    <option>eu-west-1</option>\n  </select>\n</div>"
+        }
+      ]
+    },
+    "choice": {
+      "desc": "Checkboxes, radios, toggles. The real <input> is hidden inside a <label>; the box/dot/track is a sibling span. Group with .choice-group (+ --row / --error).",
+      "examples": [
+        {
+          "label": "Checkbox",
+          "html": "<label class=\"checkbox\">\n  <input type=\"checkbox\" checked>\n  <span class=\"checkbox-box\"></span>\n  <span class=\"choice-label\">Enable backups</span>\n</label>"
+        },
+        {
+          "label": "Radio group",
+          "html": "<div class=\"choice-group\">\n  <label class=\"radio\">\n    <input type=\"radio\" name=\"tier\" checked>\n    <span class=\"radio-dot\"></span>\n    <span class=\"choice-label\">Standard</span>\n  </label>\n  <label class=\"radio\">\n    <input type=\"radio\" name=\"tier\">\n    <span class=\"radio-dot\"></span>\n    <span class=\"choice-label\">Enterprise</span>\n  </label>\n</div>"
+        },
+        {
+          "label": "Toggle",
+          "html": "<label class=\"toggle\">\n  <input type=\"checkbox\" checked>\n  <span class=\"toggle-track\"></span>\n  <span class=\"choice-label\">Dark mode</span>\n</label>"
+        }
+      ]
+    },
+    "alerts": {
+      "desc": "Inline alerts. .alert is info by default; add --info (explicit alias) / --success / --warning / --error, or --primary for a brand-accent NOTE/TIP callout (not a status - never use it for state). Use .alert-icon / .alert-body / .alert-title inside. Don't use the deprecated .info-box.",
+      "examples": [
+        {
+          "label": "Info (default)",
+          "html": "<div class=\"alert\">\n  <span class=\"alert-icon icon-info\" aria-hidden=\"true\"></span>\n  <div class=\"alert-body\">\n    <div class=\"alert-title\">Heads up</div>\n    Maintenance is scheduled for Sunday.\n  </div>\n</div>"
+        },
+        {
+          "label": "Error + dismiss",
+          "html": "<div class=\"alert alert--error\">\n  <span class=\"alert-icon icon-alert-circle\" aria-hidden=\"true\"></span>\n  <div class=\"alert-body\">Could not connect to the cluster.</div>\n  <button class=\"alert-close\" aria-label=\"Dismiss\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n</div>"
+        }
+      ]
+    },
+    "chips": {
+      "desc": "The INTERACTIVE member of the label family: filters, selections, input tokens (badge = static status/kind metadata, tag = content classification). Soft-filled pill; colors --primary/--secondary/--info/--success/--warning/--error; .chip--sm compact; .chip--clickable for interactive; SELECTED state (solid primary fill) via aria-pressed=\"true\" on button chips or .is-active — new in 0.5.27. Optional .chip-icon, .chip-spinner, .chip-close (dismiss). Wrap sets in .chip-set.",
+      "examples": [
+        {
+          "label": "Chip set",
+          "html": "<div class=\"chip-set\">\n  <span class=\"chip\"><span class=\"chip-label\">Default</span></span>\n  <span class=\"chip chip--primary\"><span class=\"chip-icon icon-label\" aria-hidden=\"true\"></span><span class=\"chip-label\">Tagged</span></span>\n  <span class=\"chip chip--info\"><span class=\"chip-label\">Provisioning</span><span class=\"chip-spinner\" aria-hidden=\"true\"></span></span>\n  <span class=\"chip chip--success\"><span class=\"chip-label\">Active</span><button class=\"chip-close icon-cancel-circle\" aria-label=\"Remove\"></button></span>\n</div>"
+        },
+        {
+          "label": "Filter chips (selected via aria-pressed)",
+          "html": "<!-- filter chips: buttons; aria-pressed drives the solid selected fill -->\n<div class=\"chip-set\" role=\"group\" aria-label=\"Track filter\">\n  <button type=\"button\" class=\"chip chip--clickable\" aria-pressed=\"true\">All</button>\n  <button type=\"button\" class=\"chip chip--clickable\" aria-pressed=\"false\">Fundamentals</button>\n  <button type=\"button\" class=\"chip chip--clickable\" aria-pressed=\"false\">AI</button>\n</div>"
+        }
+      ]
+    },
+    "badges": {
+      "desc": "Tiny NON-interactive status/kind/count labels — never clickable (interactive = chip; content classification = tag). Default neutral; semantic status tints .badge--success/--info/--warning/--error (theme-aware --status-* pairs, reserve for real state); category accents .badge--teal/--indigo/--purple/--magenta (qualitative --category-* pairs — kinds, tracks). .= micro kind-label flavor (mono, uppercase, radius-sm) for curriculum/list rows (absorbs University uni-course-unit__kind).",
+      "examples": [
+        {
+          "label": "Status + category tints",
+          "html": "<!-- badge = tiny NON-interactive status / kind / count metadata -->\n<span class=\"badge\">draft</span>\n<span class=\"badge badge--success\">completed</span>\n<span class=\"badge badge--info\">new</span>\n<span class=\"badge badge--error\">3 failed</span>\n<!-- category accents (qualitative --category-* pairs) -->\n<span class=\"badge badge--teal\">reading</span>\n<span class=\"badge badge--purple\">video</span>"
+        },
+        {
+          "label": "Kind micro-labels (--upper)",
+          "html": "<!-- micro kind-label in curriculum / list rows: mono + uppercase + squarer -->\n<span class=\"badge badge--teal\">Reading</span>\n<span class=\"badge badge--warning\">Lab</span>\n<span class=\"badge badge--info\">Quiz</span>\n<span class=\"badge badge--purple\">Video</span>"
+        }
+      ]
+    },
+    "tags": {
+      "desc": "Content classification labels (topics, versions) — neutral mono pills. Static <span> or a plain <a> link; wrap in .tags. NOT a control: filter rows are chips (button.chip.chip--clickable + aria-pressed) — button.tag/.tag--active were removed in 0.5.27. Taxonomy: badge = status/kind metadata, tag = classification, chip = interactive.",
+      "examples": [
+        {
+          "label": "Tags",
+          "html": "<div class=\"tags\">\n  <span class=\"tag\">NoSQL</span>\n  <span class=\"tag\">Data Modeling</span>\n  <a class=\"tag\" href=\"/topics/vector-search\">Vector Search</a>\n</div>"
+        }
+      ]
+    },
+    "tabs": {
+      "desc": "Default underline tabs are LEFT-ALIGNED at natural width over a full-width track; .tabs-fill restores the equal-width stretch. Default (underline) variant unless told otherwise. .tabs-pill for mode switches/filters; .tabs-contained for a self-framed widget; .tabs-compact only for tight spots. The active tab gets .active; panels use .tab-content.",
+      "examples": [
+        {
+          "label": "Underline (default)",
+          "html": "<div class=\"tabs-nav\" role=\"tablist\">\n  <button class=\"tab-label active\" role=\"tab\" aria-selected=\"true\">Overview</button>\n  <button class=\"tab-label\" role=\"tab\">Metrics</button>\n  <button class=\"tab-label\" role=\"tab\">Settings</button>\n</div>\n<div class=\"tab-content\">Overview panel.</div>"
+        },
+        {
+          "label": "Pill",
+          "html": "<div class=\"tabs-nav tabs-pill\" role=\"tablist\">\n  <button class=\"tab-label active\" role=\"tab\" aria-selected=\"true\">Light</button>\n  <button class=\"tab-label\" role=\"tab\">Dark</button>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Switch active tab",
+          "code": "// Tabs — move .active + aria-selected to the clicked tab and show its panel.\n// Tabs are .tab-label inside .tabs-nav; panels are .tab-content in the same order.\nconst nav = document.querySelector('.tabs-nav');\nconst tabs = [...nav.querySelectorAll('.tab-label')];\nconst panels = [...document.querySelectorAll('.tab-content')];\ntabs.forEach((tab, i) => tab.addEventListener('click', () => {\n  tabs.forEach((t) => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });\n  tab.classList.add('active');\n  tab.setAttribute('aria-selected', 'true');\n  panels.forEach((p, j) => { p.hidden = j !== i; });\n}));"
+        }
+      ]
+    },
+    "tooltip": {
+      "desc": "CSS-only tooltip: .tooltip-wrap around the trigger + a .tooltip with a direction modifier. Shows on hover/focus-within. Keep the text short (no wrapping).",
+      "examples": [
+        {
+          "label": "Tooltip",
+          "html": "<span class=\"tooltip-wrap\">\n  <button class=\"btn btn--icon\" aria-label=\"Info\"><span class=\"icon-info\" aria-hidden=\"true\"></span></button>\n  <span class=\"tooltip tooltip--top\" role=\"tooltip\">Rebalances shards</span>\n</span>"
+        }
+      ]
+    },
+    "hero": {
+      "desc": "Marketing banner block. Slots: .hero__inner > .hero__eyebrow / __title / __lead / __actions. Quiet by default; tone scale quiet → panel → brand. Tone panels: .hero--panel (quiet FRAMED surface band — bg-surface-alt fill + border, no dark reset; joins the Surface Token Reset like .section, so it reads as a light surface on the scylla theme’s dark page), .hero--brand (dark gradient, token reset → plain .btn/.btn--primary render inverted), .hero--cover (custom image via --hero-cover: url(…), dimmed by --hero-cover-opacity; .hero-cover-datacenter = bundled demo preset), .hero--aurora (slow ambient glows, --hero-aurora-duration). Sizes .hero--sm/--lg, alignment .hero--center, quiet separator .hero--bordered. Panels compose with .backdrop presets (--wave/--glow/--grid). .hero--grad paints the panel with a .cover-grad-* preset (--cover-bg) - the same gradient recipe card covers use, so a hero can match its catalog cover; shares --brand's dark token reset. .hero-mascot = decorative mascot pinned to the right edge under the content (hidden < 768px). Compose: class=\"hero hero--grad cover-grad-iris backdrop backdrop--wave\" + <img class=\"hero-mascot\" ...> (v0.5.81).",
+      "examples": [
+        {
+          "label": "Brand panel",
+          "html": "<header class=\"hero hero--brand backdrop backdrop--wave\">\n  <div class=\"hero__inner\">\n    <p class=\"hero__eyebrow\">Data Modeling · Intermediate</p>\n    <h1 class=\"hero__title\">ScyllaDB Data Modeling</h1>\n    <p class=\"hero__lead\">Design schemas that scale: partitions, clustering keys and access patterns.</p>\n    <div class=\"hero__actions\">\n      <a class=\"btn btn--primary\" href=\"#\">Start course</a>\n      <a class=\"btn\" href=\"#\">See curriculum</a>\n    </div>\n  </div>\n</header>"
+        },
+        {
+          "label": "Cover image (custom via --hero-cover)",
+          "html": "<header class=\"hero hero--brand hero--cover\" style=\"--hero-cover: url('/images/covers/my-article.jpg');\">\n  <div class=\"hero__inner\">\n    <p class=\"hero__eyebrow\">Operations</p>\n    <h1 class=\"hero__title\">Running ScyllaDB in production</h1>\n  </div>\n</header>"
+        },
+        {
+          "label": "Quiet (inner page)",
+          "html": "<header class=\"hero hero--sm hero--bordered\">\n  <div class=\"hero__inner\">\n    <h1 class=\"hero__title\">High Availability</h1>\n    <p class=\"hero__lead\">Replication, consistency and what happens when a node goes away.</p>\n  </div>\n</header>"
+        },
+        {
+          "label": "Panel band (centered strip)",
+          "html": "<!-- quiet band (cert / help / CTA strip). The heading ELEMENT can be an h2\n     when the hero is a section within a page — .hero__title + .hero--sm set the size. -->\n<section class=\"hero hero--panel hero--sm hero--center\">\n  <div class=\"hero__inner\">\n    <h2 class=\"hero__title\">Get certified in ScyllaDB</h2>\n    <p class=\"hero__lead\">Finish the course track, then take the certification exam — free.</p>\n    <div class=\"hero__actions\">\n      <a class=\"btn btn--primary\" href=\"#\">Take the exam</a>\n    </div>\n  </div>\n</section>"
+        }
+      ]
+    },
+    "theme-switcher": {
+      "desc": "Canonical theme switching — use this instead of hand-rolling. Two tiers: .theme-toggle = one icon button flipping light↔dark (icon swap is pure CSS from html[data-theme]: moon shows in light, sun in dark; JS only flips the attribute) · .appearance = anchored wrap + .appearance-menu (.dropdown panel) with Light/Dark/Scylla/System menuitemradio rows and OPTIONAL .appearance-row toggle rows (Atmo background, Depth background, Full width) — omit rows the site doesn't support; Atmo and Depth are MUTUALLY EXCLUSIVE page backgrounds (one bg choice — turning one on turns the other off); .appearance-menu--up opens upward. In an app topbar style the trigger as .topbar-btn.topbar-theme-btn instead of .btn--icon. STATE CONVENTION: preference in localStorage 'scylladb-ds-theme' (light|dark|scylla|system), resolved theme on <html data-theme> (always concrete), window event 'scylladb-theme-change' after each change; Full width = <html data-layout=\"full\"> + localStorage 'scylladb-ds-layout'. The legacy sidebar .theme-switcher is DEPRECATED (Iliad-only, pending migration). Atmo for NON-React consumers: the bundle ships js/atmo.js (vanilla WebGL port) - <script src=\"<bundle>/js/atmo.js\" defer> self-inits, draws the .atmo-canvas backdrop, sets <html data-atmo> (bundle CSS makes page fills transparent), reads per-theme kind from localStorage['scylladb-ds-bg'] and exposes window.scyllaAtmo { kind, setKind, apply } for the appearance-menu Atmo row (v0.5.73).",
+      "examples": [
+        {
+          "label": "Simple toggle (light ↔ dark)",
+          "html": "<button type=\"button\" class=\"btn btn--icon theme-toggle\" aria-label=\"Switch theme\">\n  <span class=\"icon-moon theme-toggle-moon\" aria-hidden=\"true\"></span>\n  <span class=\"icon-sun theme-toggle-sun\" aria-hidden=\"true\"></span>\n</button>"
+        },
+        {
+          "label": "Appearance menu (full)",
+          "html": "<div class=\"appearance\">\n  <button type=\"button\" class=\"btn btn--icon\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Appearance\">\n    <span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"dropdown appearance-menu\" role=\"menu\" hidden>\n    <span class=\"dropdown-label\">Appearance</span>\n    <div class=\"dropdown-divider\"></div>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"light\"><span class=\"icon-sun\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Light</span></button>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"dark\"><span class=\"icon-moon\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Dark</span></button>\n    <button type=\"button\" class=\"dropdown-item dropdown-item--active\" role=\"menuitemradio\" aria-checked=\"true\" data-theme-pref=\"scylla\"><span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Scylla</span><span class=\"icon-check appearance-check\" aria-hidden=\"true\"></span></button>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"system\"><span class=\"icon-monitor\" aria-hidden=\"true\"></span><span class=\"appearance-label\">System</span></button>\n    <div class=\"dropdown-divider\"></div>\n    <!-- OPTIONAL rows — omit the ones your site doesn't support -->\n    <label class=\"dropdown-item appearance-row\"><span class=\"icon-cloud\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Atmo background</span><span class=\"toggle\"><input type=\"checkbox\" data-appearance-atmo><span class=\"toggle-track\" aria-hidden=\"true\"></span></span></label>\n    <label class=\"dropdown-item appearance-row\"><span class=\"icon-layers\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Depth background</span><span class=\"toggle\"><input type=\"checkbox\" data-appearance-depth><span class=\"toggle-track\" aria-hidden=\"true\"></span></span></label>\n    <label class=\"dropdown-item appearance-row\"><span class=\"icon-resize\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Full width</span><span class=\"toggle\"><input type=\"checkbox\" data-appearance-fullwidth><span class=\"toggle-track\" aria-hidden=\"true\"></span></span></label>\n  </div>\n</div>"
+        },
+        {
+          "label": "Appearance menu (themes only)",
+          "html": "<div class=\"appearance\">\n  <button type=\"button\" class=\"btn btn--icon\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Appearance\">\n    <span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span>\n  </button>\n  <div class=\"dropdown appearance-menu\" role=\"menu\" hidden>\n    <span class=\"dropdown-label\">Appearance</span>\n    <div class=\"dropdown-divider\"></div>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"light\"><span class=\"icon-sun\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Light</span></button>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"dark\"><span class=\"icon-moon\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Dark</span></button>\n    <button type=\"button\" class=\"dropdown-item dropdown-item--active\" role=\"menuitemradio\" aria-checked=\"true\" data-theme-pref=\"scylla\"><span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Scylla</span><span class=\"icon-check appearance-check\" aria-hidden=\"true\"></span></button>\n    <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"system\"><span class=\"icon-monitor\" aria-hidden=\"true\"></span><span class=\"appearance-label\">System</span></button>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Theme state convention (boot + setTheme)",
+          "code": "// CONVENTION (all DS sites):\n//   localStorage 'scylladb-ds-theme' = PREFERENCE: light|dark|scylla|system\n//   <html data-theme>                = RESOLVED theme (always concrete)\n//   window event 'scylladb-theme-change' fires after every change\nconst KEY = 'scylladb-ds-theme';\nconst root = document.documentElement;\nconst sysDark = matchMedia('(prefers-color-scheme: dark)');\nconst resolve = (pref) => pref === 'system' ? (sysDark.matches ? 'dark' : 'light') : pref;\nfunction setTheme(pref) {\n  root.setAttribute('data-theme', resolve(pref));\n  localStorage.setItem(KEY, pref);\n  window.dispatchEvent(new Event('scylladb-theme-change'));\n}\n// Boot: run this INLINE in <head> before the stylesheet so the page never\n// flashes the wrong theme. Pick your site's default pref ('light' here).\nsetTheme(localStorage.getItem(KEY) || 'light');\nif (localStorage.getItem('scylladb-ds-layout') === 'full') root.setAttribute('data-layout', 'full');\n// Follow the OS while the preference is 'system'.\nsysDark.addEventListener('change', () => {\n  if ((localStorage.getItem(KEY) || 'light') === 'system') setTheme('system');\n});"
+        },
+        {
+          "label": "Simple toggle (.theme-toggle)",
+          "code": "// Flip light ↔ dark. The icon swap is pure CSS ([data-theme='dark'] shows\n// the sun glyph) — no icon JS needed.\ndocument.querySelector('.theme-toggle').addEventListener('click', () => {\n  setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');\n});"
+        },
+        {
+          "label": "Appearance menu (.appearance)",
+          "code": "// Open/close + theme radios + the optional rows.\nconst wrap = document.querySelector('.appearance');\nconst btn = wrap.querySelector('[aria-haspopup]');\nconst menu = wrap.querySelector('.appearance-menu');\nconst close = () => { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); };\nbtn.addEventListener('click', () => {\n  menu.hidden = !menu.hidden;\n  btn.setAttribute('aria-expanded', String(!menu.hidden));\n});\ndocument.addEventListener('mousedown', (e) => { if (!wrap.contains(e.target)) close(); });\ndocument.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });\n\n// Theme radios: active row + check glyph follow the stored preference.\nfunction sync() {\n  const pref = localStorage.getItem(KEY) || 'light';\n  menu.querySelectorAll('[data-theme-pref]').forEach((item) => {\n    const on = item.dataset.themePref === pref;\n    item.classList.toggle('dropdown-item--active', on);\n    item.setAttribute('aria-checked', String(on));\n    let check = item.querySelector('.appearance-check');\n    if (on && !check) {\n      check = document.createElement('span');\n      check.className = 'icon-check appearance-check';\n      check.setAttribute('aria-hidden', 'true');\n      item.appendChild(check);\n    }\n    if (!on && check) check.remove();\n  });\n}\nmenu.querySelectorAll('[data-theme-pref]').forEach((item) => {\n  item.addEventListener('click', () => { setTheme(item.dataset.themePref); sync(); });\n});\nsync();\n\n// OPTIONAL Full-width row → data-layout=\"full\" on <html> (drops the\n// .main-stage width cap) + persisted.\nconst fw = menu.querySelector('[data-appearance-fullwidth]');\nif (fw) {\n  fw.checked = localStorage.getItem('scylladb-ds-layout') === 'full';\n  fw.addEventListener('change', () => {\n    localStorage.setItem('scylladb-ds-layout', fw.checked ? 'full' : 'capped');\n    if (fw.checked) root.setAttribute('data-layout', 'full');\n    else root.removeAttribute('data-layout');\n  });\n}\n\n// OPTIONAL Atmo + Depth rows → site-specific hooks (Agora drives its shader\n// background; Depth applies the static .bg-depth-<theme> preset). They are\n// MUTUALLY EXCLUSIVE page backgrounds: turning one on turns the other off\n// (re-dispatching 'change' so both sides broadcast their new state).\nconst atmo = menu.querySelector('[data-appearance-atmo]');\nconst depth = menu.querySelector('[data-appearance-depth]');\nif (atmo) atmo.addEventListener('change', () => {\n  if (atmo.checked && depth && depth.checked) { depth.checked = false; depth.dispatchEvent(new Event('change')); }\n  window.dispatchEvent(new CustomEvent('scylladb-atmo-change', { detail: { enabled: atmo.checked } }));\n});\nif (depth) depth.addEventListener('change', () => {\n  if (depth.checked && atmo && atmo.checked) { atmo.checked = false; atmo.dispatchEvent(new Event('change')); }\n  window.dispatchEvent(new CustomEvent('scylladb-depth-change', { detail: { enabled: depth.checked } }));\n});"
+        }
+      ]
+    },
+    "breadcrumbs": {
+      "desc": "Hierarchical page-path trail (WAI-ARIA breadcrumb pattern): <nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\"> wrapping an <ol>. Crumbs before the last are links; the current page is a <span aria-current=\"page\">. The slash separator is CSS-generated (li + li::before) — no separator markup.",
+      "examples": [
+        {
+          "label": "Trail",
+          "html": "<nav class=\"breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"/\">Home</a></li>\n    <li><a href=\"/clusters\">Clusters</a></li>\n    <li><span aria-current=\"page\">scylla-prod-eu</span></li>\n  </ol>\n</nav>"
+        }
+      ]
+    },
+    "pagination": {
+      "desc": "Pager for tables/lists. Prev/next are .btn--icon; page buttons are .pagination-item (+ --active). Optional .pagination-info and .pagination-size (rows-per-page).",
+      "examples": [
+        {
+          "label": "Full",
+          "html": "<div class=\"pagination\">\n  <div class=\"pagination-pages\">\n    <button class=\"btn btn--icon btn--sm\" disabled aria-label=\"Previous page\"><span class=\"icon-chevron-left\" aria-hidden=\"true\"></span></button>\n    <button class=\"pagination-item pagination-item--active\">1</button>\n    <button class=\"pagination-item\">2</button>\n    <button class=\"pagination-item\">3</button>\n    <span class=\"pagination-ellipsis\">…</span>\n    <button class=\"pagination-item\">13</button>\n    <button class=\"btn btn--icon btn--sm\" aria-label=\"Next page\"><span class=\"icon-chevron-right\" aria-hidden=\"true\"></span></button>\n  </div>\n  <span class=\"pagination-info\">1–25 of 320</span>\n</div>"
+        },
+        {
+          "label": "Simple",
+          "html": "<div class=\"pagination\">\n  <div class=\"pagination-pages\">\n    <button class=\"btn btn--icon btn--sm\" disabled aria-label=\"Previous page\"><span class=\"icon-chevron-left\" aria-hidden=\"true\"></span></button>\n    <button class=\"btn btn--icon btn--sm\" aria-label=\"Next page\"><span class=\"icon-chevron-right\" aria-hidden=\"true\"></span></button>\n  </div>\n  <span class=\"pagination-info\">Page 1 of 13</span>\n</div>"
+        }
+      ]
+    },
+    "stats": {
+      "desc": "At-a-glance metric strip. .stats wraps .stat cells; each is a LABEL OVER A VALUE: .stat-label (.type-small-label.text-muted) first, then .stat-value (.type-h3 for numbers, .type-h5 for short text values) with an optional trailing .stat-unit (.type-body). Hairline dividers come from the 1px grid gap; --stats-col-min tunes the column minimum.",
+      "examples": [
+        {
+          "label": "Stats",
+          "html": "<div class=\"stats\">\n  <div class=\"stat\">\n    <span class=\"stat-label type-small-label text-muted\">ops / sec</span>\n    <span class=\"stat-value type-h3\">1.2<span class=\"stat-unit type-body\">M</span></span>\n  </div>\n  <div class=\"stat\">\n    <span class=\"stat-label type-small-label text-muted\">uptime</span>\n    <span class=\"stat-value type-h3\">99.99<span class=\"stat-unit type-body\">%</span></span>\n  </div>\n  <div class=\"stat\">\n    <span class=\"stat-label type-small-label text-muted\">level</span>\n    <span class=\"stat-value type-h5\">Intermediate</span>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "backdrop": {
+      "desc": "Decorative art pinned BEHIND a section's content (::before art layer; children render above). Set --backdrop-art to any image/gradient, or use a preset: .backdrop--glow (brand glow from bottom-centre, theme-aware), .backdrop--grid (fading tech grid), .backdrop--wave (bundled assets/backgrounds/hero-wave.svg pinned to the bottom). .backdrop--overlay adds a tint/scrim between art and content (--backdrop-overlay). Composes with .hero and .section.",
+      "examples": [
+        {
+          "label": "Wave under a hero",
+          "html": "<section class=\"hero hero--center backdrop backdrop--wave\">\n  <div class=\"hero__inner\">\n    <h1 class=\"hero__title\">Build low-latency apps</h1>\n    <p class=\"hero__lead\">Predictable performance at scale.</p>\n  </div>\n</section>"
+        },
+        {
+          "label": "Glow + grid presets",
+          "html": "<section class=\"section backdrop backdrop--glow\">\n  <h2>Glow</h2>\n</section>\n<section class=\"section backdrop backdrop--grid\">\n  <h2>Grid</h2>\n</section>"
+        },
+        {
+          "label": "Custom art + overlay",
+          "html": "<section class=\"section backdrop backdrop--overlay\" style=\"--backdrop-art: url('/assets/backgrounds/hero-datacenter.svg')\">\n  <h2>Custom art</h2>\n</section>"
+        }
+      ]
+    },
+    "cover": {
+      "desc": "Media area for the top of a .card (the card rounds its corners; standalone it's a plain rectangle). Give it a height and either a background-image, or the gradient/mascot flavor: .cover--mascot = flat gradient that CENTERS ITS CHILDREN - canonical child is the .cover-hex mascot badge (semi-transparent hex plate + <img> inside), but any content works. Pick the gradient with a token-built .cover-grad-<name> preset (sky, iris, navy, ember, violet, crimson - from the covers tokens) or set --cover-bg inline for a custom one. Pin a .badge to the cover corner with .cover-pin (top-right; --left flips) - e.g. a Completed ribbon. University's course-card cover is the reference. Cards need NO --flush for covers: the card itself is unpadded (padding lives on .card-section), so the cover bleeds edge-to-edge while the body keeps its padding. Size covers with the --cover-h var on the consumer (e.g. .uni-card { --cover-h: 160px }) instead of a height rule (v0.5.82).",
+      "examples": [
+        {
+          "label": "Image cover card",
+          "html": "<div class=\"card\">\n  <div class=\"cover\" style=\"height: 160px; background-image: url('/assets/backgrounds/hero-datacenter.svg')\"></div>\n  <div class=\"card-section\">\n    <h3 class=\"m-0\">Course title</h3>\n    <p class=\"text-muted\">Short description.</p>\n  </div>\n</div>"
+        },
+        {
+          "label": "Mascot cover (gradient preset) + pinned ribbon",
+          "html": "<div class=\"card card--hoverable\">\n  <div class=\"cover cover--mascot cover-grad-navy\" style=\"height: 140px\">\n    <span class=\"cover-hex\"><img src=\"/scylladb-ds/assets/mascot/operator.svg\" alt=\"\"></span>\n    <span class=\"badge badge--success cover-pin\">Completed</span>\n  </div>\n  <div class=\"card-section\">\n    <h3 class=\"m-0\">Operations</h3>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "mascot": {
+      "desc": "The .icon-scylla icon-font class is a surface-aware ALIAS over two concrete mascot glyphs (.icon-scylla-filled / .icon-scylla-outline): on the page background it renders the theme's base pick, on a light surface (.card/.section/…) the surface pick — automatically, via --icon-scylla-content. Forced-lightness scopes (.surface-light/.card--light → outline; .surface-dark/.card--dark → filled) pin it regardless of theme. Full mascot ILLUSTRATIONS are SVGs at assets/mascot/<name>.svg (42 themed poses — university, driver, cloud, lab, …) via list-assets / get-asset.",
+      "examples": [
+        {
+          "label": "Adaptive glyph",
+          "html": "<span class=\"icon-scylla\" aria-hidden=\"true\"></span>\n<div class=\"card\">\n  <span class=\"icon-scylla\" aria-hidden=\"true\"></span>\n</div>"
+        },
+        {
+          "label": "Illustration (SVG asset)",
+          "html": "<img src=\"/assets/mascot/university.svg\" alt=\"\" width=\"120\" loading=\"lazy\">"
+        }
+      ]
+    },
+    "layouts": {
+      "desc": "The .l-* layout primitives (content scaffolds; tokens --layout-max-width / --layout-gutter / --layout-col-gap): .l-container (centered column capped at max-width, side gutters), .l-full (edge-to-edge escape), .l-grid (full-bleed 12-col band — children default to the content band, .l-bleed spans gutter-to-gutter), .l-grid-full (full-width 12-col with gutters), .l-span-1…12 (column spans inside the grids). Re-scope --layout-max-width locally to change a page's cap.",
+      "examples": [
+        {
+          "label": "Container",
+          "html": "<div class=\"l-container\">\n  <h1>Page title</h1>\n  <p>Centered, capped at --layout-max-width.</p>\n</div>"
+        },
+        {
+          "label": "Full-bleed grid",
+          "html": "<div class=\"l-grid\">\n  <section class=\"l-span-8\">Main content</section>\n  <aside class=\"l-span-4\">Sidebar</aside>\n  <div class=\"l-bleed\">Full-width band (gutter to gutter)</div>\n</div>"
+        }
+      ]
+    },
+    "charts": {
+      "desc": "Charts. Canvas charts (Chart.js) are themed in JS via the dsChart() preset helper — see the Charts page / ds://rules. This markup covers the CSS-only pieces: .chart-grid / .chart-container layout, and the .chart-bar SEGMENTED BAR — a DOM stacked bar (no canvas) that survives html2canvas/slide export. Segment/dot colors come from --chart-1…8 + --chart-status-* via .chart-c--* modifiers. Segment width is the one data-driven inline value (%). For html2canvas export, re-declare --chart-* as sRGB on the export node (tokens are oklch).",
+      "examples": [
+        {
+          "label": "Canvas chart container",
+          "html": "<div class=\"card\">\n  <div class=\"card-header\"><h3 class=\"m-0\">Node hours</h3></div>\n  <div class=\"card-section\">\n    <div class=\"chart-container\"><canvas id=\"chart\"></canvas></div>\n  </div>\n</div>"
+        },
+        {
+          "label": "Segmented bar (status)",
+          "html": "<div class=\"chart-bar-row\">\n  <span class=\"chart-bar-label\">Strategic</span>\n  <div class=\"chart-bar\">\n    <div class=\"chart-bar__segment chart-c--success\" style=\"width:73%\">8</div>\n    <div class=\"chart-bar__segment chart-c--warning\" style=\"width:18%\">2</div>\n    <div class=\"chart-bar__segment chart-c--error\" style=\"width:9%\">1</div>\n  </div>\n</div>"
+        },
+        {
+          "label": "Segmented bar (categorical)",
+          "html": "<div class=\"chart-bar chart-bar--lg\">\n  <div class=\"chart-bar__segment chart-c--s1\" style=\"width:80%\">$4,820</div>\n  <div class=\"chart-bar__segment chart-c--s2\" style=\"width:11%\">$640</div>\n  <div class=\"chart-bar__segment chart-c--s3\" style=\"width:6%\">$380</div>\n  <div class=\"chart-bar__segment chart-c--s4\" style=\"width:3%\">$210</div>\n</div>"
+        },
+        {
+          "label": "Legend",
+          "html": "<div class=\"chart-legend\">\n  <span class=\"chart-legend__item\"><span class=\"chart-legend__dot chart-c--success\"></span> Healthy</span>\n  <span class=\"chart-legend__item\"><span class=\"chart-legend__dot chart-c--warning\"></span> At risk</span>\n  <span class=\"chart-legend__item\"><span class=\"chart-legend__dot chart-c--error\"></span> Critical</span>\n</div>"
+        }
+      ]
+    },
+    "styled-list": {
+      "desc": "Styled lists are surfaces: .sl (+ -check / -bullet / -numbered). Mark completed items with .done.",
+      "examples": [
+        {
+          "label": "Checklist",
+          "html": "<ul class=\"sl sl-check\">\n  <li class=\"done\">Provision cluster</li>\n  <li>Load schema</li>\n  <li>Run benchmark</li>\n</ul>"
+        }
+      ]
+    },
+    "table-list": {
+      "desc": "List-as-table surface (.tl). Dense by default (token editors, settings: .tl-row with mono .tl-name + .tl-desc + .tl-value, optional .tl-swatch). Content lists via modifiers (0.5.29): density .tl--sm/--base/--md (row + frame padding), .tl--no-dividers (no hairlines; rows get a radius so the built-in hover reads as a pill), header band .tl-header (> .tl-header-aside mono accent + .tl-header-info > .tl-header-title/-desc), content-row title .tl-title (sans 500 emphasis), trailing .tl-chev chevron slot. Rows may be links: a.tl-row resets link colors (incl. hover). Row hover is built in; a local row-state background (e.g. is-complete) wins by specificity. Consumer sets grid-template-columns per row.",
+      "examples": [
+        {
+          "label": "Table-list",
+          "html": "<div class=\"tl\">\n  <div class=\"tl-row\">\n    <div class=\"tl-name\">Nodes<span class=\"tl-desc\">across 3 DCs</span></div>\n    <div class=\"tl-value\">9</div>\n  </div>\n  <div class=\"tl-row\">\n    <div class=\"tl-name\">Replication</div>\n    <div class=\"tl-value\">3</div>\n  </div>\n</div>"
+        },
+        {
+          "label": "Curriculum-style list (header + badge rows, no dividers)",
+          "html": "<div class=\"tl tl--md tl--no-dividers\">\n  <div class=\"tl-header\">\n    <span class=\"tl-header-aside\">01</span>\n    <div class=\"tl-header-info\">\n      <h3 class=\"tl-header-title\"><a href=\"#\">Quick Wins with ScyllaDB</a></h3>\n      <p class=\"tl-header-desc m-0\">First cluster, first table, first query.</p>\n    </div>\n  </div>\n  <a class=\"tl-row\" href=\"#\" style=\"grid-template-columns: 90px 1fr auto auto;\">\n    <span class=\"badge badge--teal\">Reading</span>\n    <span class=\"tl-title\">Launch your first cluster</span>\n    <span class=\"tl-value\">12 min</span>\n    <span class=\"tl-chev icon-chevron-right\" aria-hidden=\"true\"></span>\n  </a>\n  <a class=\"tl-row\" href=\"#\" style=\"grid-template-columns: 90px 1fr auto auto;\">\n    <span class=\"badge badge--warning\">Lab</span>\n    <span class=\"tl-title\">Hands-on: CQL basics</span>\n    <span class=\"tl-value\">25 min</span>\n    <span class=\"tl-chev icon-chevron-right\" aria-hidden=\"true\"></span>\n  </a>\n</div>"
+        }
+      ]
+    },
+    "lists": {
+      "desc": "Responsive tables. A bare <table> inside a card/section joins that surface; a standalone table wraps in .table-surface (framed) or .table-responsive (bare scroll). Variants .table-striped, .table-hover.",
+      "examples": [
+        {
+          "label": "Standalone table",
+          "html": "<div class=\"table-surface\">\n  <table class=\"table-hover\">\n    <thead><tr><th>Node</th><th>Status</th></tr></thead>\n    <tbody>\n      <tr><td>node-1</td><td>UN</td></tr>\n      <tr><td>node-2</td><td>UN</td></tr>\n    </tbody>\n  </table>\n</div>"
+        }
+      ]
+    },
+    "progress": {
+      "desc": "Progress bars & loaders. .progress wraps a .progress-fill (set width via inline style or a token-driven class); --indeterminate for unknown duration; .spinner for a spinner.",
+      "examples": [
+        {
+          "label": "Bar",
+          "html": "<div class=\"progress\"><div class=\"progress-fill\" style=\"width: 60%\"></div></div>"
+        },
+        {
+          "label": "Bar + % label",
+          "html": "<div class=\"hstack gap-xs\">\n  <div class=\"progress\"><div class=\"progress-fill\" style=\"width: 60%\"></div></div>\n  <span class=\"type-small type-mono text-muted\">60%</span>\n</div>"
+        },
+        {
+          "label": "Indeterminate",
+          "html": "<div class=\"progress progress--indeterminate\"><div class=\"progress-fill\"></div></div>"
+        }
+      ]
+    },
+    "dropdown": {
+      "desc": "Menu surface. .dropdown holds .dropdown-item rows (+ --active / --danger), .dropdown-label captions and .dropdown-divider separators. Rendered inside dark chrome? Teleport to <body> or keep .dropdown so surface tokens re-derive.",
+      "examples": [
+        {
+          "label": "Menu",
+          "html": "<div class=\"dropdown\">\n  <div class=\"dropdown-label\">Cluster</div>\n  <button class=\"dropdown-item dropdown-item--active\">Overview</button>\n  <button class=\"dropdown-item\">Metrics</button>\n  <div class=\"dropdown-divider\"></div>\n  <button class=\"dropdown-item dropdown-item--danger\">Delete</button>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Toggle + outside-click close",
+          "code": "// Dropdown — toggle a .dropdown menu from its trigger; close on outside click or\n// Escape. Rendered inside dark chrome? Keep the .dropdown class (or portal to <body>)\n// so its surface tokens re-derive the right text colours.\nfunction attachDropdown(trigger, menu) {\n  const onDoc = (e) => { if (!menu.contains(e.target) && !trigger.contains(e.target)) close(); };\n  const onKey = (e) => { if (e.key === 'Escape') close(); };\n  function open() {\n    menu.hidden = false;\n    document.addEventListener('click', onDoc);\n    document.addEventListener('keydown', onKey);\n  }\n  function close() {\n    menu.hidden = true;\n    document.removeEventListener('click', onDoc);\n    document.removeEventListener('keydown', onKey);\n  }\n  trigger.addEventListener('click', () => (menu.hidden ? open() : close()));\n}"
+        }
+      ]
+    },
+    "segmented": {
+      "desc": "Segmented control (single-choice switch). .segmented wraps .segmented-item buttons; the selected one gets .is-active. .segmented--block stretches full width.",
+      "examples": [
+        {
+          "label": "Segmented",
+          "html": "<div class=\"segmented\">\n  <button class=\"segmented-item is-active\">Day</button>\n  <button class=\"segmented-item\">Week</button>\n  <button class=\"segmented-item\">Month</button>\n</div>"
+        }
+      ]
+    },
+    "avatar": {
+      "desc": "User avatars. .avatar (+ size --xs/--sm/--lg/--xl, --tinted). Stack with .avatar-group; overflow badge is .avatar--more.",
+      "examples": [
+        {
+          "label": "Group",
+          "html": "<div class=\"avatar-group\">\n  <span class=\"avatar\">RK</span>\n  <span class=\"avatar avatar--tinted\">AB</span>\n  <span class=\"avatar avatar--more\">+3</span>\n</div>"
+        }
+      ]
+    },
+    "toast": {
+      "desc": "Transient notifications, fixed bottom-right (z: --z-toast). .toast (+ --success/--warning/--error) inside a .toast-stack. Add .toast--leaving before removing from the DOM.",
+      "examples": [
+        {
+          "label": "Toast",
+          "html": "<div class=\"toast-stack\">\n  <div class=\"toast toast--success\">\n    <span class=\"toast-icon icon-check-circle\" aria-hidden=\"true\"></span>\n    <div class=\"toast-body\">\n      <div class=\"toast-title\">Saved</div>\n      Cluster settings updated.\n    </div>\n    <button class=\"toast-close\" aria-label=\"Dismiss\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n  </div>\n</div>"
+        }
+      ]
+    },
+    "collapsible": {
+      "desc": "Disclosure panels built on native <details> (height tweens automatically). .collapsible with a .collapsible-trigger summary and a .collapsible-panel body. .collapsible--toggle swaps the chevron for a switch. Stack them for an .accordion.",
+      "examples": [
+        {
+          "label": "Disclosure",
+          "html": "<details class=\"collapsible\">\n  <summary class=\"collapsible-trigger\"><span class=\"collapsible-title\">Advanced options</span></summary>\n  <div class=\"collapsible-panel\">Panel content.</div>\n</details>"
+        }
+      ]
+    },
+    "empty-state": {
+      "desc": "The centered \"nothing here\" pattern: .empty-state (centered column, zeroed p margins) > .empty-state-art (mascot SVG, 88px — magnifying-glass is the canonical no-results pick) + one PLAIN message <p> (no bold, no heading) + optionally ONE quiet action (.btn.btn--sm.btn--outlined — never primary). Ship it hidden; JS reveals it when the collection is empty.",
+      "examples": [
+        {
+          "label": "No results",
+          "html": "<div class=\"empty-state\" hidden>\n  <img class=\"empty-state-art\" src=\"/scylladb-ds/assets/mascot/magnifying-glass.svg\" alt=\"\" aria-hidden=\"true\">\n  <p>No courses match your filters</p>\n  <button type=\"button\" class=\"btn btn--sm btn--outlined\">Clear filters</button>\n</div>"
+        }
+      ]
+    },
+    "section": {
+      "desc": "The default showcase/content scaffold: a heading plus a .section (a surface). Prefer over .card for prose, demos, tables. Don't nest cards inside a section. .section--outline = border-only flavor (no fill, no shadow, surface token reset undone — content keeps the backdrop's tokens); canonical element is <fieldset> (valid around any flow content) so a <legend class=\"section-legend\"> hangs on the outline natively. Its frame color is the dedicated --section-outline-border token (surface variant --surface-section-outline-border) — themeable, falls back to the border tokens.",
+      "examples": [
+        {
+          "label": "Section",
+          "html": "<section class=\"section\">\n  <h3>Connection settings</h3>\n  <p>Configure how clients reach the cluster.</p>\n</section>"
+        },
+        {
+          "label": "Outline + hanging title",
+          "html": "<fieldset class=\"section section--outline\">\n  <legend class=\"section-legend\">1. Which consistency level survives one node loss with RF=3?</legend>\n  <div class=\"choice-group\">\n    <label class=\"radio\"><input type=\"radio\" name=\"q1\"><span class=\"radio-dot\"></span><span class=\"choice-label\">ONE</span></label>\n    <label class=\"radio\"><input type=\"radio\" name=\"q1\"><span class=\"radio-dot\"></span><span class=\"choice-label\">QUORUM</span></label>\n  </div>\n</fieldset>"
+        }
+      ]
+    },
+    "modal": {
+      "desc": "Standard centered dialog + backdrop (portalled to <body>). .modal-backdrop is the scroll container; .modal (+ --sm/--md/--lg) is the dialog. Header holds a .modal-title + an icon close button (icon-cancel ✕); .modal-body then .modal-footer (buttons, right-aligned). Surface tokens reset so it themes on the dark scylla page. Opt-in celebratory modifiers (0.5.30): .modal-backdrop--blur frosts the app behind the scrim (backdrop-filter: blur(4px); the dimmed color still shows through); .modal--bounce swaps the calm default entrance for an overshoot \"pop\" (@keyframes modal-bounce-in, scale 0.92→1 on --motion-ease-bounce). Both opt-in — for completion/achievement overlays, not routine dialogs; neither animates under prefers-reduced-motion.",
+      "examples": [
+        {
+          "label": "Dialog",
+          "html": "<div class=\"modal-backdrop\">\n  <div class=\"modal modal--md\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Delete cluster\">\n    <div class=\"modal-header\">\n      <h3 class=\"modal-title\">Delete cluster</h3>\n      <button class=\"btn btn--icon\" aria-label=\"Close\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n    </div>\n    <div class=\"modal-body\">This permanently removes the cluster and all of its data.</div>\n    <div class=\"modal-footer\">\n      <button class=\"btn\">Cancel</button>\n      <button class=\"btn btn--error\">Delete</button>\n    </div>\n  </div>\n</div>"
+        },
+        {
+          "label": "Celebratory (blur backdrop + bounce entrance)",
+          "html": "<!-- celebratory overlay: frosted backdrop + overshoot pop entrance -->\n<div class=\"modal-backdrop modal-backdrop--blur\">\n  <div class=\"modal modal--sm modal--bounce\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Course complete\">\n    <div class=\"modal-header\">\n      <h3 class=\"modal-title\">Course complete!</h3>\n      <button class=\"btn btn--icon\" aria-label=\"Close\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n    </div>\n    <div class=\"modal-body\">You finished every unit.</div>\n    <div class=\"modal-footer\">\n      <button class=\"btn btn--primary\">Nice</button>\n    </div>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Open / close (esc + scroll-lock + backdrop)",
+          "code": "// Standard modal — portal the .modal-backdrop to <body>, lock body scroll, and\n// close on Escape, backdrop click, or the header close button. (Escape always closes.)\nfunction openModal(backdrop, { closeOnBackdrop = true } = {}) {\n  const prevOverflow = document.body.style.overflow;\n  document.body.style.overflow = 'hidden';                    // scroll-lock\n  const onKey = (e) => { if (e.key === 'Escape') close(); };\n  const onClick = (e) => { if (closeOnBackdrop && e.target === backdrop) close(); };\n  function close() {\n    document.body.style.overflow = prevOverflow;\n    document.removeEventListener('keydown', onKey);\n    backdrop.removeEventListener('click', onClick);\n    backdrop.remove();                                        // or hide/animate out\n  }\n  document.addEventListener('keydown', onKey);\n  backdrop.addEventListener('click', onClick);\n  backdrop.querySelector('.modal-header .btn--icon')?.addEventListener('click', close);\n  return close;\n}"
+        }
+      ]
+    },
+    "code": {
+      "desc": "Code display. .code-block is a framed (border + bg-code) flex row wrapping a <pre> + a .code-copy icon button (icon-copy). Optional language tag = the DS badge pinned to the top-left corner: .badge.badge--upper.badge--purple.code-lang as the FIRST child (.code-lang only positions it; the following pre is pushed below automatically). .code-inline for inline snippets. Optional syntax accents inside a block: .c (comment), .p (primary), .v (value). --light variants force a light surface. Hugo/Chroma-aware: a .highlight div wrapping the <pre> (from {{ highlight }}) behaves like a bare <pre> child.",
+      "examples": [
+        {
+          "label": "Block + copy",
+          "html": "<div class=\"code-block\">\n  <pre>npm install @scylladb/design-system</pre>\n  <button class=\"code-copy\" aria-label=\"Copy\"><span class=\"icon-copy\" aria-hidden=\"true\"></span></button>\n</div>"
+        },
+        {
+          "label": "Language badge",
+          "html": "<div class=\"code-block\">\n  <span class=\"badge badge--purple code-lang\">cql</span>\n  <pre>SELECT * FROM ks.users WHERE id = ?;</pre>\n  <button class=\"code-copy\" aria-label=\"Copy\"><span class=\"icon-copy\" aria-hidden=\"true\"></span></button>\n</div>"
+        },
+        {
+          "label": "Inline",
+          "html": "<p>Run <code class=\"code-inline\">npm run build:ds</code> to regenerate the bundle.</p>"
+        }
+      ]
+    },
+    "slider": {
+      "desc": "Native <input type=\"range\"> styled by the bundle (thin track, pill thumb) — no wrapper class needed. Add .range-vertical for the vertical variant; use the disabled attribute for the disabled state.",
+      "examples": [
+        {
+          "label": "Range",
+          "html": "<input type=\"range\" min=\"0\" max=\"100\" value=\"40\" aria-label=\"Volume\">"
+        },
+        {
+          "label": "Vertical + disabled",
+          "html": "<input type=\"range\" class=\"range-vertical\" min=\"0\" max=\"100\" value=\"60\" aria-label=\"Level\">\n<input type=\"range\" min=\"0\" max=\"100\" value=\"30\" disabled aria-label=\"Locked\">"
+        }
+      ]
+    },
+    "tree": {
+      "desc": "Folder/structure tree. <ul class=\"tree\"> of <li class=\"tree-node\">; each has a .tree-row with a .tree-bullet (holds the .tree-icon glyph) and a .tree-main — a .tree-head (the .tree-label) plus an optional .tree-desc second line. Nest children in <ul class=\"tree tree--nested\"> to draw the connector guides.",
+      "examples": [
+        {
+          "label": "Tree",
+          "html": "<ul class=\"tree\">\n  <li class=\"tree-node\">\n    <div class=\"tree-row\">\n      <span class=\"tree-bullet\"><span class=\"tree-icon icon-folder\" aria-hidden=\"true\"></span></span>\n      <div class=\"tree-main\">\n        <div class=\"tree-head\"><span class=\"tree-label\">cluster</span></div>\n      </div>\n    </div>\n    <ul class=\"tree tree--nested\">\n      <li class=\"tree-node\">\n        <div class=\"tree-row\">\n          <span class=\"tree-bullet\"><span class=\"tree-icon icon-database\" aria-hidden=\"true\"></span></span>\n          <div class=\"tree-main\">\n            <div class=\"tree-head\"><span class=\"tree-label\">keyspace</span></div>\n            <p class=\"tree-desc type-small text-muted\">3 tables</p>\n          </div>\n        </div>\n      </li>\n    </ul>\n  </li>\n</ul>"
+        }
+      ]
+    },
+    "sidebar": {
+      "desc": "App sidebar nav (.sidebar). Default variant is a collapsing icon rail with a flyout submenu: .sb-flyout wraps the level-0 rail (.sb-flyout-l0) and the submenu (.sb-flyout-panel); add .is-open when a section is selected (rail collapses to icons, submenu shows). Items are .sb-item (+ .sb-active / .sb-has-active) with a .sb-item-icon (put the icon-font glyph straight on it: .sb-item-icon.icon-*) + a .sb-item-label. The flyout head's close button uses the icon-cancel (✕) glyph — NOT a chevron. Inline subsections (splitNav) add a trailing .sb-toggle (cog = icon-settings, plain subsection = icon-chevron-right; gets .sb-toggle-open when expanded) + a .sb-children panel (.sb-children-open). Reads the --nav-* tokens, so it reskins per theme. Pin trailing items (settings, help …) to the bottom of the rail with a .sb-spacer — a flex-grow gap — placed before them; .sb-flyout-l0 is a full-height flex column, so everything after the spacer drops to the bottom. The account / user menu is NOT a bottom nav item — it lives under the topbar avatar (the account dropdown), not in the sidebar. Static flavor: .sidebar.sidebar--static (v0.5.59) keeps the nav-token skin but drops the flex-fill/overflow app-shell behavior and paints its own panel the .app-side way (right-edge hairline + frosted navigation-bg; border-only in light where --navigation-bg is transparent) - stretch it top-to-bottom in the consuming layout — for standalone content navs (course rails, docs menus); group .sb-item runs with .sb-section headings (small-label ramp, --nav-text-faint).",
+      "examples": [
+        {
+          "label": "Icon rail + open flyout",
+          "html": "<nav class=\"sidebar\">\n  <div class=\"sb-flyout is-open\">\n    <!-- Level 0: full labels when closed, icon rail when open -->\n    <div class=\"sb-flyout-l0\">\n      <a class=\"sb-item\"><span class=\"sb-item-icon icon-dashboard\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Overview</span></a>\n      <a class=\"sb-item sb-active\"><span class=\"sb-item-icon icon-database\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Data</span></a>\n      <a class=\"sb-item\"><span class=\"sb-item-icon icon-monitoring\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Monitoring</span></a>\n    </div>\n    <!-- Flyout submenu: the open section's children -->\n    <div class=\"sb-flyout-panel\">\n      <div class=\"sb-flyout-head\">\n        <div class=\"sb-flyout-title\">Data</div>\n        <button type=\"button\" class=\"sb-flyout-close\" aria-label=\"Close menu\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n      </div>\n      <a class=\"sb-item sb-active\"><span class=\"sb-item-icon icon-database\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Clusters</span></a>\n      <a class=\"sb-item\"><span class=\"sb-item-icon icon-storage\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Backups</span></a>\n    </div>\n  </div>\n</nav>"
+        },
+        {
+          "label": "Inline subsection (splitNav)",
+          "html": "<a class=\"sb-item sb-has-active\">\n  <span class=\"sb-item-icon icon-settings\" aria-hidden=\"true\"></span>\n  <span class=\"sb-item-label\">Settings</span>\n  <button class=\"sb-toggle sb-toggle-open\" aria-label=\"Toggle\"><span class=\"icon-settings\" aria-hidden=\"true\"></span></button>\n</a>\n<div class=\"sb-children sb-children-open\">\n  <a class=\"sb-item sb-active\"><span class=\"sb-item-icon icon-users\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Members</span></a>\n</div>"
+        },
+        {
+          "label": "Bottom-pinned items (.sb-spacer)",
+          "html": "<div class=\"sb-flyout-l0\">\n  <a class=\"sb-item sb-active\"><span class=\"sb-item-icon icon-dashboard\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Overview</span></a>\n  <a class=\"sb-item\"><span class=\"sb-item-icon icon-database\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Data</span></a>\n  <!-- flex-grow gap: pushes everything after it to the bottom -->\n  <div class=\"sb-spacer\"></div>\n  <div class=\"sb-divider\"></div>\n  <a class=\"sb-item\"><span class=\"sb-item-icon icon-settings\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Settings</span></a>\n  <a class=\"sb-item\"><span class=\"sb-item-icon icon-help\" aria-hidden=\"true\"></span><span class=\"sb-item-label\">Help</span></a>\n</div>"
+        },
+        {
+          "label": "Static content nav (.sidebar--static)",
+          "html": "<nav class=\"sidebar sidebar--static p-base\" aria-label=\"Course contents\">\n  <a class=\"sb-item\" href=\"#\"><span class=\"sb-item-label\">Introduction</span></a>\n  <div class=\"sb-section\">Foundations</div>\n  <a class=\"sb-item sb-active\" href=\"#\"><span class=\"sb-item-label\">Embeddings</span></a>\n  <a class=\"sb-item\" href=\"#\"><span class=\"sb-item-label\">Similarity search</span></a>\n</nav>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Resizable rail",
+          "code": "// Resizable rail — drag the `.app-side-resizer` handle to set --sidebar-width on\n// <html> (clamped 200–420px), persist it, double-click to reset to the token default.\nconst KEY = 'scylladb-ds-sidebar-w';\n// Clamp to the --sidebar-width-min / -max tokens (fallbacks 200 / 420).\nconst _px = (n, fb) => parseInt(getComputedStyle(document.documentElement).getPropertyValue(n)) || fb;\nconst MIN = _px('--sidebar-width-min', 200), MAX = _px('--sidebar-width-max', 420);\nconst clamp = (n) => Math.min(MAX, Math.max(MIN, n));\nconst root = document.documentElement;\nconst aside = document.querySelector('.app-side');\nconst handle = aside.querySelector('.app-side-resizer');\n\n// Restore a persisted width on load.\nconst saved = Number(localStorage.getItem(KEY));\nif (saved >= MIN && saved <= MAX) root.style.setProperty('--sidebar-width', saved + 'px');\n\nlet originLeft = 0;\nconst onMove = (e) => root.style.setProperty('--sidebar-width', clamp(e.clientX - originLeft) + 'px');\nconst onUp = (e) => {\n  document.body.classList.remove('is-resizing-sidebar');\n  localStorage.setItem(KEY, String(clamp(e.clientX - originLeft)));\n  window.removeEventListener('pointermove', onMove);\n  window.removeEventListener('pointerup', onUp);\n};\nhandle.addEventListener('pointerdown', (e) => {\n  e.preventDefault();\n  originLeft = aside.getBoundingClientRect().left;\n  document.body.classList.add('is-resizing-sidebar'); // kills text-selection + forces col-resize cursor\n  window.addEventListener('pointermove', onMove);\n  window.addEventListener('pointerup', onUp);\n});\nhandle.addEventListener('dblclick', () => {\n  root.style.removeProperty('--sidebar-width');\n  localStorage.removeItem(KEY);\n});"
+        },
+        {
+          "label": "Flyout open / close",
+          "code": "// Flyout open/close — clicking a rail item opens its section (.is-open collapses\n// the level-0 rail to icons and reveals .sb-flyout-panel); the head's close button\n// (.sb-flyout-close, the ✕) collapses back to the labelled rail.\nconst flyout = document.querySelector('.sb-flyout');\nflyout.querySelectorAll('.sb-flyout-l0 > .sb-item').forEach((item) => {\n  item.addEventListener('click', (e) => {\n    e.preventDefault();\n    // …render this section's children into .sb-flyout-panel here…\n    flyout.classList.add('is-open');\n  });\n});\nflyout.querySelector('.sb-flyout-close')?.addEventListener('click', () => {\n  flyout.classList.remove('is-open');\n});"
+        }
+      ]
+    },
+    "topnav": {
+      "desc": "Horizontal top nav (.tn) on the topnav tokens (dark in scylla). Full-bleed bar: edge-to-edge fill with a bottom hairline (no frame/radius, v0.5.61); the inner .tn-bar centers content to --layout-max-width. .tn-bar holds a .tn-brand, .tn-items (links / mega triggers) and .tn-tools (search + actions). Dropdown & mega panels reuse the .dropdown surface (class=\"dropdown tn-panel …\"). Add .tn--sticky to pin on scroll; a .tn-hamburger + .tn-drawer take over below 1024px. Static (non-React) pages hide closed panels themselves (.tn-panel{display:none}; .tn-open reveals) and wire open/close with the behavior JS below — hover-intent close (grace-period timer, cancelled on re-enter of item or panel) is REQUIRED for mega menus: an instant mouseleave close kills diagonal pointer paths to the panel. Account menu (signed-in user): a .tn-item--dropdown in .tn-tools - .tn-trigger holding a .tn-avatar initials chip, panel = .dropdown.tn-panel.tn-dropdown.tn-account-menu with a .tn-account-id block (name .type-bold + email .type-small.text-muted) + .dropdown-divider + .dropdown-item links; the consumer's auth JS mounts it and toggles .tn-open (v0.5.71).",
+      "examples": [
+        {
+          "label": "Bar",
+          "html": "<nav class=\"tn tn--sticky\">\n  <div class=\"tn-bar\">\n    <a class=\"tn-brand\" href=\"/\" aria-label=\"Home\"><span class=\"tn-brand-mark\"></span></a>\n    <div class=\"tn-items\">\n      <div class=\"tn-item\"><a class=\"tn-link\" href=\"#\">Products</a></div>\n      <div class=\"tn-item\">\n        <button class=\"tn-trigger\">Resources <span class=\"tn-chevron icon-chevron-down\" aria-hidden=\"true\"></span></button>\n      </div>\n      <div class=\"tn-item\"><a class=\"tn-link\" href=\"#\">Pricing</a></div>\n    </div>\n    <div class=\"tn-tools\">\n      <div class=\"tn-search\">\n        <span class=\"tn-search-icon icon-search\" aria-hidden=\"true\"></span>\n        <input class=\"form-input\" type=\"search\" placeholder=\"Search\">\n      </div>\n      <div class=\"tn-actions\"><button class=\"btn btn--primary btn--sm\">Sign up</button></div>\n    </div>\n    <button class=\"tn-hamburger\" aria-label=\"Menu\"><span class=\"icon-menu\" aria-hidden=\"true\"></span></button>\n  </div>\n</nav>"
+        },
+        {
+          "label": "Dropdown panel",
+          "html": "<div class=\"dropdown tn-panel tn-dropdown\">\n  <ul>\n    <li><a class=\"tn-link-row\" href=\"#\"><span class=\"tn-link-icon icon-docs\" aria-hidden=\"true\"></span><span class=\"tn-link-text\"><strong>Docs</strong></span></a></li>\n    <li><a class=\"tn-link-row\" href=\"#\"><span class=\"tn-link-icon icon-university\" aria-hidden=\"true\"></span><span class=\"tn-link-text\"><strong>University</strong></span></a></li>\n  </ul>\n</div>"
+        },
+        {
+          "label": "Account menu (mount in .tn-tools)",
+          "html": "<div class=\"tn-item tn-item--dropdown tn-account\">\n  <button type=\"button\" class=\"tn-trigger\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Account menu\">\n    <span class=\"tn-avatar\" aria-hidden=\"true\">RK</span>\n  </button>\n  <div class=\"dropdown tn-panel tn-dropdown tn-account-menu\" role=\"menu\">\n    <div class=\"tn-account-id\"><span class=\"type-bold\">Rafał K.</span><span class=\"type-small text-muted\">user@example.com</span></div>\n    <hr class=\"dropdown-divider\" />\n    <ul>\n      <li><a class=\"dropdown-item\" role=\"menuitem\" href=\"/profile/\">Edit profile</a></li>\n      <li><a class=\"dropdown-item\" role=\"menuitem\" href=\"/logout\">Sign out</a></li>\n    </ul>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Open/close with hover intent",
+          "code": "// Top nav open/close — the class-state contract: .tn-open on the .tn-item shows\n// its child .tn-panel (static pages add `.tn-panel{display:none}` +\n// `.tn-item.tn-open > .tn-panel{display:grid|block}` themselves).\n// HOVER INTENT is required: never close on raw mouseleave — the pointer often\n// leaves the narrow item diagonally on its way to a wide mega panel. Close on a\n// grace-period timer instead, cancelled when the pointer re-enters the item or\n// its panel.\nvar CLOSE_DELAY = 300; // ms\nvar items = document.querySelectorAll('.tn .tn-item--mega, .tn .tn-item--dropdown');\nfunction closeAll(except) {\n  items.forEach(function (it) {\n    if (it === except) return;\n    it.classList.remove('tn-open');\n    var t = it.querySelector('.tn-trigger'); if (t) t.setAttribute('aria-expanded', 'false');\n  });\n}\nitems.forEach(function (it) {\n  var trigger = it.querySelector('.tn-trigger');\n  var panel = it.querySelector('.tn-panel');\n  var timer = null;\n  function cancelClose() { if (timer) { clearTimeout(timer); timer = null; } }\n  function open() { cancelClose(); closeAll(it); it.classList.add('tn-open'); trigger.setAttribute('aria-expanded', 'true'); }\n  function close() { cancelClose(); it.classList.remove('tn-open'); trigger.setAttribute('aria-expanded', 'false'); }\n  function scheduleClose() { cancelClose(); timer = setTimeout(close, CLOSE_DELAY); }\n  trigger.addEventListener('click', function (e) {\n    e.stopPropagation();\n    if (it.classList.contains('tn-open')) close(); else open();\n  });\n  it.addEventListener('mouseenter', open);\n  it.addEventListener('mouseleave', scheduleClose);\n  if (panel) {\n    panel.addEventListener('mouseenter', cancelClose);\n    panel.addEventListener('mouseleave', scheduleClose);\n  }\n});\n// Close on outside click / Escape.\ndocument.addEventListener('click', function (e) { if (!e.target.closest('.tn')) closeAll(null); });\ndocument.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });"
+        }
+      ]
+    },
+    "footer": {
+      "desc": "Brand footer (.ds-footer) on semantic tokens (dark surface, theme-aware; BEM __ element classes). .ds-footer__top splits a brand column (logo + .ds-footer__tagline + .ds-footer__social chips) from .ds-footer__cols link columns (.ds-footer__col with a .ds-footer__col-head). .ds-footer__bottom holds .ds-footer__legal-links + a .ds-footer__copy line.",
+      "examples": [
+        {
+          "label": "Footer",
+          "html": "<footer class=\"ds-footer\">\n  <div class=\"ds-footer__top\">\n    <div>\n      <a class=\"ds-footer__logo-link\" href=\"/\" aria-label=\"Home\"><span class=\"ds-footer__logo\"></span></a>\n      <p class=\"ds-footer__tagline\">The monstrously fast database.</p>\n      <div class=\"ds-footer__social\">\n        <a class=\"ds-footer__social-link\" href=\"#\" aria-label=\"GitHub\"><span class=\"icon-github\" aria-hidden=\"true\"></span></a>\n        <a class=\"ds-footer__social-link\" href=\"#\" aria-label=\"Slack\"><span class=\"icon-slack\" aria-hidden=\"true\"></span></a>\n      </div>\n    </div>\n    <div class=\"ds-footer__cols\">\n      <div class=\"ds-footer__col\">\n        <h3 class=\"ds-footer__col-head\">Product</h3>\n        <ul><li><a href=\"#\">Cloud</a></li><li><a href=\"#\">Enterprise</a></li></ul>\n      </div>\n      <div class=\"ds-footer__col\">\n        <h3 class=\"ds-footer__col-head\">Resources</h3>\n        <ul><li><a href=\"#\">Docs</a></li><li><a href=\"#\">University</a></li></ul>\n      </div>\n    </div>\n  </div>\n  <div class=\"ds-footer__bottom\">\n    <div class=\"ds-footer__legal-links\"><a href=\"#\">Privacy</a><a href=\"#\">Terms</a></div>\n    <p class=\"ds-footer__copy\">(c) ScyllaDB. All rights reserved.</p>\n  </div>\n</footer>"
+        }
+      ]
+    },
+    "data-table": {
+      "desc": "Sortable data table with per-column filter menus (ported from Iliad; React <DataTable>). Base table look comes from _base.scss; this layer adds a .card wrapper (.table-container), sticky header + frozen columns (.freeze-2 / .sticky-col), the .col-select header control (a floating-label filter button — .col-select-label--float when a filter is active, .col-select-value shows the selection, the shared .input-clear + .col-select-sort trailing buttons), and a filter dropdown teleported to <body> (.col-select-dropdown.dropdown, .csd-*): a condition panel (.csd-condition-panel — op <select> + inputs), value search (.csd-search-row), a Select-all master (.csd-master-row), a checkbox value list (.csd-value-list > .csd-value-row, .csd-value-blank for '(blank)'), and a footer (.csd-footer) with A→Z / Z→A + Clear. The .csd-condition-panel block is optional — omit it for a values-only menu (React: conditions: false on the column); a sort-only column renders a plain .table-header-sort header (label + sort arrow, React: filterable: false) instead of a .col-select. The filtering/sorting/facet logic lives in the React DataTable component — this is the class contract; the behavior reference JS below shows the open/position(+flip)/close, master-indeterminate, instant-select, search, sort and clear wiring.",
+      "examples": [
+        {
+          "label": "Filterable header cell (.col-select)",
+          "html": "<th class=\"table-header-cell\">\n  <div class=\"col-select col-select--active\">\n    <span class=\"col-select-label col-select-label--float\">Region</span>\n    <span class=\"col-select-value\">US East, US West</span>\n    <span class=\"col-select-trailing\">\n      <button type=\"button\" class=\"input-clear\" title=\"Clear filter\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n      <button type=\"button\" class=\"col-select-sort col-select-sort--active\"><span class=\"col-select-sort-icon icon-chevron-up\" aria-hidden=\"true\"></span></button>\n    </span>\n  </div>\n</th>"
+        },
+        {
+          "label": "Sort-only header cell (.table-header-sort)",
+          "html": "<th class=\"table-header-cell sortable\">\n  <div class=\"table-header-sort\">\n    <span class=\"table-header-sort-label\">Clusters</span>\n    <span class=\"col-select-sort-icon icon-sort col-select-sort-icon--dim\" aria-hidden=\"true\"></span>\n  </div>\n</th>\n<!-- sorted state: drop --dim; add col-select-sort-icon--asc for ascending -->"
+        },
+        {
+          "label": "Filter dropdown (.col-select-dropdown)",
+          "html": "<div class=\"col-select-dropdown dropdown\" role=\"listbox\">\n  <!-- optional: omit .csd-condition-panel for a values-only menu -->\n  <div class=\"csd-condition-panel\">\n    <select class=\"form-input form-input--compact csd-condition-select\">\n      <option value=\"\">— No condition —</option>\n      <option value=\"contains\">Contains</option>\n      <option value=\"gte\">≥ Greater than or equal</option>\n    </select>\n  </div>\n  <div class=\"csd-search-row\">\n    <div class=\"csd-input-wrap\"><input type=\"text\" class=\"form-input form-input--compact csd-search-input\" placeholder=\"Search values…\"></div>\n  </div>\n  <div class=\"csd-master-row\">\n    <label class=\"checkbox\"><input type=\"checkbox\" class=\"csd-value-checkbox\" checked><span class=\"checkbox-box\"></span></label>\n    <span class=\"csd-master-label\">Select all</span>\n  </div>\n  <ul class=\"csd-value-list\" role=\"list\">\n    <li class=\"csd-value-row\">\n      <label class=\"checkbox\"><input type=\"checkbox\" class=\"csd-value-checkbox\" checked><span class=\"checkbox-box\"></span></label>\n      <span class=\"csd-value-text\">US East</span>\n    </li>\n    <li class=\"csd-value-row\">\n      <label class=\"checkbox\"><input type=\"checkbox\" class=\"csd-value-checkbox\"><span class=\"checkbox-box\"></span></label>\n      <span class=\"csd-value-text csd-value-blank\">(blank)</span>\n    </li>\n  </ul>\n  <div class=\"csd-footer\">\n    <div class=\"csd-sort-row\">\n      <button type=\"button\" class=\"btn btn--xs csd-sort-btn\"><span class=\"icon-sort csd-sort-btn-icon csd-sort-btn-icon--asc\" aria-hidden=\"true\"></span> A → Z</button>\n      <button type=\"button\" class=\"btn btn--xs csd-sort-btn\"><span class=\"icon-sort csd-sort-btn-icon\" aria-hidden=\"true\"></span> Z → A</button>\n    </div>\n    <button type=\"button\" class=\"btn btn--xs btn--error csd-clear-btn\">Clear filter</button>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Column filter menu (open/position/facet/sort)",
+          "code": "// Column Filter Menu — behavior reference (the filter/sort MATH lives in the\n// React DataTable; this shows the DOM + class-state contract to reproduce it).\n// Each filterable header holds a .col-select; clicking it opens ONE shared\n// .col-select-dropdown that is teleported to <body> and position:fixed under the\n// header (flips ABOVE when there isn't room below). The dropdown wires a\n// condition <select>, a value search, a Select-all master (indeterminate when\n// partial), a checkbox value list (+ instant-select by clicking the value text,\n// and a \"(blank)\" facet), plus A -> Z / Z -> A sort and Clear.\nconst BLANK = '__BLANK__';\nconst dropdown = document.querySelector('.col-select-dropdown'); // single, in <body>\nlet openCol = null;\nconst filters = {};   // { colKey: { values?, op?, value?, value2? } }\nlet sortState = null; // { column, direction: 'asc' | 'desc' }\n\n// ── open / position (with flip) / close ──────────────────────────────────\nfunction openMenu(colKey, headerEl) {\n  if (openCol === colKey) return closeMenu();           // same header toggles shut\n  openCol = colKey;\n  positionMenu(headerEl.getBoundingClientRect());\n  buildValueList(colKey);                                // fill list + master + condition from filters[colKey]\n  dropdown.hidden = false;\n  headerEl.querySelector('.col-select').classList.add('col-select--open');\n}\nfunction positionMenu(rect) {\n  const vw = innerWidth, vh = innerHeight;\n  const width = Math.max(280, rect.width);\n  const below = Math.max(0, vh - rect.bottom - 16), above = Math.max(0, rect.top - 16);\n  const flip = below < 320 && above > below;             // open upward when cramped\n  const maxH = Math.min(540, flip ? above : below);\n  const left = Math.min(Math.max(rect.left, 8), vw - width - 8);\n  Object.assign(dropdown.style, {\n    position: 'fixed', left: left + 'px', width: width + 'px', maxHeight: maxH + 'px',\n    top: flip ? 'auto' : (rect.bottom + 4) + 'px',\n    bottom: flip ? (vh - rect.top + 4) + 'px' : 'auto',\n  });\n}\nfunction closeMenu() {\n  if (!openCol) return;\n  document.querySelector('.col-select--open')?.classList.remove('col-select--open');\n  dropdown.hidden = true;\n  openCol = null;\n}\n// close on outside pointer / Esc / ANY scroll (capture) / resize\naddEventListener('mousedown', (e) => {\n  if (dropdown.contains(e.target) || e.target.closest('.col-select')) return;\n  closeMenu();\n});\naddEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });\naddEventListener('scroll', closeMenu, { capture: true, passive: true });\naddEventListener('resize', closeMenu);\n\n// wire each filterable header (data-col holds the column key)\ndocument.querySelectorAll('.data-table th').forEach((th) => {\n  const cs = th.querySelector('.col-select');\n  if (!cs || cs.classList.contains('col-select--locked')) return;\n  cs.addEventListener('click', (e) => { if (!e.target.closest('.col-select-trailing')) openMenu(th.dataset.col, th); });\n  cs.querySelector('.col-select-sort')?.addEventListener('click', (e) => {\n    e.stopPropagation();\n    setSort(th.dataset.col, sortState?.column === th.dataset.col && sortState.direction === 'asc' ? 'desc' : 'asc');\n  });\n  cs.querySelector('.input-clear')?.addEventListener('click', (e) => { e.stopPropagation(); setFilter(th.dataset.col, null); closeMenu(); });\n});\n\n// ── master \"Select all\" (indeterminate when partial) + value rows ─────────\nfunction refreshMaster() {\n  const boxes = [...dropdown.querySelectorAll('.csd-value-list .csd-value-checkbox')].filter((b) => !b.closest('[hidden]'));\n  const on = boxes.filter((b) => b.checked).length;\n  const master = dropdown.querySelector('.csd-master-row .csd-value-checkbox');\n  master.checked = on > 0 && on === boxes.length;\n  master.indeterminate = on > 0 && on < boxes.length;\n}\ndropdown.querySelector('.csd-master-row .csd-value-checkbox').addEventListener('change', (e) => {\n  dropdown.querySelectorAll('.csd-value-list .csd-value-checkbox').forEach((b) => { if (!b.closest('[hidden]')) b.checked = e.target.checked; });\n  applyFromDraft();\n});\ndropdown.querySelector('.csd-value-list').addEventListener('change', (e) => {\n  if (e.target.matches('.csd-value-checkbox')) { refreshMaster(); applyFromDraft(); }\n});\n// clicking the value TEXT = instant-select ONLY that value, then close\ndropdown.querySelector('.csd-value-list').addEventListener('click', (e) => {\n  const text = e.target.closest('.csd-value-text');\n  if (!text) return;\n  setFilter(openCol, { values: [text.classList.contains('csd-value-blank') ? BLANK : text.textContent] });\n  closeMenu();\n});\n// search filters the visible rows\ndropdown.querySelector('.csd-search-input').addEventListener('input', (e) => {\n  const q = e.target.value.trim().toLowerCase();\n  dropdown.querySelectorAll('.csd-value-row').forEach((row) => {\n    row.hidden = !row.querySelector('.csd-value-text').textContent.toLowerCase().includes(q);\n  });\n  refreshMaster();\n});\n// condition operator (contains / >= / <= / between); read .csd-condition-input value(s) on change/blur/Enter\ndropdown.querySelector('.csd-condition-select').addEventListener('change', applyFromDraft);\n\n// ── footer sort + clear ───────────────────────────────────────────────────\ndropdown.querySelectorAll('.csd-sort-btn').forEach((btn, i) => btn.addEventListener('click', () => setSort(openCol, i === 0 ? 'asc' : 'desc')));\ndropdown.querySelector('.csd-clear-btn').addEventListener('click', () => { setFilter(openCol, null); closeMenu(); });\n\n// gather the dropdown draft into a filter object (omit `values` when ALL are checked)\nfunction applyFromDraft() {\n  const boxes = [...dropdown.querySelectorAll('.csd-value-list .csd-value-checkbox')];\n  const chosen = boxes\n    .map((b) => [b, b.closest('.csd-value-row').querySelector('.csd-value-text')])\n    .filter(([b]) => b.checked)\n    .map(([, t]) => (t.classList.contains('csd-value-blank') ? BLANK : t.textContent));\n  const op = dropdown.querySelector('.csd-condition-select').value;\n  const f = {};\n  if (chosen.length < boxes.length) f.values = chosen;   // \"all checked\" == no value filter\n  if (op) { f.op = op; /* + f.value / f.value2 from the .csd-condition-input(s) */ }\n  setFilter(openCol, Object.keys(f).length ? f : null);\n}\n\n// ── your state -> re-render + header states ───────────────────────────────\nfunction setFilter(col, f) { if (f) filters[col] = f; else delete filters[col]; render(); }\nfunction setSort(col, dir) { sortState = { column: col, direction: dir }; render(); closeMenu(); }\nfunction refreshHeaders() {\n  document.querySelectorAll('.data-table th').forEach((th) => {\n    const cs = th.querySelector('.col-select'); if (!cs) return;\n    const col = th.dataset.col, f = filters[col];\n    cs.classList.toggle('col-select--active', !!f);\n    cs.querySelector('.col-select-label')?.classList.toggle('col-select-label--float', !!f || col === openCol);\n    cs.querySelector('.col-select-value').textContent = f ? describeFilter(f) : ''; // e.g. \"US East, US West\"\n    const sortBtn = cs.querySelector('.col-select-sort');\n    sortBtn.classList.toggle('col-select-sort--active', sortState?.column === col);\n    sortBtn.querySelector('.col-select-sort-icon')\n      .classList.toggle('col-select-sort-icon--asc', sortState?.column === col && sortState.direction === 'asc');\n  });\n}\n// render(): apply `filters` + `sortState` to your data and rebuild <tbody>, then\n// refreshHeaders(). See the DataTable component for the facet / numeric / date\n// matching (contains, >=, <=, between, empty/notEmpty, \"(blank)\").\nfunction render() { /* rebuildRows(applyFiltersAndSort(data)); */ refreshHeaders(); }"
+        }
+      ]
+    },
+    "toc": {
+      "desc": "\"On this page\" right-rail table of contents with scrollspy. .toc (sticky, sits below the topbar) wraps a .toc-title + a .toc-list of .toc-item > .toc-link; the link for the section in view gets .is-active, and nested links get .toc-link--sub / .toc-link--sub2 (indent by depth; the React <Toc> also emits data-depth). Give the scroll offset once with .toc-content on the content wrapper (every id'd heading inside gets scroll-margin — ideal for markdown→HTML), or per heading with .toc-target. Colours are semantic tokens, so it reskins per theme. Data-driven: the React <Toc items={[{id,title,level}]} containerRef> renders the list AND wires the spy — it hides (returns null) when items is empty, and re-scans on items change or via its refresh() handle; for other frameworks, disconnect + reconnect the IntersectionObserver when the section's headings change. Behavior JS (scrollspy + smooth scroll) is below.",
+      "examples": [
+        {
+          "label": "On this page rail",
+          "html": "<nav class=\"toc\" aria-label=\"On this page\">\n  <div class=\"toc-title\">On this page</div>\n  <ul class=\"toc-list\">\n    <li class=\"toc-item\"><a class=\"toc-link is-active\" href=\"#overview\">Overview</a></li>\n    <li class=\"toc-item\"><a class=\"toc-link\" href=\"#placement\">Placement</a></li>\n    <li class=\"toc-item\"><a class=\"toc-link toc-link--sub\" href=\"#anchors\">Anchors</a></li>\n    <li class=\"toc-item\"><a class=\"toc-link\" href=\"#scrollspy\">Scrollspy</a></li>\n  </ul>\n</nav>\n\n<!-- Target headings: an id + .toc-target (scroll offset under the sticky topbar) -->\n<h2 id=\"overview\" class=\"toc-target\">Overview</h2>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Scrollspy + smooth scroll",
+          "code": "// \"On this page\" scrollspy — highlight the .toc-link whose section is in view,\n// and smooth-scroll on click. Links map to targets by their href hash.\nconst toc = document.querySelector('.toc');\nconst links = [...toc.querySelectorAll('.toc-link')];\nconst byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));\nconst targets = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);\n\nconst visible = new Set();\nconst obs = new IntersectionObserver((entries) => {\n  for (const e of entries) {\n    if (e.isIntersecting) visible.add(e.target.id); else visible.delete(e.target.id);\n  }\n  // Active = the first target (document order) currently in view.\n  const active = targets.find((t) => visible.has(t.id));\n  links.forEach((a) => a.classList.remove('is-active'));\n  if (active) byId.get(active.id)?.classList.add('is-active');\n}, { rootMargin: '0px 0px -70% 0px' }); // trip near the top of the viewport\ntargets.forEach((t) => obs.observe(t));\n\nlinks.forEach((a) => a.addEventListener('click', (e) => {\n  e.preventDefault();\n  document.getElementById(a.getAttribute('href').slice(1))\n    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });\n}));"
+        }
+      ]
+    },
+    "layout": {
+      "desc": "App-shell scaffold: .app-shell wraps .app-side (sticky nav column, width = --sidebar-width) + .app-content (.topbar / .main). The .app-side-resizer is a drag handle that resizes the nav — writes --sidebar-width on <html>, clamped to the --sidebar-width-min / -max tokens, persisted; double-click resets. Theme switching is its own component now — get-component theme-switcher (.theme-toggle / .appearance; the legacy sidebar .theme-switcher is deprecated, Iliad-only). The account / user menu sits under the topbar avatar (.topbar-account), not in the nav.",
+      "examples": [
+        {
+          "label": "App shell + resize handle",
+          "html": "<div class=\"app-shell\">\n  <aside class=\"app-side\">\n    <div class=\"sidebar-logo\"><span class=\"sidebar-logo-mark\"></span></div>\n    <nav class=\"sidebar\"><!-- .sb-* nav — see get-component sidebar --></nav>\n    <!-- drag to resize (writes --sidebar-width, clamped to the min/max tokens); dbl-click resets -->\n    <div class=\"app-side-resizer\" role=\"separator\" aria-orientation=\"vertical\" aria-label=\"Resize sidebar\"></div>\n  </aside>\n  <div class=\"app-content\">\n    <header class=\"topbar\"><!-- see the Topbar example --></header>\n    <main class=\"main\">…</main>\n  </div>\n</div>"
+        },
+        {
+          "label": "Topbar (theme switcher + account)",
+          "html": "<header class=\"topbar\">\n  <div class=\"topbar-search\"><!-- .gs global search --></div>\n  <div class=\"topbar-actions\">\n    <!-- canonical theme control: the .appearance picker (full markup incl. the OPTIONAL\n         Atmo-background / Full-width .appearance-row toggles: get-component theme-switcher).\n         Topbar flavor: trigger styled .topbar-btn.topbar-theme-btn — outside a topbar use .btn.btn--icon. -->\n    <div class=\"appearance\">\n      <button type=\"button\" class=\"topbar-btn topbar-theme-btn\" aria-haspopup=\"menu\" aria-expanded=\"false\" aria-label=\"Appearance\">\n        <span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span>\n      </button>\n      <div class=\"dropdown appearance-menu\" role=\"menu\" hidden>\n        <span class=\"dropdown-label\">Appearance</span>\n        <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"light\">\n          <span class=\"icon-sun\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Light</span>\n        </button>\n        <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"dark\">\n          <span class=\"icon-moon\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Dark</span>\n        </button>\n        <button type=\"button\" class=\"dropdown-item dropdown-item--active\" role=\"menuitemradio\" aria-checked=\"true\" data-theme-pref=\"scylla\">\n          <span class=\"icon-sun-contrast\" aria-hidden=\"true\"></span><span class=\"appearance-label\">Scylla</span>\n          <span class=\"icon-check appearance-check\" aria-hidden=\"true\"></span>\n        </button>\n        <button type=\"button\" class=\"dropdown-item\" role=\"menuitemradio\" aria-checked=\"false\" data-theme-pref=\"system\">\n          <span class=\"icon-monitor\" aria-hidden=\"true\"></span><span class=\"appearance-label\">System</span>\n        </button>\n      </div>\n    </div>\n    <!-- account / user menu lives under the avatar, not in the sidebar -->\n    <button class=\"topbar-account\" aria-haspopup=\"menu\"><span class=\"topbar-account-avatar\"><span class=\"icon-user\" aria-hidden=\"true\"></span></span><span class=\"topbar-account-name\">maintainer</span></button>\n  </div>\n</header>"
+        }
+      ]
+    },
+    "layout-templates": {
+      "desc": "Page scaffolds — one root class per layout template, applied to the page root (<body> in a consuming site). A scaffold owns the page-level FLOW (how chrome / content / footer stack) AND the base type ramp (font-family/size/line-height/weight + color from the --type-body-* / --text-color tokens), so inherited text (footer tagline, prose) matches the .type-*-classed chrome instead of falling back to browser defaults. The bundle deliberately does NOT style bare <body>/<html> — a site opts in by putting the class on the root. Marketing page: .lt-mkt (+ .scale-marketing for the marketing type scale) = .tn topnav → <main> (grows) → .ds-footer, footer pinned to the viewport bottom on short pages. App shell: .lt-app wraps the .app-shell scaffold (see get-component layout). The page BACKGROUND stays the site's choice — set background: var(--bg-surface) (or --bg-page / --page-bg preset) on the root yourself. Learning unit: .learn-shell = the 3-column content grid (course rail / content / TOC hugging the content's right edge) with elastic EMPTY gutters via grid areas ('rail . content toc .', tracks 280px auto minmax(auto,1100px) 240px auto — retune via --learn-cols); children take .learn-rail / .learn-content / .learn-toc; collapses to one column under 1024px. The .learn-shell rail track reads --learn-rail-w (default 280px) - drop an .app-side-resizer handle in the rail and adapt the sidebar-resize reference JS to write --learn-rail-w for a drag-resizable course rail (v0.5.78).",
+      "examples": [
+        {
+          "label": "Marketing page skeleton (.lt-mkt)",
+          "html": "<html data-theme=\"light\">\n<body class=\"lt-mkt scale-marketing\">\n  <div class=\"tn tn--sticky\"><!-- top nav — see get-component topnav --></div>\n  <main>\n    <section class=\"lt-mkt-hero\">\n      <div class=\"l-container\">\n        <h1 class=\"type-h1 lt-mkt-title\">Headline</h1>\n        <p class=\"type-subtitle text-muted lt-mkt-sub\">Subtitle</p>\n        <div class=\"hstack lt-mkt-cta\"><a class=\"btn btn--primary\" href=\"#\">Start free</a><a class=\"btn\" href=\"#\">Read the docs</a></div>\n      </div>\n    </section>\n    <section class=\"lt-mkt-section\">\n      <div class=\"l-container\"><div class=\"lt-grid12\"><!-- .card.l-span-4 × 3 --></div></div>\n    </section>\n  </main>\n  <footer class=\"ds-footer\"><!-- see get-component footer --></footer>\n</body>\n</html>"
+        },
+        {
+          "label": "Learning unit skeleton (.learn-shell)",
+          "html": "<main class=\"learn-shell\">\n  <aside class=\"learn-rail\" aria-label=\"Course contents\"><!-- course lessons rail --></aside>\n  <article class=\"learn-content\">\n    <!-- breadcrumbs, unit content, prev/next nav -->\n  </article>\n  <aside class=\"learn-toc\" aria-label=\"On this page\">\n    <nav class=\"toc\"><!-- see get-component toc --></nav>\n  </aside>\n</main>\n<!-- Retune the tracks per mode, e.g. a wide lab dock instead of the TOC:\n     .my-lab-mode { --learn-cols: 240px 0 minmax(0,1fr) minmax(420px,45vw) 0; } -->"
+        }
+      ]
+    },
+    "date-picker": {
+      "desc": "Date pickers (single + range) ported from ScyllaDB Cloud's usage/billing selector, generalized. Built on react-day-picker (v10) — a PEER DEPENDENCY (same model as chart.js for Charts): `npm i react-day-picker date-fns`, and import 'react-day-picker/style.css' BEFORE scylladb-ds.css (the DS theming wins on two-class specificity). The DS ships THEMING only (the library's --rdp-* custom properties + .rdp-* classes mapped onto DS tokens: --rdp-accent-color→--color-primary-600, range middle→--color-secondary-100, day radius→--radius-full, day cells 2rem, etc.) plus the chrome. The trigger is a .form-field-styled button (.drp-trigger, sharing the field-surface + tall .form-input padding) inside a .form-field.drp-anchor wrapper, with an ALWAYS-floating .form-label (like a <select>) and the calendar glyph trailing like a select arrow. BOTH variants share the same base popover .dropdown.drp (position:absolute below the trigger; .drp--end right-anchors) and calendar theming: .date-range-picker adds a presets rail (.drp-presets>.dropdown-item) + a two-month range calendar + a from–to footer (Apply/Cancel); .date-picker is a single-month calendar where picking a day commits immediately (+ optional Today/Clear footer). Layout inside: .drp-body>.drp-cal wraps <DayPicker>, .drp-footer = .drp-dates inputs · .drp-actions · .drp-error. There is NO static bundle markup — the calendar DOM is produced by the library; use the React components (get-component date-picker → Behavior JS) as the reference. Domain specifics from Cloud (fixed July-2023 floor, backup-cutoff dot) were dropped; reintroduce via minDate + a day modifier.",
+      "examples": [
+        {
+          "label": "Range — chrome skeleton (calendar filled by react-day-picker)",
+          "html": "<div class=\"form-field drp-anchor\">\n  <button type=\"button\" class=\"drp-trigger\" aria-haspopup=\"dialog\">\n    <span class=\"drp-trigger-value\">Jun 1, 2026 – Jun 30, 2026</span>\n    <span class=\"icon-calendar drp-trigger-icon\" aria-hidden=\"true\"></span>\n  </button>\n  <span class=\"form-label\">Date range</span>\n  <!-- popover (rendered while open) -->\n  <div class=\"dropdown drp date-range-picker\" role=\"dialog\" aria-label=\"Select date range\">\n    <div class=\"drp-presets\">\n      <button type=\"button\" class=\"dropdown-item\">Last 7 days</button>\n      <button type=\"button\" class=\"dropdown-item\">Last 30 days</button>\n      <button type=\"button\" class=\"dropdown-item\">Last year</button>\n    </div>\n    <div class=\"drp-body\">\n      <div class=\"drp-cal\"><!-- <DayPicker mode=\"range\" numberOfMonths={2} /> renders .rdp-* here --></div>\n      <div class=\"drp-footer\">\n        <div class=\"drp-dates\">\n          <input class=\"form-input form-input--compact\" aria-label=\"From date\" value=\"2026-06-01\">\n          <span class=\"drp-sep\">–</span>\n          <input class=\"form-input form-input--compact\" aria-label=\"To date\" value=\"2026-06-30\">\n        </div>\n        <div class=\"drp-actions\">\n          <button class=\"btn btn--sm\">Cancel</button>\n          <button class=\"btn btn--sm btn--primary\">Apply</button>\n        </div>\n        <div class=\"drp-error\"></div>\n      </div>\n    </div>\n  </div>\n</div>"
+        },
+        {
+          "label": "Single — chrome skeleton",
+          "html": "<div class=\"form-field drp-anchor\">\n  <button type=\"button\" class=\"drp-trigger drp-trigger--sm\" aria-haspopup=\"dialog\">\n    <span class=\"drp-trigger-value\">Jun 12, 2026</span>\n    <span class=\"icon-calendar drp-trigger-icon\" aria-hidden=\"true\"></span>\n  </button>\n  <span class=\"form-label\">Date</span>\n  <div class=\"dropdown drp date-picker\" role=\"dialog\" aria-label=\"Select date\">\n    <div class=\"drp-body\">\n      <div class=\"drp-cal\"><!-- <DayPicker mode=\"single\" /> renders .rdp-* here --></div>\n      <div class=\"drp-footer\">\n        <div class=\"drp-dates\">\n          <input class=\"form-input form-input--compact\" aria-label=\"Date\" value=\"2026-06-12\">\n        </div>\n        <div class=\"drp-actions\">\n          <button class=\"btn btn--sm\">Clear</button>\n          <button class=\"btn btn--sm btn--primary\">Today</button>\n        </div>\n        <div class=\"drp-error\"></div>\n      </div>\n    </div>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "React usage (reference behavior)",
+          "code": "// Peer deps: react-day-picker + date-fns. Import the calendar CSS once,\n// app-wide, BEFORE scylladb-ds.css so the DS theming overrides it.\nimport 'react-day-picker/style.css';\nimport { DatePicker, DateRangePicker } from '@scylladb/ds-react'; // or your local components\nimport { subDays } from 'date-fns';\n\n// Single date — picking a day commits immediately (Today/Clear in the footer).\nconst [day, setDay] = useState(new Date());\n<DatePicker value={day} onChange={setDay} maxDate={new Date()} />\n<DatePicker value={day} onChange={setDay} showFooter={false} />  // calendar only\n\nconst [range, setRange] = useState({ from: subDays(new Date(), 29), to: new Date() });\n\n<DateRangePicker\n  value={range}\n  onChange={setRange}     // fired on Apply\n  minDate={new Date(2023, 6, 1)}  // floor (Cloud: USAGE_FROM_DATE)\n  maxDate={new Date()}            // default today\n  numberOfMonths={2}\n  presets={[{ label: 'Year to date', range: () => ({ from: new Date(new Date().getFullYear(), 0, 1), to: new Date() }) }]}\n/>\n\n// Wiring the popover yourself (non-React): a DayPicker in mode=\"range\" inside\n// .drp-body>.drp-cal; presets call picker.select({from,to}); footer inputs parse\n// YYYY-MM-DD (validate from<=to, within min/max) and mirror the selection; Apply\n// commits + closes, Cancel closes; dismiss on outside-click / Esc."
+        }
+      ]
+    },
+    "page-header": {
+      "desc": "Universal in-content bar under the topbar (page / view / tab level — NOT the global .topnav, NOT the card-level .card-header). A composition slot: .page-header is a flex row with a .page-header__titles cluster (optional .page-header__eyebrow overline, .page-header__title heading, .page-header__subtitle, and an inline .page-header__meta row for a count .tag + active-filter chips) and a trailing .page-header__actions cluster (any .btn / links / .toggle — margin-left:auto pins it right even with no title). Modifiers: .page-header--sticky (pins under the topbar, was .sticky-top-bar — transparent until pinned, then a JS IntersectionObserver on a preceding .page-header-sentinel adds .page-header--stuck for an opaque surface + hairline + shadow; see the reference JS), .page-header--bordered (always-on bottom hairline). Companion bars: .actions-bar (single-row toolbar; add a .actions-bar__spacer for a left · spacer · right split) and .filter-bar (a row of plain DS .form-field controls — floating label, no bespoke label class; the bar only owns wrap + bottom-align + gap and sizes fields to content; .filter-bar__grow stretches one; .filter-bar__clear trails). Consolidates Iliad's dashboard-header / {module}__header / dashboard-filters / *-toolbar shapes. Composes existing DS blocks — adds no new buttons.",
+      "examples": [
+        {
+          "label": "Standard — title · actions",
+          "html": "<header class=\"page-header\">\n  <div class=\"page-header__titles\">\n    <h1 class=\"page-header__title\">All Clusters</h1>\n  </div>\n  <div class=\"page-header__actions\">\n    <button class=\"btn\"><span class=\"icon-settings\" aria-hidden=\"true\"></span> Columns</button>\n    <button class=\"btn\">Export to Sheets</button>\n    <button class=\"btn btn--primary\">New cluster</button>\n  </div>\n</header>"
+        },
+        {
+          "label": "Full — eyebrow · subtitle · meta",
+          "html": "<header class=\"page-header\">\n  <div class=\"page-header__titles\">\n    <p class=\"page-header__eyebrow\">Fleet</p>\n    <h1 class=\"page-header__title\">All Clusters</h1>\n    <p class=\"page-header__subtitle\">Every cluster across your organization.</p>\n    <div class=\"page-header__meta\">\n      <span class=\"tag\">128 of 540 clusters</span>\n      <span class=\"chip chip--primary\"><span class=\"chip-label\">Segment: Enterprise</span><button class=\"chip-close\" aria-label=\"Remove\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button></span>\n      <button class=\"btn btn--sm\">Clear filters</button>\n    </div>\n  </div>\n  <div class=\"page-header__actions\">\n    <button class=\"btn\">Export to Sheets</button>\n    <button class=\"btn btn--primary\">Send</button>\n  </div>\n</header>"
+        },
+        {
+          "label": "Actions-only (hugs right)",
+          "html": "<header class=\"page-header\">\n  <div class=\"page-header__actions\">\n    <button class=\"btn\">Refresh</button>\n    <button class=\"btn btn--primary\">Add record</button>\n  </div>\n</header>"
+        },
+        {
+          "label": "Sticky (surface on scroll)",
+          "html": "<!-- sentinel drives the stuck observer; header is transparent until pinned -->\n<div class=\"page-header-sentinel\" aria-hidden=\"true\"></div>\n<header class=\"page-header page-header--sticky\">\n  <div class=\"page-header__titles\"><h1 class=\"page-header__title\">Billing</h1></div>\n  <div class=\"page-header__actions\"><button class=\"btn btn--primary\">Export</button></div>\n</header>"
+        },
+        {
+          "label": "Actions bar — left · spacer · right",
+          "html": "<div class=\"actions-bar\">\n  <button class=\"btn btn--primary\">Save</button>\n  <button class=\"btn\">Reset</button>\n  <span class=\"actions-bar__spacer\"></span>\n  <button class=\"btn\">Export Excel</button>\n  <button class=\"btn\">Export to Sheets</button>\n</div>"
+        },
+        {
+          "label": "Filter bar (plain .form-field children)",
+          "html": "<div class=\"filter-bar\">\n  <div class=\"form-field\">\n    <select id=\"f-account\" class=\"form-input\">…</select>\n    <label class=\"form-label\" for=\"f-account\">Account</label>\n  </div>\n  <div class=\"form-field filter-bar__grow\">\n    <input id=\"f-search\" type=\"search\" class=\"form-input\" placeholder=\" \">\n    <label class=\"form-label\" for=\"f-search\">Search</label>\n  </div>\n  <button class=\"btn btn--sm filter-bar__clear\">Clear all</button>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Sticky 'stuck' background on scroll",
+          "code": "// A .page-header--sticky bar is transparent until it actually pins under the\n// topbar; then we add .page-header--stuck (opaque surface + hairline + shadow).\n// Watch a 0-height sentinel placed just BEFORE the header: once it scrolls under\n// the topbar the header has pinned. (Same pattern as .actions-bar--stuck.)\nconst header = document.querySelector('.page-header--sticky');\nconst sentinel = header.previousElementSibling; // <div class=\"page-header-sentinel\">\nconst topbarH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--topbar-h'), 10) || 64;\n\nconst obs = new IntersectionObserver(\n  ([entry]) => header.classList.toggle('page-header--stuck', !entry.isIntersecting),\n  { rootMargin: `-${topbarH}px 0px 0px 0px`, threshold: 0 },\n);\nobs.observe(sentinel);\n// If your app scrolls inside a container (not the window), pass { root: thatEl }."
+        }
+      ]
+    },
+    "search": {
+      "desc": "Global search (.gs): a pill .gs-input-wrap = .gs-search-icon + .gs-input + a trailing shared .input-clear button (STANDARD markup — CSS auto-hides it while the input is empty via :placeholder-shown, so keep a placeholder on the input; wire its click to clear). Add .gs-focus when focused. ArrowUp/ArrowDown move the single .gs-item--active row (scrolled into view), Enter activates it, Escape closes - see the keyboard reference JS. Results drop into a .dropdown .gs-dropdown of .gs-section groups with a .gs-label and .gs-item rows (.gs-item--active for the highlighted one; wrap the AI action's section in .gs-ai and mark it .gs-item--ai). A companion AI chat modal uses the .aic-* classes.",
+      "examples": [
+        {
+          "label": "Search + results",
+          "html": "<div class=\"gs\">\n  <div class=\"gs-input-wrap gs-focus\">\n    <span class=\"gs-search-icon icon-search\" aria-hidden=\"true\"></span>\n    <input class=\"gs-input\" type=\"search\" placeholder=\"Search\">\n    <button type=\"button\" class=\"input-clear\" aria-label=\"Clear search\"><span class=\"icon-cancel\" aria-hidden=\"true\"></span></button>\n  </div>\n  <div class=\"dropdown gs-dropdown\">\n    <div class=\"gs-section\">\n      <div class=\"gs-label type-small-label\">Pages</div>\n      <button class=\"gs-item gs-item--active\"><span class=\"icon-docs\" aria-hidden=\"true\"></span>Getting started</button>\n      <button class=\"gs-item\"><span class=\"icon-database\" aria-hidden=\"true\"></span>Clusters</button>\n    </div>\n    <div class=\"gs-section gs-ai\">\n      <button class=\"gs-item gs-item--ai\"><span class=\"icon-scylla\" aria-hidden=\"true\"></span>Ask AI about clusters</button>\n    </div>\n  </div>\n</div>"
+        }
+      ],
+      "js": [
+        {
+          "label": "Clear button (standard)",
+          "code": "// .input-clear is standard .gs markup; CSS hides it while the input is empty\n// (.gs-input:placeholder-shown + .input-clear) — only the click needs wiring.\nconst gs = document.querySelector('.gs');\nconst input = gs.querySelector('.gs-input');\ngs.querySelector('.input-clear').addEventListener('click', () => {\n  input.value = '';\n  input.focus();\n  input.dispatchEvent(new Event('input', { bubbles: true })); // let filter/search logic react\n});"
+        },
+        {
+          "label": "Keyboard navigation (arrows + Enter)",
+          "code": "// Arrow navigation - the class contract: exactly ONE .gs-item carries\n// .gs-item--active. ArrowDown/Up move it (ArrowDown also opens the dropdown),\n// Enter activates it, Escape closes. Mouse hover shares the same state.\nconst gs = document.querySelector('.gs');\nconst input = gs.querySelector('.gs-input');\nconst dropdown = gs.querySelector('.gs-dropdown');\nconst items = () => [...dropdown.querySelectorAll('.gs-item')];\nlet active = -1;\n\nfunction paint() {\n  items().forEach((el, i) => el.classList.toggle('gs-item--active', i === active));\n  items()[active]?.scrollIntoView({ block: 'nearest' }); // the dropdown scrolls\n}\nfunction close() { dropdown.hidden = true; active = -1; paint(); }\n\ninput.addEventListener('keydown', (e) => {\n  const list = items();\n  if (e.key === 'ArrowDown') {\n    e.preventDefault(); dropdown.hidden = false;\n    active = Math.min(active + 1, list.length - 1); paint();\n  } else if (e.key === 'ArrowUp') {\n    e.preventDefault(); active = Math.max(active - 1, 0); paint();\n  } else if (e.key === 'Enter') {\n    if (active >= 0 && list[active]) { e.preventDefault(); list[active].click(); }\n  } else if (e.key === 'Escape') { close(); }\n});\n\n// Hover and keyboard share one active state.\ndropdown.addEventListener('mouseover', (e) => {\n  const item = e.target.closest('.gs-item'); if (!item) return;\n  active = items().indexOf(item); paint();\n});"
+        }
+      ]
+    },
+    "typography": {
+      "desc": "Type utility classes. Headings .type-h1…h6, body .type-body, .type-small, .type-subtitle, .type-overline (eyebrow — add an accent color), .type-small-label (micro-label). Never hardcode font-size.",
+      "examples": [
+        {
+          "label": "Heading block",
+          "html": "<p class=\"type-overline text-link\">Foundations</p>\n<h2 class=\"type-h2\">Typography</h2>\n<p class=\"type-subtitle text-muted\">A shared scale across marketing and product.</p>"
+        }
+      ]
+    }
+  }
+}

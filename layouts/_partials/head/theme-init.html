@@ -1,0 +1,20 @@
+{{- /* No-flash theme init — DS state convention (get-component theme-switcher):
+       preference in localStorage['scylladb-ds-theme'], resolved theme on
+       <html data-theme>. University offers light/dark (scylla temporarily
+       hidden pending theme polish); default is "system". Migrates the legacy
+       'color-theme' key. */ -}}
+<script>
+  (function () {
+    try {
+      var KEY = 'scylladb-ds-theme';
+      var pref = localStorage.getItem(KEY) || localStorage.getItem('color-theme') || 'system';
+      if (pref !== 'light' && pref !== 'dark') pref = 'system';
+      var t = pref === 'system'
+        ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        : pref;
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'light');
+    }
+  })();
+</script>

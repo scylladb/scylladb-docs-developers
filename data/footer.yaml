@@ -1,0 +1,66 @@
+# Footer config — mirrors the live www.scylladb.com footer (columns, legal row,
+# social set, GitHub star chip). Rendered by _partials/footer.html.
+# Hrefs starting with "/" are resolved against `base` because University is on
+# a different host than the marketing site.
+base: "https://www.scylladb.com"
+tagline: "Start scaling with the world's best high performance NoSQL database."
+
+# The star chip: label comes from the GitHub API at build time, falling back to
+# `stars_fallback` when the API is unreachable (offline builds, rate limits).
+github:
+  repo: "scylladb/scylladb"
+  href: "https://github.com/scylladb/scylla"
+  stars_fallback: "15.7k"
+
+social:
+  - { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/company/scylladb/" }
+  - { label: "Bluesky", icon: "bluesky", href: "https://bsky.app/profile/scylladb.com" }
+  - { label: "X", icon: "x", href: "https://twitter.com/ScyllaDB" }
+  - { label: "YouTube", icon: "youtube", href: "https://www.youtube.com/channel/UC7fDHfQDRiQ9Nn0tFf33jeQ" }
+  - { label: "Slack", icon: "slack", href: "https://slack.scylladb.com/" }
+
+columns:
+  - head: "Product"
+    links:
+      - { l: "Product Overview", h: "/product/" }
+      - { l: "Architecture", h: "/product/technology/" }
+      - { l: "ScyllaDB Enterprise", h: "/product/scylla-enterprise/" }
+      - { l: "ScyllaDB Cloud", h: "/product/scylla-cloud/" }
+      - { l: "Vector Search", h: "/product/vector-search", badge: "New" }
+      - { l: "Benchmarks", h: "/product/benchmarks/" }
+      - { l: "Solutions", h: "/industry-solutions/" }
+      - { l: "Release Notes", h: "/product/release-notes/" }
+      - { l: "Install", h: "https://docs.scylladb.com/manual/stable/getting-started/install-scylla/index.html" }
+      - { l: "Tools", h: "/product/tools/" }
+      - { l: "Pricing", h: "/pricing/" }
+  - head: "Resources"
+    links:
+      - { l: "Documentation", h: "https://docs.scylladb.com/" }
+      - { l: "Online Training", h: "/product/training/" }
+      - { l: "NoSQL Guides", h: "/learn/nosql/" }
+      - { l: "Resource Center", h: "https://resources.scylladb.com/" }
+      - { l: "Events", h: "/company/events/" }
+      - { l: "Customer Support", h: "/product/support/" }
+      - { l: "Customer Portal", h: "/customer-portal/" }
+      - { l: "Community Projects", h: "/open-source-nosql-community/" }
+      - { l: "Blog", h: "/blog/" }
+  - head: "Company"
+    links:
+      - { l: "About Us", h: "/company/" }
+      - { l: "Team", h: "/company/#team" }
+      - { l: "Customers", h: "/users/" }
+      - { l: "Partners", h: "/company/partners/" }
+      - { l: "News", h: "/company/news/" }
+      - { l: "Media Kit", h: "/media-kit/" }
+      - { l: "Careers", h: "/company/careers/" }
+      - { l: "Contact Us", h: "/company/contact-us/" }
+
+legal:
+  - { l: "Privacy Policy", h: "/privacy" }
+  - { l: "Terms of Use", h: "/terms-of-service/" }
+  - { l: "Trust Center", h: "/trust-center/" }
+  - { l: "Legal Center", h: "/legal-center/" }
+  - { l: "Cookie Policy", h: "/cookie-policy/" }
+
+# Year is stamped at build time; the rest matches www verbatim.
+copy: "©ScyllaDB | ScyllaDB, and ScyllaDB Cloud, are registered trademarks of ScyllaDB, Inc."

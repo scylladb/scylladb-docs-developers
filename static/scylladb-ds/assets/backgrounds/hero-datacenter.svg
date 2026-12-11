@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Datacenter hero cover — abstract server-rack rows on brand navy.
+       Ships as the DS demo cover for the hero cover flavor (class
+       hero-cover-datacenter); swap for a real photo/illustration via the
+       hero-cover custom property. -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f1040"/>
+      <stop offset="1" stop-color="#1c2346"/>
+    </linearGradient>
+    <linearGradient id="rack" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#252c5e"/>
+      <stop offset="1" stop-color="#181d4a"/>
+    </linearGradient>
+    <linearGradient id="rackFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e2452"/>
+      <stop offset="1" stop-color="#151a42"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.55" r="0.75">
+      <stop offset="0" stop-color="#24d5f2" stop-opacity="0.28"/>
+      <stop offset="0.55" stop-color="#24d5f2" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#24d5f2" stop-opacity="0"/>
+    </radialGradient>
+    <g id="slat">
+      <rect x="0" y="0" width="150" height="10" rx="2" fill="#0f1040" opacity="0.85"/>
+      <circle cx="12" cy="5" r="2.6" fill="#24d5f2"/>
+      <circle cx="24" cy="5" r="2.6" fill="#24d5f2" opacity="0.45"/>
+      <rect x="96" y="2.4" width="44" height="5.2" rx="2.6" fill="#2e3671"/>
+    </g>
+    <g id="cab">
+      <rect x="0" y="0" width="170" height="330" rx="8" fill="url(#rack)" stroke="#2e3671" stroke-width="2"/>
+      <use href="#slat" x="10" y="16"/>
+      <use href="#slat" x="10" y="36"/>
+      <use href="#slat" x="10" y="56"/>
+      <use href="#slat" x="10" y="86"/>
+      <use href="#slat" x="10" y="106"/>
+      <use href="#slat" x="10" y="126"/>
+      <use href="#slat" x="10" y="156"/>
+      <use href="#slat" x="10" y="176"/>
+      <use href="#slat" x="10" y="196"/>
+      <use href="#slat" x="10" y="226"/>
+      <use href="#slat" x="10" y="246"/>
+      <use href="#slat" x="10" y="266"/>
+      <rect x="10" y="296" width="150" height="18" rx="3" fill="#0f1040" opacity="0.6"/>
+      <circle cx="22" cy="305" r="3" fill="#00e5ff"/>
+    </g>
+    <g id="cabFar">
+      <rect x="0" y="0" width="120" height="220" rx="6" fill="url(#rackFar)" stroke="#262d5c" stroke-width="1.5"/>
+      <rect x="8" y="12" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="27" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="42" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="64" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="79" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="101" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="116" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="138" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <rect x="8" y="153" width="104" height="7" rx="2" fill="#0f1040" opacity="0.8"/>
+      <circle cx="16" cy="185" r="2.2" fill="#24d5f2"/>
+      <circle cx="26" cy="185" r="2.2" fill="#24d5f2" opacity="0.4"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- floor -->
+  <rect y="620" width="1600" height="280" fill="#131740"/>
+  <g stroke="#242b5c" stroke-width="2">
+    <line x1="0" y1="700" x2="1600" y2="700"/>
+    <line x1="0" y1="790" x2="1600" y2="790"/>
+    <line x1="200" y1="620" x2="60" y2="900"/>
+    <line x1="600" y1="620" x2="520" y2="900"/>
+    <line x1="1000" y1="620" x2="1080" y2="900"/>
+    <line x1="1400" y1="620" x2="1540" y2="900"/>
+  </g>
+
+  <!-- ambient glow -->
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- far rack row -->
+  <g opacity="0.75">
+    <use href="#cabFar" x="120" y="330"/>
+    <use href="#cabFar" x="260" y="330"/>
+    <use href="#cabFar" x="400" y="330"/>
+    <use href="#cabFar" x="1080" y="330"/>
+    <use href="#cabFar" x="1220" y="330"/>
+    <use href="#cabFar" x="1360" y="330"/>
+  </g>
+
+  <!-- near rack row -->
+  <use href="#cab" x="60" y="300"/>
+  <use href="#cab" x="250" y="300"/>
+  <use href="#cab" x="440" y="300"/>
+  <use href="#cab" x="990" y="300"/>
+  <use href="#cab" x="1180" y="300"/>
+  <use href="#cab" x="1370" y="300"/>
+
+  <!-- aisle light strip -->
+  <rect x="660" y="616" width="280" height="6" rx="3" fill="#24d5f2" opacity="0.55"/>
+  <rect x="700" y="614" width="200" height="10" rx="5" fill="#24d5f2" opacity="0.18"/>
+</svg>

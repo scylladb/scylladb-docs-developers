@@ -1,0 +1,68 @@
+// ══════════════════════════════════════════════════════════
+// AVATAR  (.avatar)
+// A user/entity marker: a photo, or initials on a tinted disc. Sizes xs→lg
+// (default md). Use the qualitative --category-* palette for initials tints
+// (deterministically pick one per name) — never the status colors. Pair with
+// .avatar-group for overlapping stacks.
+// ══════════════════════════════════════════════════════════
+
+.avatar {
+  --avatar-size: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--bg-muted);
+  color: var(--text-emphasis);
+  font-size: calc(var(--avatar-size) * 0.4);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+
+  img,
+  svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+// ── Sizes ──
+.avatar--xs { --avatar-size: 1.25rem; }
+.avatar--sm { --avatar-size: 1.5rem; }
+.avatar--lg { --avatar-size: 3rem; }
+.avatar--xl { --avatar-size: 4rem; }
+
+// ── Tinted initials ──
+// Set the tint from a --category-* pair (or override --avatar-bg/--avatar-fg).
+.avatar--tinted {
+  background: var(--avatar-bg, var(--category-teal-bg));
+  color: var(--avatar-fg, var(--category-teal));
+}
+
+// ── Overlapping stack ──
+.avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  .avatar {
+    border: 2px solid var(--bg-surface);
+    margin-left: calc(var(--avatar-size, 2rem) * -0.3);
+
+    &:first-child {
+      margin-left: 0;
+    }
+  }
+}
+
+// Extra-count chip closing a stack (e.g. "+5").
+.avatar--more {
+  background: var(--bg-surface-alt);
+  color: var(--text-muted);
+  font-size: calc(var(--avatar-size) * 0.34);
+}

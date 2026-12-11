@@ -1,0 +1,51 @@
+<!doctype html>
+{{- /* data-theme is set/overridden by head/theme-init before paint. */ -}}
+<html lang="{{ or site.Language.Lang `en` }}" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s · %s" (.Params.htmlTitle | default .Title) site.Title }}{{ end }}</title>
+    {{ with .Description | default site.Params.description }}<meta name="description" content="{{ . }}" />{{ end }}
+    {{ with .Keywords }}<meta name="keywords" content="{{ delimit . ", " }}" />{{ end }}
+    {{- /* Self-referencing canonical: the production build sets baseURL to
+           developers.scylladb.com. The 404 page has no URL of its own. */ -}}
+    {{ if ne .Kind "404" }}<link rel="canonical" href="{{ .Permalink }}" />{{ end }}
+    <meta property="og:title" content="{{ .Params.htmlTitle | default .Title }}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site.Title }}" />
+    {{ with .Description | default site.Params.description }}<meta property="og:description" content="{{ . }}" />{{ end }}
+
+    {{ partial "head/theme-init.html" . }}
+    {{ partial "head/third-party.html" . }}
+    <link rel="icon" href="/mascots/default.svg" />
+    <link rel="stylesheet" href="/scylladb-ds/scylladb-ds.css" />
+    {{- /* Shared with university (override → chroma → brand), then the
+           developers-only components in docs.css. brand.css remaps tokens only,
+           so it stays after the component sheets it retunes. */ -}}
+    {{- range slice "css/override.css" "css/chroma.css" "css/docs.css" "css/brand.css" -}}
+      {{- with resources.Get . -}}
+        {{- $css := . | minify }}{{ if hugo.IsProduction }}{{ $css = $css | fingerprint }}{{ end -}}
+        <link rel="stylesheet" href="{{ $css.RelPermalink }}" />
+      {{- end -}}
+    {{- end -}}
+    <link rel="preload" href="/fonts/brand/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/brand/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+    {{ block "head" . }}{{ end }}
+  </head>
+  {{- /* .lt-mkt = DS marketing page scaffold (topnav → main grows → footer pinned). */ -}}
+  <body class="lt-mkt">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <div class="uni-bg" aria-hidden="true"></div>
+    {{ partial "topnav.html" . }}
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+
+    {{- range slice "js/theme-toggle.js" "js/code-copy.js" "js/docs.js" -}}
+      {{- with resources.Get . -}}
+        {{- $js := . | js.Build (dict "minify" hugo.IsProduction) -}}
+        {{- if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end -}}
+        <script src="{{ $js.RelPermalink }}" defer></script>
+      {{- end -}}
+    {{- end -}}
+  </body>
+</html>

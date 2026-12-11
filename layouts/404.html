@@ -1,0 +1,19 @@
+{{ define "head" }}<meta name="robots" content="noindex" />{{ end }}
+{{ define "main" }}
+{{- /* Cloudflare Pages serves /404.html, with a 404 status, for any path that
+       has no file and no _redirects rule. Old Sphinx URLs (/stable/…) are
+       redirected in static/_redirects; this catches what the map misses. */ -}}
+<main id="content" class="scale-marketing">
+  <section class="l-container l-container--xs pt-lg pb-xl">
+    <h1 class="type-h3 mb-sm">Page not found</h1>
+    <p class="mb-sm">
+      There's nothing at this address. The page may have moved when the
+      developer site moved to its new home, or the link may have a typo.
+    </p>
+    <p class="m-0">
+      <a class="btn btn--primary" href="/">Go to the home page</a>
+      <a class="btn btn--outlined" href="/getting-started/">Getting started</a>
+    </p>
+  </section>
+</main>
+{{ end }}

@@ -1,0 +1,1018 @@
+{
+  "version": 1,
+  "tokens": {
+    "surface": {
+      "label": "Surfaces",
+      "vars": {
+        "bg-page": {
+          "description": "Page / app background",
+          "light": "gray-50",
+          "dark": "gray-900",
+          "scylla": "gray-900"
+        },
+        "bg-surface": {
+          "description": "Card, panel, raised surface",
+          "light": "white",
+          "dark": "gray-800",
+          "scylla": "white"
+        },
+        "bg-surface-alt": {
+          "description": "Alternate surface (stripes, wells)",
+          "light": "gray-50",
+          "dark": "gray-900",
+          "scylla": "primary-900"
+        },
+        "bg-overlay": {
+          "description": "Dim-overlay tint (.app-scrim, .modal-backdrop) — 45% alpha applied in CSS",
+          "light": "gray-50",
+          "dark": "accent-950",
+          "scylla": "primary-950"
+        },
+        "bg-muted": {
+          "description": "Disabled / skeleton background",
+          "light": "gray-100",
+          "dark": "gray-900",
+          "scylla": "primary-900"
+        },
+        "bg-accent": {
+          "description": "Highlighted row, hover surface",
+          "light": "primary-50",
+          "dark": "primary-950",
+          "scylla": "primary-50"
+        },
+        "bg-code": {
+          "description": "Code block background",
+          "light": "secondary-50",
+          "dark": "secondary-900",
+          "scylla": "accent-800"
+        },
+        "navigation-bg": {
+          "description": "Sidebar / navigation background",
+          "light": "transparent",
+          "dark": "gray-950",
+          "scylla": "gray-950"
+        },
+        "footer-bg": {
+          "description": "Brand footer background (.ds-footer)",
+          "light": "gray-900",
+          "dark": "gray-900",
+          "scylla": "gray-900"
+        },
+        "shadow-color": {
+          "description": "Shadow depth base color",
+          "light": "primary-800",
+          "dark": "black",
+          "scylla": "primary-800"
+        }
+      }
+    },
+    "text": {
+      "label": "Text",
+      "vars": {
+        "text-color": {
+          "description": "Primary body text",
+          "light": "gray-600",
+          "dark": "gray-100",
+          "scylla": "gray-100"
+        },
+        "text-emphasis": {
+          "description": "Headings",
+          "light": "gray-800",
+          "dark": "gray-50",
+          "scylla": "white"
+        },
+        "text-muted": {
+          "description": "Secondary / descriptive text",
+          "light": "gray-500",
+          "dark": "gray-200",
+          "scylla": "gray-200"
+        },
+        "text-disabled": {
+          "description": "Placeholders, disabled text",
+          "light": "gray-400",
+          "dark": "gray-600",
+          "scylla": "primary-500"
+        },
+        "text-inverse": {
+          "description": "Text on dark / colored surfaces",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "text-link": {
+          "description": "Hyperlinks",
+          "light": "primary-600",
+          "dark": "primary-400",
+          "scylla": "primary-300"
+        },
+        "text-link-hover": {
+          "description": "Link hover state",
+          "light": "primary-700",
+          "dark": "primary-300",
+          "scylla": "primary-700"
+        },
+        "text-code": {
+          "description": "Inline code text",
+          "light": "secondary-600",
+          "dark": "secondary-200",
+          "scylla": "primary-400"
+        },
+        "text-on-primary": {
+          "description": "Text on primary-colored bg",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        }
+      }
+    },
+    "border": {
+      "label": "Borders & Dividers",
+      "vars": {
+        "border-color": {
+          "description": "Default borders",
+          "light": "gray-200",
+          "dark": "gray-700",
+          "scylla": "gray-600"
+        },
+        "border-strong": {
+          "description": "Emphasized borders, outlines",
+          "light": "gray-300",
+          "dark": "gray-600",
+          "scylla": "gray-400"
+        },
+        "border-faint": {
+          "description": "Subtle dividers, table rows",
+          "light": "gray-100",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "border-focus": {
+          "description": "Focus ring / active input",
+          "light": "primary-400",
+          "dark": "primary-500",
+          "scylla": "primary-400"
+        },
+        "ring-color": {
+          "description": "Focus ring outer glow",
+          "light": "primary-200",
+          "dark": "primary-800",
+          "scylla": "primary-200"
+        },
+        "section-outline-border": {
+          "description": "Frame of .section--outline on the page",
+          "fallback": "border-color",
+          "light": "secondary-300",
+          "dark": "secondary-500",
+          "scylla": "secondary-300"
+        }
+      }
+    },
+    "surface-overrides": {
+      "label": "Surface Overrides",
+      "vars": {
+        "surface-bg-alt": {
+          "description": "Alternate bg on surfaces",
+          "fallback": "bg-surface-alt",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-50"
+        },
+        "surface-bg-muted": {
+          "description": "Muted bg on surfaces",
+          "fallback": "bg-muted",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-100"
+        },
+        "surface-bg-code": {
+          "description": "Code background on surfaces",
+          "fallback": "bg-code",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "accent-50"
+        },
+        "surface-text-emphasis": {
+          "description": "Headings on surfaces",
+          "fallback": "text-emphasis",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-800"
+        },
+        "surface-text-color": {
+          "description": "Body text on surfaces",
+          "fallback": "text-color",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-700"
+        },
+        "surface-text-muted": {
+          "description": "Secondary text on surfaces",
+          "fallback": "text-muted",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-500"
+        },
+        "surface-text-disabled": {
+          "description": "Disabled text on surfaces",
+          "fallback": "text-disabled",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-400"
+        },
+        "surface-text-code": {
+          "description": "Inline code on surfaces",
+          "fallback": "text-code",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "primary-600"
+        },
+        "surface-text-link": {
+          "description": "Links on surfaces",
+          "fallback": "text-link",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "unset"
+        },
+        "surface-text-link-hover": {
+          "description": "Link hover on surfaces",
+          "fallback": "text-link-hover",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "unset"
+        },
+        "surface-border-color": {
+          "description": "Default border on surfaces",
+          "fallback": "border-color",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-300"
+        },
+        "surface-border-strong": {
+          "description": "Emphasized border on surfaces",
+          "fallback": "border-strong",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-400"
+        },
+        "surface-border-faint": {
+          "description": "Subtle divider on surfaces",
+          "fallback": "border-faint",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-200"
+        },
+        "surface-section-outline-border": {
+          "description": "Frame of .section--outline inside a surface",
+          "fallback": "surface-border-color",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "unset"
+        },
+        "surface-shadow-color": {
+          "description": "Shadow base color on surfaces",
+          "fallback": "shadow-color",
+          "light": "unset",
+          "dark": "gray-950",
+          "scylla": "secondary-800"
+        },
+        "surface-tab-active-indicator": {
+          "description": "Active tab underline / pill fill on surfaces",
+          "fallback": "tab-active-indicator",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "unset"
+        },
+        "surface-tab-hover-bg": {
+          "description": "Tab hover background on surfaces",
+          "fallback": "tab-hover-bg",
+          "light": "unset",
+          "dark": "unset",
+          "scylla": "gray-50"
+        }
+      }
+    },
+    "surface-light": {
+      "label": "Surface — Light (fixed)",
+      "vars": {
+        "surface-light-bg": {
+          "description": "Light surface fill",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "surface-light-bg-alt": {
+          "description": "Light surface alt bg",
+          "light": "gray-50",
+          "dark": "gray-50",
+          "scylla": "gray-50"
+        },
+        "surface-light-bg-muted": {
+          "description": "Light surface muted bg",
+          "light": "gray-100",
+          "dark": "gray-100",
+          "scylla": "gray-100"
+        },
+        "surface-light-text-emphasis": {
+          "description": "Light surface heading",
+          "light": "gray-900",
+          "dark": "gray-900",
+          "scylla": "gray-900"
+        },
+        "surface-light-text-color": {
+          "description": "Light surface body text",
+          "light": "gray-800",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "surface-light-text-muted": {
+          "description": "Light surface muted text",
+          "light": "gray-500",
+          "dark": "gray-500",
+          "scylla": "gray-500"
+        },
+        "surface-light-text-disabled": {
+          "description": "Light surface disabled",
+          "light": "gray-400",
+          "dark": "gray-400",
+          "scylla": "gray-400"
+        },
+        "surface-light-text-code": {
+          "description": "Light surface inline code",
+          "light": "primary-600",
+          "dark": "primary-600",
+          "scylla": "primary-600"
+        },
+        "surface-light-border-color": {
+          "description": "Light surface border",
+          "light": "gray-300",
+          "dark": "gray-300",
+          "scylla": "gray-300"
+        },
+        "surface-light-border-strong": {
+          "description": "Light surface strong border",
+          "light": "gray-400",
+          "dark": "gray-400",
+          "scylla": "gray-400"
+        },
+        "surface-light-border-faint": {
+          "description": "Light surface faint border",
+          "light": "gray-200",
+          "dark": "gray-200",
+          "scylla": "gray-200"
+        },
+        "surface-light-shadow-color": {
+          "description": "Light surface shadow base",
+          "light": "secondary-800",
+          "dark": "secondary-800",
+          "scylla": "secondary-800"
+        }
+      }
+    },
+    "surface-dark": {
+      "label": "Surface — Dark (fixed)",
+      "vars": {
+        "surface-dark-bg": {
+          "description": "Dark surface fill",
+          "light": "gray-900",
+          "dark": "gray-900",
+          "scylla": "gray-900"
+        },
+        "surface-dark-bg-alt": {
+          "description": "Dark surface alt bg",
+          "light": "gray-800",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "surface-dark-bg-muted": {
+          "description": "Dark surface muted bg",
+          "light": "gray-800",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "surface-dark-text-emphasis": {
+          "description": "Dark surface heading",
+          "light": "gray-50",
+          "dark": "gray-50",
+          "scylla": "gray-50"
+        },
+        "surface-dark-text-color": {
+          "description": "Dark surface body text",
+          "light": "gray-200",
+          "dark": "gray-200",
+          "scylla": "gray-200"
+        },
+        "surface-dark-text-muted": {
+          "description": "Dark surface muted text",
+          "light": "gray-400",
+          "dark": "gray-400",
+          "scylla": "gray-400"
+        },
+        "surface-dark-text-disabled": {
+          "description": "Dark surface disabled",
+          "light": "gray-600",
+          "dark": "gray-600",
+          "scylla": "gray-600"
+        },
+        "surface-dark-text-code": {
+          "description": "Dark surface inline code",
+          "light": "secondary-200",
+          "dark": "secondary-200",
+          "scylla": "secondary-200"
+        },
+        "surface-dark-border-color": {
+          "description": "Dark surface border",
+          "light": "gray-700",
+          "dark": "gray-700",
+          "scylla": "gray-700"
+        },
+        "surface-dark-border-strong": {
+          "description": "Dark surface strong border",
+          "light": "gray-600",
+          "dark": "gray-600",
+          "scylla": "gray-600"
+        },
+        "surface-dark-border-faint": {
+          "description": "Dark surface faint border",
+          "light": "gray-800",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "surface-dark-shadow-color": {
+          "description": "Dark surface shadow base",
+          "light": "gray-950",
+          "dark": "gray-950",
+          "scylla": "gray-950"
+        }
+      }
+    },
+    "navigation": {
+      "label": "Navigation",
+      "vars": {
+        "nav-text": {
+          "description": "Nav item text",
+          "light": "gray-800",
+          "dark": "gray-400",
+          "scylla": "gray-200"
+        },
+        "nav-text-faint": {
+          "description": "Nav icons, labels, chevrons",
+          "light": "gray-600",
+          "dark": "gray-500",
+          "scylla": "gray-300"
+        },
+        "nav-text-hover": {
+          "description": "Nav item hover text",
+          "light": "primary-500",
+          "dark": "gray-100",
+          "scylla": "primary-300"
+        },
+        "nav-hover-bg": {
+          "description": "Nav item hover background",
+          "light": "gray-50",
+          "dark": "gray-800",
+          "scylla": "primary-800"
+        },
+        "nav-active-bg": {
+          "description": "Active nav item background",
+          "light": "primary-200",
+          "dark": "primary-600",
+          "scylla": "primary-500"
+        },
+        "nav-text-active": {
+          "description": "Active nav item text + icon",
+          "light": "primary-800",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "nav-text-has-active": {
+          "description": "Parent of the active item (text + icon)",
+          "light": "primary-600",
+          "dark": "primary-400",
+          "scylla": "primary-400"
+        }
+      }
+    },
+    "topnav": {
+      "label": "Top Nav (horizontal bar)",
+      "vars": {
+        "topnav-bg": {
+          "description": "Top nav bar background",
+          "light": "white",
+          "dark": "gray-900",
+          "scylla": "white"
+        },
+        "topnav-border": {
+          "description": "Top nav bar border",
+          "light": "gray-200",
+          "dark": "gray-800",
+          "scylla": "transparent"
+        },
+        "topnav-text": {
+          "description": "Top nav link / trigger text",
+          "light": "gray-800",
+          "dark": "gray-200",
+          "scylla": "gray-900"
+        },
+        "topnav-text-hover": {
+          "description": "Top nav link hover / open text",
+          "light": "primary-600",
+          "dark": "white",
+          "scylla": "accent-700"
+        },
+        "topnav-hover-bg": {
+          "description": "Top nav link hover / open background",
+          "light": "gray-100",
+          "dark": "gray-800",
+          "scylla": "accent-100"
+        }
+      }
+    },
+    "interactive": {
+      "label": "Interactive / Controls",
+      "vars": {
+        "btn-primary-bg": {
+          "description": "Primary button background",
+          "light": "primary-400",
+          "dark": "primary-500",
+          "scylla": "primary-300"
+        },
+        "btn-primary-hover": {
+          "description": "Primary button hover",
+          "light": "primary-700",
+          "dark": "primary-400",
+          "scylla": "primary-400"
+        },
+        "btn-primary-text": {
+          "description": "Primary button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "primary-900"
+        },
+        "btn-secondary-bg": {
+          "description": "Secondary button background (indigo brand color)",
+          "light": "secondary-500",
+          "dark": "secondary-400",
+          "scylla": "secondary-500"
+        },
+        "btn-secondary-hover": {
+          "description": "Secondary button hover",
+          "light": "secondary-700",
+          "dark": "secondary-300",
+          "scylla": "secondary-700"
+        },
+        "btn-secondary-text": {
+          "description": "Secondary button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "btn-default-bg": {
+          "description": "Default/neutral button background — adapts to the theme (light surface vs dark)",
+          "light": "gray-200",
+          "dark": "gray-700",
+          "scylla": "gray-200"
+        },
+        "btn-default-hover": {
+          "description": "Default/neutral button hover",
+          "light": "gray-300",
+          "dark": "gray-600",
+          "scylla": "gray-300"
+        },
+        "btn-default-text": {
+          "description": "Default/neutral button label — adapts to the theme",
+          "light": "gray-800",
+          "dark": "gray-50",
+          "scylla": "gray-800"
+        },
+        "btn-error-bg": {
+          "description": "Error button background",
+          "light": "error-500",
+          "dark": "error-400",
+          "scylla": "error-500"
+        },
+        "btn-error-hover": {
+          "description": "Error button hover",
+          "light": "error-700",
+          "dark": "error-300",
+          "scylla": "error-700"
+        },
+        "btn-error-text": {
+          "description": "Error button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "btn-warning-bg": {
+          "description": "Warning button background",
+          "light": "warning-500",
+          "dark": "warning-400",
+          "scylla": "warning-500"
+        },
+        "btn-warning-hover": {
+          "description": "Warning button hover",
+          "light": "warning-700",
+          "dark": "warning-300",
+          "scylla": "warning-700"
+        },
+        "btn-warning-text": {
+          "description": "Warning button label",
+          "light": "white",
+          "dark": "gray-900",
+          "scylla": "white"
+        },
+        "btn-info-bg": {
+          "description": "Info button background",
+          "light": "info-500",
+          "dark": "info-400",
+          "scylla": "info-500"
+        },
+        "btn-info-hover": {
+          "description": "Info button hover",
+          "light": "info-700",
+          "dark": "info-300",
+          "scylla": "info-700"
+        },
+        "btn-info-text": {
+          "description": "Info button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "btn-success-bg": {
+          "description": "Success button background",
+          "light": "success-500",
+          "dark": "success-400",
+          "scylla": "success-500"
+        },
+        "btn-success-hover": {
+          "description": "Success button hover",
+          "light": "success-700",
+          "dark": "success-300",
+          "scylla": "success-700"
+        },
+        "btn-success-text": {
+          "description": "Success button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "btn-light-bg": {
+          "description": "Light button background",
+          "light": "gray-200",
+          "dark": "gray-200",
+          "scylla": "gray-200"
+        },
+        "btn-light-hover": {
+          "description": "Light button hover",
+          "light": "gray-300",
+          "dark": "gray-100",
+          "scylla": "gray-300"
+        },
+        "btn-light-text": {
+          "description": "Light button label",
+          "light": "gray-800",
+          "dark": "gray-800",
+          "scylla": "gray-800"
+        },
+        "btn-dark-bg": {
+          "description": "Dark button background",
+          "light": "gray-800",
+          "dark": "gray-700",
+          "scylla": "gray-800"
+        },
+        "btn-dark-hover": {
+          "description": "Dark button hover",
+          "light": "gray-900",
+          "dark": "gray-600",
+          "scylla": "gray-900"
+        },
+        "btn-dark-text": {
+          "description": "Dark button label",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        },
+        "btn-disabled-bg": {
+          "description": "Disabled button background",
+          "light": "gray-200",
+          "dark": "gray-700",
+          "scylla": "gray-200"
+        },
+        "btn-disabled-text": {
+          "description": "Disabled button label",
+          "light": "gray-400",
+          "dark": "gray-500",
+          "scylla": "gray-400"
+        },
+        "input-bg": {
+          "description": "Filled input background",
+          "light": "gray-50",
+          "dark": "gray-800",
+          "scylla": "gray-50"
+        },
+        "input-border": {
+          "description": "Text input border",
+          "light": "gray-300",
+          "dark": "gray-700",
+          "scylla": "gray-300"
+        },
+        "input-text": {
+          "description": "Text input value color",
+          "light": "gray-900",
+          "dark": "gray-100",
+          "scylla": "gray-900"
+        },
+        "input-placeholder": {
+          "description": "Input placeholder text",
+          "light": "gray-400",
+          "dark": "gray-600",
+          "scylla": "gray-400"
+        },
+        "tab-active-indicator": {
+          "description": "Active tab underline / pill fill",
+          "light": "primary-300",
+          "dark": "secondary-400",
+          "scylla": "primary-500"
+        },
+        "tab-hover-bg": {
+          "description": "Tab hover background",
+          "light": "gray-50",
+          "dark": "gray-900",
+          "scylla": "primary-900"
+        }
+      }
+    },
+    "status": {
+      "label": "Status & Feedback",
+      "vars": {
+        "status-success": {
+          "description": "Success state",
+          "light": "success-600",
+          "dark": "success-400",
+          "scylla": "success-600"
+        },
+        "status-success-bg": {
+          "description": "Success background",
+          "light": "success-50",
+          "dark": "success-950",
+          "scylla": "success-50"
+        },
+        "status-warning": {
+          "description": "Warning state",
+          "light": "warning-600",
+          "dark": "warning-400",
+          "scylla": "warning-600"
+        },
+        "status-warning-bg": {
+          "description": "Warning background",
+          "light": "warning-50",
+          "dark": "warning-950",
+          "scylla": "warning-50"
+        },
+        "status-error": {
+          "description": "Error state",
+          "light": "error-600",
+          "dark": "error-400",
+          "scylla": "error-600"
+        },
+        "status-error-bg": {
+          "description": "Error background",
+          "light": "error-50",
+          "dark": "error-950",
+          "scylla": "error-50"
+        },
+        "status-info": {
+          "description": "Info state",
+          "light": "info-600",
+          "dark": "info-400",
+          "scylla": "info-600"
+        },
+        "status-info-bg": {
+          "description": "Info background",
+          "light": "info-50",
+          "dark": "info-950",
+          "scylla": "info-50"
+        },
+        "status-neutral": {
+          "description": "Neutral / N-A state (no positive or negative meaning)",
+          "light": "gray-600",
+          "dark": "gray-400",
+          "scylla": "gray-600"
+        },
+        "status-neutral-bg": {
+          "description": "Neutral state background",
+          "light": "gray-100",
+          "dark": "gray-800",
+          "scylla": "gray-100"
+        }
+      }
+    },
+    "chart": {
+      "label": "Charts",
+      "vars": {
+        "chart-1": {
+          "description": "Chart series 1 (categorical, assigned by index)",
+          "light": "primary-500",
+          "dark": "primary-600",
+          "scylla": "primary-500"
+        },
+        "chart-2": {
+          "description": "Chart series 2",
+          "light": "secondary-400",
+          "dark": "secondary-600",
+          "scylla": "secondary-500"
+        },
+        "chart-3": {
+          "description": "Chart series 3",
+          "light": "warning-400",
+          "dark": "warning-600",
+          "scylla": "warning-500"
+        },
+        "chart-4": {
+          "description": "Chart series 4",
+          "light": "success-500",
+          "dark": "success-600",
+          "scylla": "success-500"
+        },
+        "chart-5": {
+          "description": "Chart series 5",
+          "light": "info-500",
+          "dark": "info-600",
+          "scylla": "info-500"
+        },
+        "chart-6": {
+          "description": "Chart series 6",
+          "light": "error-400",
+          "dark": "error-500",
+          "scylla": "error-500"
+        },
+        "chart-7": {
+          "description": "Chart series 7",
+          "light": "secondary-700",
+          "dark": "magenta-500",
+          "scylla": "magenta-400"
+        },
+        "chart-8": {
+          "description": "Chart series 8",
+          "light": "primary-300",
+          "dark": "purple-500",
+          "scylla": "primary-300"
+        },
+        "chart-status-success": {
+          "description": "Chart status fill — success / good (stoplight green)",
+          "light": "success-400",
+          "dark": "success-600",
+          "scylla": "success-500"
+        },
+        "chart-status-warning": {
+          "description": "Chart status fill — warning / at-risk (stoplight amber)",
+          "light": "warning-400",
+          "dark": "warning-600",
+          "scylla": "warning-500"
+        },
+        "chart-status-error": {
+          "description": "Chart status fill — error / critical (stoplight red)",
+          "light": "error-500",
+          "dark": "error-600",
+          "scylla": "error-500"
+        },
+        "chart-status-info": {
+          "description": "Chart status fill — info",
+          "light": "info-500",
+          "dark": "info-600",
+          "scylla": "info-500"
+        }
+      }
+    },
+    "category": {
+      "label": "Category Accents",
+      "vars": {
+        "category-purple": {
+          "description": "Categorical accent — purple (e.g. video content). Decorative/tagging only, not a status.",
+          "light": "purple-600",
+          "dark": "purple-400",
+          "scylla": "purple-600"
+        },
+        "category-purple-bg": {
+          "description": "Purple category tint background",
+          "light": "purple-50",
+          "dark": "purple-950",
+          "scylla": "purple-50"
+        },
+        "category-magenta": {
+          "description": "Categorical accent — magenta",
+          "light": "magenta-600",
+          "dark": "magenta-400",
+          "scylla": "magenta-600"
+        },
+        "category-magenta-bg": {
+          "description": "Magenta category tint background",
+          "light": "magenta-50",
+          "dark": "magenta-950",
+          "scylla": "magenta-50"
+        },
+        "category-teal": {
+          "description": "Categorical accent — teal (brand primary hue)",
+          "light": "primary-600",
+          "dark": "primary-400",
+          "scylla": "primary-600"
+        },
+        "category-teal-bg": {
+          "description": "Teal category tint background",
+          "light": "primary-50",
+          "dark": "primary-950",
+          "scylla": "primary-50"
+        },
+        "category-indigo": {
+          "description": "Categorical accent — indigo (brand secondary hue)",
+          "light": "secondary-600",
+          "dark": "secondary-400",
+          "scylla": "secondary-600"
+        },
+        "category-indigo-bg": {
+          "description": "Indigo category tint background",
+          "light": "secondary-50",
+          "dark": "secondary-900",
+          "scylla": "secondary-50"
+        }
+      }
+    },
+    "pagination": {
+      "label": "Pagination",
+      "vars": {
+        "pagination-item-text": {
+          "description": "Page-number text (idle). Prev/next use the default .btn.",
+          "light": "gray-700",
+          "dark": "gray-300",
+          "scylla": "gray-700"
+        },
+        "pagination-item-hover-bg": {
+          "description": "Page-number hover background",
+          "light": "gray-100",
+          "dark": "gray-800",
+          "scylla": "gray-100"
+        },
+        "pagination-item-active-bg": {
+          "description": "Current-page background",
+          "light": "primary-500",
+          "dark": "primary-500",
+          "scylla": "primary-500"
+        },
+        "pagination-item-active-text": {
+          "description": "Current-page text",
+          "light": "white",
+          "dark": "white",
+          "scylla": "white"
+        }
+      }
+    },
+    "mascot": {
+      "label": "Mascot (icon-scylla)",
+      "type": "mascot",
+      "vars": {
+        "icon-scylla-base": {
+          "description": "icon-scylla glyph on the page background",
+          "light": "scylla-outline",
+          "dark": "scylla-filled",
+          "scylla": "scylla-filled"
+        },
+        "icon-scylla-surface": {
+          "description": "icon-scylla glyph on a light surface (card, panel)",
+          "light": "scylla-outline",
+          "dark": "scylla-filled",
+          "scylla": "scylla-outline"
+        }
+      }
+    },
+    "logo": {
+      "label": "Logo",
+      "type": "logo",
+      "vars": {
+        "logo-base": {
+          "description": "Logo on the page background (app topbar, sidebar)",
+          "light": "full-horizontal-color",
+          "dark": "full-horizontal-color-inv",
+          "scylla": "full-horizontal-color-inv"
+        },
+        "logo-surface": {
+          "description": "Logo on a light surface (cards, panels)",
+          "light": "full-horizontal-color",
+          "dark": "full-horizontal-color",
+          "scylla": "full-horizontal-color"
+        },
+        "logo-topnav": {
+          "description": "Logo in the top navigation bar",
+          "light": "full-horizontal-color",
+          "dark": "full-horizontal-color-inv",
+          "scylla": "full-horizontal-color"
+        },
+        "logo-footer": {
+          "description": "Logo in the site footer (always a dark surface)",
+          "light": "full-horizontal-color-inv",
+          "dark": "full-horizontal-color-inv",
+          "scylla": "full-horizontal-color-inv"
+        }
+      }
+    }
+  }
+}

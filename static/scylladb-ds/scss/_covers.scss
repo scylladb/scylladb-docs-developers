@@ -1,0 +1,48 @@
+// ══════════════════════════════════════════════════════════
+// COVERS — gradient presets (token-built, named by color)
+// Auto-generated from scylladb-covers.json (family: cover)
+// Run: node generate-covers.js
+//
+// Pair with a cover flavor that reads --cover-bg (e.g. .cover--mascot):
+//   .cover.cover--mascot.cover-grad-<name>
+// ══════════════════════════════════════════════════════════
+
+.cover-grad-amber {
+  --cover-bg: linear-gradient(160deg, var(--color-warning-300), var(--color-error-400));
+}
+
+.cover-grad-ember {
+  --cover-bg: linear-gradient(160deg, var(--color-warning-300), var(--color-magenta-500));
+}
+
+.cover-grad-sky {
+  --cover-bg: linear-gradient(160deg, var(--color-primary-400), var(--color-info-500));
+}
+
+.cover-grad-navy {
+  --cover-bg: linear-gradient(160deg, var(--color-info-500), var(--color-info-800));
+}
+
+.cover-grad-purple {
+  --cover-bg: linear-gradient(160deg, var(--color-purple-600), var(--color-info-500));
+}
+
+.cover-grad-violet {
+  --cover-bg: linear-gradient(160deg, var(--color-magenta-500), var(--color-purple-600));
+}
+
+.cover-grad-iris {
+  --cover-bg: linear-gradient(160deg, var(--color-purple-500), var(--color-secondary-800));
+}
+
+.cover-grad-crimson {
+  --cover-bg: linear-gradient(160deg, var(--color-error-400), var(--color-magenta-800));
+}
+
+.cover-grad-fresh {
+  --cover-bg: linear-gradient(160deg, var(--color-success-300), var(--color-primary-600));
+}
+
+.cover-grad-sandy {
+  --cover-bg: linear-gradient(160deg, var(--color-warning-200), var(--color-warning-50));
+}

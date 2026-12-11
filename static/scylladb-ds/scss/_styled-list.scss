@@ -1,0 +1,71 @@
+// ══════════════════════════════════════════════════════════
+// STYLED LIST — bordered list with check, bullet, numbered variants
+// ══════════════════════════════════════════════════════════
+
+.sl {
+  list-style: none;
+  color: var(--text-color);
+  // A surface (see _section.scss token reset): grouped records float on the
+  // page like a card does — light container on the dark scylla page.
+  background: var(--bg-surface);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  counter-reset: sl-counter;
+
+  li {
+    margin: 0; // rows divide with hairlines, not the base content rhythm
+    padding: var(--spacer-xs) var(--spacer-sm);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line-height);
+    border-bottom: var(--border-w) solid var(--border-faint);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacer-xs);
+
+    &:last-child { border-bottom: none; }
+  }
+}
+
+// ── Checklist ──
+.sl-check li {
+  &::before {
+    content: '\2610';
+    color: var(--text-disabled);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  &.done::before {
+    content: '\2611';
+    color: var(--color-success-600);
+  }
+}
+
+// ── Bullet ──
+.sl-bullet li::before {
+  content: '\2022';
+  color: var(--text-disabled);
+  flex-shrink: 0;
+  font-size: 1.2em;
+  line-height: 1.2;
+}
+
+// ── Numbered ──
+.sl-numbered li {
+  counter-increment: sl-counter;
+
+  &::before {
+    content: counter(sl-counter) '.';
+    color: var(--text-disabled);
+    flex-shrink: 0;
+    min-width: 1.5em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    font-size: var(--type-body-small-size);
+    margin-top: 2px;
+  }
+}
+

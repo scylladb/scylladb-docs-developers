@@ -1,0 +1,8 @@
+{{- /* Screenshot card linking to a simulation page. */ -}}
+<a class="card card--hoverable docs-sim-card" href="{{ .Get "link" }}">
+  <img class="docs-sim-card__image" src="{{ .Get "image" }}" alt="" loading="lazy">
+  <div class="card-section card-section--fill">
+    <h3 class="docs-card__title m-0">{{ .Get "title" }}</h3>
+    <p class="type-body text-muted mb-0 mt-2xs">{{ .Get "description" }}</p>
+  </div>
+</a>

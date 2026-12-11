@@ -1,0 +1,29 @@
+# Top navigation (rendered by _partials/topnav.html, the university port of
+# the DS TopNav). The corner reads "ScyllaDB | Developers": the logo goes to
+# www, the product name is the route home.
+brand:
+  href: "https://www.scylladb.com/"
+  label: "ScyllaDB"
+  product: "Developers"
+  productHref: "/"
+themeToggle: true
+items:
+  - label: "Guides"
+    type: dropdown
+    links:
+      - { title: "Getting started", href: "/getting-started/", icon: "rocket", desc: "What ScyllaDB is and what sets it apart." }
+      - { title: "Switching from DynamoDB", href: "/getting-started/dynamodb/", icon: "swap", desc: "Costs, migration paths, labs and user stories." }
+      - { title: "Switching from Aerospike", href: "/compare/aerospike/", icon: "swap", desc: "Key-value at scale, without the RAM bill." }
+  - label: "Simulations"
+    type: link
+    href: "/simulations/"
+  - label: "University"
+    type: link
+    href: "https://university.scylladb.com/"
+  - label: "Docs"
+    type: link
+    href: "https://docs.scylladb.com/"
+actions:
+  - label: "Try ScyllaDB Cloud"
+    href: "https://cloud.scylladb.com/"
+    variant: outlined

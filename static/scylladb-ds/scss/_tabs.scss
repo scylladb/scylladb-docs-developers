@@ -1,0 +1,146 @@
+// ══════════════════════════════════════════════════════════
+// TABS — ported from calculator.scylladb.com
+// Bottom-border indicator. Default: natural-width labels aligned left, the
+// gray track spans the whole nav; .tabs-fill restores equal-width stretch.
+// ══════════════════════════════════════════════════════════
+
+$_tab-ease: cubic-bezier(.22, .61, .36, 1);
+
+.tabs-nav {
+  display: flex;
+  margin-bottom: var(--spacer-sm);
+  // The full-width track — labels overlay it with their own (transparent →
+  // colored when active) bottom border.
+  border-bottom: var(--border-w-thick) solid var(--border-color);
+}
+
+.tab-label {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: var(--spacer-3xs) var(--spacer-xs);
+  padding: var(--spacer-xs);
+  border: none;
+  border-bottom: var(--border-w-thick) solid transparent;
+  margin-bottom: calc(-1 * var(--border-w-thick)); // sit ON the nav track
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: var(--type-body-size);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--motion-duration-base) $_tab-ease, border-color var(--motion-duration-base) $_tab-ease, background var(--motion-duration-base) $_tab-ease;
+  flex-wrap: wrap;
+  user-select: none;
+
+  &:hover {
+    background: var(--tab-hover-bg);
+    color: var(--text-color);
+    transition-duration: var(--motion-duration-fast);
+  }
+
+  &.active {
+    color: var(--text-emphasis);
+    border-color: var(--tab-active-indicator);
+    box-shadow: 0 -2px 0 0 var(--tab-active-indicator) inset;
+  }
+
+  &:disabled, &[aria-disabled="true"] {
+    color: var(--text-disabled);
+    cursor: not-allowed;
+
+    &:hover { background: transparent; }
+  }
+}
+
+.tab-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+
+  svg { width: 100%; height: 100%; }
+}
+
+.tab-content {
+  display: none;
+
+  &.active { display: block; }
+}
+
+// ── Variants ──
+
+// Fill — the old equal-width stretch (labels share the row equally).
+.tabs-fill .tab-label {
+  flex: 1 1 10px;
+}
+
+// Compact — smaller padding; text stays at body size (body-small was too
+// small to read comfortably as a tab label).
+.tabs-compact .tab-label {
+  padding: var(--spacer-3xs) var(--spacer-xs);
+}
+
+// Contained — tabs fill a bordered container
+.tabs-contained {
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+
+  .tabs-nav {
+    margin-bottom: 0;
+    background: var(--bg-surface-alt);
+    border-bottom: var(--border-w) solid var(--border-color);
+  }
+
+  .tab-label {
+    flex: 1 1 10px; // contained keeps the equal-width stretch (self-contained widget)
+    border-bottom: 2px solid transparent;
+
+    &.active {
+      background: var(--bg-surface);
+      border-color: var(--tab-active-indicator);
+    }
+  }
+
+  .tab-content.active {
+    padding: var(--spacer-sm);
+  }
+}
+
+// Pill variant — rounded buttons, no underline (and no nav track)
+.tabs-pill {
+  .tabs-nav {
+    gap: var(--spacer-3xs);
+    border-bottom: none;
+  }
+
+  .tab-label {
+    border-bottom: none;
+    margin-bottom: 0;
+    border-radius: var(--radius-sm);
+    padding: var(--spacer-3xs) var(--spacer-xs);
+    font-weight: 600;
+    box-shadow: none;
+
+    &:hover {
+      background: var(--bg-muted);
+    }
+
+    &.active {
+      background: var(--tab-active-indicator);
+      color: var(--text-inverse);
+      box-shadow: none;
+    }
+  }
+}
+
+// ── Demo page styles ──
+
+.tabs-demo-placeholder {
+  padding: var(--spacer-sm);
+  color: var(--text-muted);
+  font-size: var(--type-body-size);
+  line-height: 1.6;
+}

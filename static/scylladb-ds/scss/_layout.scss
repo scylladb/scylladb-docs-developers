@@ -1,0 +1,474 @@
+// ── App shell ──
+// The two-column sticky application shell. Shipped in the DS bundle (via ds.scss)
+// so consuming products (Iliad, Cloud) can mount the same shell — see the App Shell
+// layout template. NOTE: also carries a few docs-only helpers (.main-stage,
+// .actions-bar, .spacer-*). The bundle never styles bare * / body / #root —
+// those globals are Agora-app-only and live in _app.scss (main.scss entry only);
+// consumers get page-level flow from the .lt-* root scaffolds (_layout-templates.scss).
+
+// ── App shell ──
+// Two columns with sticky chrome; the WINDOW scrolls the content (so the wheel
+// works anywhere — over the menu it chains to the page once the nav has no
+// more to scroll):
+//   .app-side      sticky 100vh column: logo + sidebar (nav scrolls internally)
+//   .app-content   normal flow: sticky .topbar / .main / sticky .app-footer
+.app-shell {
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+}
+
+.app-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  border-right: var(--border-w) solid var(--border-color);
+  // Frosted nav chrome: translucent bg + blur of whatever is behind (the page
+  // background; for the topbar/footer also the content scrolling underneath).
+  background: color-mix(in srgb, var(--navigation-bg) 80%, transparent);
+  backdrop-filter: blur(var(--spacer-sm));
+
+  // The sidebar partial is shipped in the DS bundle with its own opaque bg —
+  // inside the app shell the .app-side wrapper owns the (translucent) bg.
+  .sidebar, .sidebar-logo { background: transparent; }
+}
+
+// Drag handle straddling the right border — resize the nav column (SidebarResizer).
+// Width is clamped in JS and written to --sidebar-width; double-click resets it.
+.app-side-resizer {
+  position: absolute;
+  top: 0;
+  right: calc(var(--border-w) * -1 - 2px);
+  width: 7px;
+  height: 100%;
+  z-index: 2;
+  cursor: col-resize;
+  touch-action: none;
+  background: transparent;
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0 3px;
+    border-radius: var(--radius-pill, 999px);
+    background: transparent;
+    transition: background var(--motion-duration-fast) var(--motion-ease);
+  }
+  &:hover::after,
+  .is-resizing-sidebar &::after { background: var(--border-focus); }
+}
+
+// While dragging: kill selection + force the resize cursor everywhere.
+.is-resizing-sidebar {
+  cursor: col-resize;
+  user-select: none;
+}
+
+// Theme/background switchers pinned to the bottom of the drawer (mobile only).
+.app-side-tools { display: none; }
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-chrome);
+  padding: var(--spacer-xs) var(--spacer-md);
+  border-top: var(--border-w) solid var(--border-color);
+  // Part of the app's nav chrome (matches topbar/sidebar), not the brand footer.
+  background: color-mix(in srgb, var(--navigation-bg) 80%, transparent);
+  backdrop-filter: blur(var(--spacer-sm));
+  color: var(--text-muted);
+  font-size: var(--type-body-small-size);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-chrome);
+  height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-sm);
+  padding: 0 var(--spacer-sm);
+  background: color-mix(in srgb, var(--navigation-bg) 80%, transparent);
+  backdrop-filter: blur(var(--spacer-sm));
+  border-bottom: var(--border-w) solid var(--border-color);
+}
+
+.topbar-search {
+  width: 480px;
+  max-width: 42vw;
+}
+
+// While focused, the search grows to fill the bar's free space.
+.topbar:has(.topbar-search:focus-within) .topbar-search {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+// Wrapper around the topbar theme/bg switchers — transparent to layout on
+// desktop (display:contents); hidden on mobile, where they live in the drawer.
+.topbar-switchers { display: contents; }
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+}
+
+// ── Account chip + dropdown (right of the bar) ──
+// The chip lives in the topbar chrome; the menu reuses the shared .dropdown* primitives.
+.topbar-account-wrap { position: relative; flex-shrink: 0; }
+
+.topbar-account {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  padding: var(--spacer-3xs) var(--spacer-2xs);
+  border: 0;
+  background: none;
+  border-radius: var(--radius-sm);
+  color: var(--nav-text, var(--text-color));
+  font: inherit;
+  cursor: pointer;
+  transition: background var(--motion-duration-fast);
+
+  &:hover { background: var(--nav-hover-bg, var(--bg-surface-alt)); }
+}
+
+.topbar-account-avatar {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--nav-text, var(--text-color)) 16%, transparent);
+  color: var(--nav-text, var(--text-color));
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+.topbar-account-name {
+  font-size: var(--type-body-small-size);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.topbar-account-caret { opacity: 0.7; }
+
+.topbar-account-menu {
+  position: absolute;
+  top: calc(100% + var(--spacer-3xs));
+  right: 0;
+  min-width: 200px;
+  z-index: var(--z-dropdown);
+}
+
+// Below the sidebar breakpoint the bar gets tight — keep the avatar, drop the name.
+@media (max-width: 1199.98px) {
+  .topbar-account-name { display: none; }
+}
+
+// ── Mobile chrome: logo (left) + menu button (right) — shown only when the
+//    sidebar collapses. Both default to display:none; flipped on under the
+//    breakpoint below. The hamburger sits at the far right for right-thumb reach.
+.topbar-menu-btn {
+  display: none; // flipped to inline-flex under the breakpoint below
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-color);
+  cursor: pointer;
+  flex-shrink: 0;
+
+  &:hover { background: var(--bg-surface-alt); }
+}
+
+.topbar-logo { display: none; align-items: center; cursor: pointer; flex-shrink: 0; }
+.topbar-logo-mark {
+  width: 116px;
+  height: 24px;
+  // Per-theme logo from the --logo-base token (Theme editor → Logo picker).
+  background: var(--logo-base) no-repeat left center;
+  background-size: contain;
+}
+
+// Reusable brand logo for placing on a light surface (cards, panels, auth
+// screens). Uses the --logo-surface token; override width/height as needed.
+.logo-mark {
+  display: inline-block;
+  width: 150px;
+  height: 37px;
+  background: var(--logo-surface) no-repeat left center;
+  background-size: contain;
+}
+
+// Scrim behind the open drawer (rendered only while open). Hidden on desktop.
+.app-scrim { display: none; }
+
+// ── Sidebar → off-canvas drawer below $screen-lg (1200px) ──
+// Per scylladb-breakpoints.json the full sidebar is only "visible" at lg; below
+// that it collapses. Placed AFTER the base rules above so these overrides win
+// the cascade (equal specificity → source order decides). The sticky two-column
+// shell collapses: .app-side becomes a fixed drawer slid off-screen, revealed by
+// the topbar hamburger; the topbar's logo + menu lead keeps brand and nav reachable.
+@media (max-width: 1199.98px) {
+  // Drawer slides in from the RIGHT (near the right thumb, matching the
+  // top-right hamburger).
+  .app-side {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    height: 100dvh;
+    width: min(280px, 82vw);
+    z-index: var(--z-modal);
+    transform: translateX(100%);
+    transition: transform var(--motion-duration-base) ease;
+    box-shadow: var(--shadow-3);
+  }
+  .app-side--open { transform: translateX(0); }
+
+  // Fixed-width drawer on mobile — no manual resize.
+  .app-side-resizer { display: none; }
+
+  .app-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal-backdrop);
+    // Tint from the theme (--bg-overlay, Theme Editor → Surfaces); the 45%
+    // alpha is fixed here.
+    background: color-mix(in srgb, var(--bg-overlay, #000) 45%, transparent);
+  }
+
+  .topbar-logo { display: inline-flex; }
+  .topbar-menu-btn { display: inline-flex; }
+
+  // Topbar switchers hidden here; they render at the bottom of the drawer.
+  .topbar-switchers { display: none; }
+  .app-side-tools {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacer-xs);
+    padding: var(--spacer-sm);
+    border-top: var(--border-w) solid var(--border-color);
+    flex-shrink: 0;
+  }
+
+  // Let the search take the remaining width instead of the fixed desktop size.
+  .topbar-search {
+    width: auto;
+    max-width: none;
+    flex: 1;
+    min-width: 0;
+  }
+
+  // Focused search claims the whole bar: drop the logo, hamburger and actions.
+  .topbar:has(.topbar-search:focus-within) .topbar-logo,
+  .topbar:has(.topbar-search:focus-within) .topbar-menu-btn,
+  .topbar:has(.topbar-search:focus-within) .topbar-actions {
+    display: none;
+  }
+}
+
+.topbar-btn {
+  padding: var(--spacer-3xs) var(--spacer-xs);
+  font-size: var(--type-body-small-size);
+  font-weight: 600;
+  font-family: inherit;
+  // Glassy chrome button: translucent overlays derived from the nav text token,
+  // so it adapts to the bar (light text on a dark bar, dark on a light one)
+  // instead of assuming white.
+  border: var(--border-w) solid color-mix(in srgb, var(--nav-text) 18%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--nav-text) 8%, transparent);
+  color: var(--nav-text);
+  cursor: pointer;
+  transition: background var(--motion-duration-fast), color var(--motion-duration-fast);
+
+  &:hover {
+    background: color-mix(in srgb, var(--nav-text) 16%, transparent);
+    color: var(--nav-text-hover);
+  }
+}
+
+// Single cycling theme button (sun / moon / half-sun), right side of the topbar.
+.topbar-theme-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+// (The appearance popover is the shipped .appearance / .appearance-menu
+// component now — see _theme-switcher.scss.)
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: var(--spacer-md) var(--spacer-md) var(--spacer-lg);
+}
+
+// Phones: tighten the content padding so it doesn't eat the narrow viewport.
+@media (max-width: 640px) {
+  .main {
+    padding: var(--spacer-base);
+  }
+}
+
+// Content stage: caps the content at the layout max-width (left-aligned, like
+// .page) and anchors the top-right ActionsBar so it tracks the content's right
+// edge rather than the viewport on wide screens.
+.main-stage {
+  position: relative;
+  width: 100%;
+  max-width: var(--layout-max-width);
+}
+
+// Full-width layout mode (Appearance → Full width): let the content stage and
+// its pages fill the whole content column instead of capping at
+// --layout-max-width. Iliad-style dashboards want this; toggle it off to cap.
+:root[data-layout="full"] .main-stage {
+  max-width: none;
+}
+
+// Universal action cluster. A single-row toolbar of controls. By default the
+// row is right-aligned; drop a .actions-bar__spacer between two groups for the
+// "left group · spacer · right group" split (Save/Reset … Export/Export).
+.actions-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+// Flexible gap that pushes everything after it to the right.
+.actions-bar__spacer { flex: 1 1 auto; }
+
+// Sticky top-right toolbar inside the content stage: hugs the content's right
+// edge, sticks just below the topbar on scroll, and gains a surface + elevation
+// once stuck (toggled via .actions-bar--stuck from the IntersectionObserver).
+.actions-bar-sentinel { height: 0; }
+
+.main-stage > .actions-bar {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: var(--z-sticky);
+  width: fit-content;
+  margin-left: auto;                 // hug the right edge
+  padding: var(--spacer-2xs);        // reserved so the stuck pill doesn't resize
+  border: var(--border-w) solid transparent;
+  border-radius: var(--radius-md);
+  transition: background var(--motion-duration-base) var(--motion-ease),
+              border-color var(--motion-duration-base) var(--motion-ease),
+              box-shadow var(--motion-duration-base) var(--motion-ease);
+
+  &.actions-bar--stuck {
+    background: var(--bg-surface);
+    border-color: var(--border-color);
+    box-shadow: var(--shadow-3);
+  }
+}
+
+// (.page is gone — .main-stage owns the width cap and heading typography is
+// the element defaults in _base.scss: h1 page title, h2 sections, h3 subs.)
+
+.page-desc {
+  font-size: var(--type-subtitle-size);
+  line-height: var(--type-subtitle-line-height);
+  font-weight: var(--type-subtitle-weight);
+  font-variation-settings: var(--type-subtitle-fvs);
+  letter-spacing: var(--type-subtitle-letter-spacing);
+  color: var(--text-muted);
+  margin-bottom: var(--spacer-base);
+}
+
+// ── Spacer scale visualization ──
+.spacer-scale { margin: 0; }
+
+.spacer-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 160px;
+  align-items: center;
+  gap: var(--spacer-xs);
+  padding: var(--spacer-2xs) 0;
+  border-bottom: var(--border-w) solid var(--border-faint);
+
+  &:last-child { border-bottom: none; }
+}
+
+.spacer-bar-wrap {
+  height: var(--spacer-base);
+  display: flex;
+  align-items: center;
+}
+
+.spacer-bar {
+  height: 100%;
+  min-width: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-400);
+  opacity: 0.7;
+  transition: opacity var(--motion-duration-fast);
+
+  .spacer-row:hover & { opacity: 1; }
+}
+
+.spacer-values {
+  display: flex;
+  gap: var(--spacer-xs);
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+}
+
+.spacer-rem { color: var(--color-gray-700); }
+.spacer-px { color: var(--color-gray-400); }
+
+// ── Atmo background canvas (js/atmo.js — vanilla consumer port) ──
+// The fixed WebGL canvas sits behind everything; while active the script sets
+// <html data-atmo> and the page fills go transparent so the shader shows
+// through (mirrors the inline style AtmoBackground.tsx injects in the app).
+.atmo-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+html[data-atmo],
+html[data-atmo] body,
+html[data-atmo] .app-shell,
+html[data-atmo] .main {
+  background: transparent !important;
+}

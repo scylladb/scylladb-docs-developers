@@ -1,0 +1,61 @@
+// ── Dropdown / popover surface ──
+// Reusable floating-panel chrome (surface bg, border, radius, elevation).
+// Extend it for specific menus (e.g. .gs-dropdown) and add only their layout.
+.dropdown {
+  background: var(--bg-surface);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-4);
+  padding: var(--spacer-2xs) 0;
+  overflow-y: auto;
+  transform-origin: top;
+  animation: dropdown-in var(--motion-duration-fast) var(--motion-ease);
+}
+
+// Subtle appear: fade + small drop/scale from the top edge.
+@keyframes dropdown-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown { animation: none; }
+}
+
+// Menu primitives for use inside .dropdown
+.dropdown-label {
+  display: block;
+  padding: var(--spacer-3xs) var(--spacer-sm);
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  text-transform: var(--type-small-label-text-transform);
+  letter-spacing: var(--type-small-label-letter-spacing);
+  color: var(--text-muted);
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  width: 100%;
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-color);
+  font: inherit;
+  transition: background .08s, color .08s;
+
+  &:hover,
+  &.dropdown-item--active { background: var(--bg-surface-alt); }
+  &.dropdown-item--danger { color: var(--status-error); }
+  &.dropdown-item--danger:hover { background: color-mix(in oklch, var(--status-error) 12%, var(--bg-surface)); }
+}
+
+.dropdown-divider {
+  height: var(--border-w);
+  margin: var(--spacer-3xs) 0;
+  background: var(--border-faint);
+  border: 0;
+}

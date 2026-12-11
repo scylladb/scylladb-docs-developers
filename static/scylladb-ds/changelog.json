@@ -1,0 +1,1484 @@
+{
+  "$comment": "Machine-readable bundle changelog served by the MCP (get-changelog + ds://changelog) and shipped in dist-ds/. Maintained: on a notable bundle change, bump package.json version and prepend a release here. Newest release first. Each change has a type (added|changed|fixed|removed), an area, a note, and an `action` telling a consuming agent what to do to adopt it (e.g. re-pull the CSS, re-fetch a component). Keep in sync with CHANGELOG.md (prose).",
+  "version": "0.5.82",
+  "releases": [
+    {
+      "version": "0.5.82",
+      "date": "2026-07-29",
+      "summary": "Cards: .card-section--fill (equal-height link-card grids) + .cover reads --cover-h for consumer sizing.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "cards",
+          "note": ".card-section--fill - the section fills the card as a flex column and pins its last row (tags/actions) to the bottom, absorbing mixed description lengths. Graduated from University's landing path cards.",
+          "action": "Use on link-card grids instead of local flex/height rules."
+        },
+        {
+          "type": "added",
+          "area": "covers",
+          "note": ".cover height rides var(--cover-h, auto) - consumers size covers with one var (e.g. .uni-card { --cover-h: 160px }).",
+          "action": "Replace local .cover height rules with the var."
+        }
+      ]
+    },
+    {
+      "version": "0.5.81",
+      "date": "2026-07-29",
+      "summary": "Hero can match its card: .hero--grad (panel on a .cover-grad-* preset, --brand token reset) + .hero-mascot (right-edge mascot art layer).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "hero",
+          "note": ".hero--grad - background: var(--cover-bg), so the SAME .cover-grad-<name> preset used on a course card paints the hero; shares .hero--brand's dark text/button token reset. .hero-mascot - absolute mascot at the panel's right edge, under the content, hidden < 768px. University unifies card + hero art per track via one data map.",
+          "action": "For a hero matching a card cover: class=\"hero hero--grad cover-grad-<name>\" + optional <img class=\"hero-mascot\">."
+        }
+      ]
+    },
+    {
+      "version": "0.5.80",
+      "date": "2026-07-29",
+      "summary": "Container width ramp: .l-container--md/--sm/--xs (72/54/48rem) - step DOWN from the default cap instead of per-page token overrides.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "layouts",
+          "note": ".l-container--md (72rem, landing/marketing column), --sm (54rem, reading column), --xs (48rem, narrow forms/profile). Each just re-scopes --layout-max-width, so nested grids and token readers follow. University: landing rides --md, course/section pages ride --sm.",
+          "action": "Replace local --layout-max-width / max-width page overrides with the matching modifier."
+        }
+      ]
+    },
+    {
+      "version": "0.5.79",
+      "date": "2026-07-29",
+      "summary": "Cascade: typography (.type-* classes) moved AFTER components - a composed type utility now beats a component's own type (e.g. .btn.type-mono works).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "typography",
+          "note": "The typography partial (tokens + .type-* classes) is emitted after all components, right before utilities. Composing .type-body-small/.type-mono/... onto a component (button, badge, tab) now overrides its type at equal specificity. Token declarations are custom properties, so the move changes nothing else.",
+          "action": "Re-pull the compiled CSS. Drop any !important/local-specificity hacks used to force .type-* over component type."
+        }
+      ]
+    },
+    {
+      "version": "0.5.78",
+      "date": "2026-07-29",
+      "summary": "Resizable learn-shell rail: the first track reads --learn-rail-w (default 280px) - reuse the .app-side-resizer handle + sidebar-resize reference JS.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "layout-templates",
+          "note": ".learn-shell defines --learn-rail-w (280px) and uses it as the rail track, so the course rail is drag-resizable exactly like the app sidebar: .app-side-resizer handle inside the (positioned) rail + the reference JS writing --learn-rail-w. University unit pages are the first consumer.",
+          "action": "No changes needed unless you overrode --learn-cols wholesale - re-express the first track as var(--learn-rail-w) to keep resizability."
+        }
+      ]
+    },
+    {
+      "version": "0.5.77",
+      "date": "2026-07-29",
+      "summary": "Content-list rhythm: base li gets margin-bottom --spacer-xs (last item flush); chrome lists that space via flex gap reset it.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "base",
+          "note": "ul/ol li now carry margin-bottom: var(--spacer-xs) (:last-child flush) - breathing room for content lists after the marketing line-height retune. Topnav panel lists, .breadcrumbs crumbs and .sl rows reset the margin (they own their rhythm); components with classed items (.toc-item etc.) already did.",
+          "action": "If a hand-rolled li-based nav doubles its spacing, add li { margin-bottom: 0 } next to its ul reset."
+        }
+      ]
+    },
+    {
+      "version": "0.5.76",
+      "date": "2026-07-29",
+      "summary": "Base content lists: ul/ol get a token indent (padding-left --spacer-sm, was the UA ~40px) - list text aligns with an .ml-sm heading above.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "base",
+          "note": "Bare ul/ol now use padding-left: var(--spacer-sm); the marker hangs inside the padding so item TEXT starts at spacer-sm. Pattern: <h5 class=\"ml-sm\">...</h5> + <ul> = heading aligned to list text. Components with their own list resets are unaffected.",
+          "action": "Content lists get slightly tighter indent - remove local ul padding tweaks; align sibling headings with .ml-sm."
+        }
+      ]
+    },
+    {
+      "version": "0.5.75",
+      "date": "2026-07-29",
+      "summary": "Responsive stacks: .hstack-xs/sm/md/lg - compose with .vstack for column-on-mobile, row-from-the-breakpoint layouts.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "utilities",
+          "note": ".hstack-<bp> (xs 480 / sm 768 / md 992 / lg 1200) flips flex-direction to row (+ centers items) from the DS breakpoint up. Compose: class=\"vstack hstack-sm gap-sm\" = stacked on mobile, side-by-side from 768px.",
+          "action": "Use instead of local media queries for responsive stack flips."
+        }
+      ]
+    },
+    {
+      "version": "0.5.74",
+      "date": "2026-07-29",
+      "summary": "Mascot SVGs trimmed to content: viewBoxes cropped from the uniform 200x200 canvas to the art's bounding box (+stroke-aware padding) - no more dead space around the illustrations.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "assets",
+          "note": "All 42 assets/mascot/*.svg viewBoxes now hug the artwork (computed via real geometry bboxes; padding covers stroke overhang). Aspect ratios changed from square to content-driven, so height-capped slots (cover-hex, cards, pickers) render the art larger/tighter - that is the point.",
+          "action": "Re-sync the bundle. If a layout relied on the square canvas for alignment, give the slot an explicit box instead."
+        }
+      ]
+    },
+    {
+      "version": "0.5.73",
+      "date": "2026-07-29",
+      "summary": "Atmo background for non-React consumers: the bundle ships js/atmo.js (vanilla WebGL port of AtmoBackground) + .atmo-canvas / html[data-atmo] CSS; University replaces its landing blobs with it and gains the appearance-menu Atmo row.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "backgrounds",
+          "note": "dist-ds/js/atmo.js - self-initializing vanilla Atmo engine: fixed .atmo-canvas behind the page, <html data-atmo> makes page fills transparent (rules shipped in the CSS), per-theme kind in localStorage['scylladb-ds-bg'] (atmo default), settings fetched from tokens/scylladb-backgrounds.json relative to the script URL, recolors on scylladb-theme-change, honors prefers-reduced-motion. API: window.scyllaAtmo { kind, setKind, apply }.",
+          "action": "Hugo/vanilla sites: <script src=\"<bundle>/js/atmo.js\" defer></script> + an Atmo toggle row in the .appearance menu wired to scyllaAtmo.setKind('atmo'|'solid')."
+        }
+      ]
+    },
+    {
+      "version": "0.5.72",
+      "date": "2026-07-29",
+      "summary": "Fix: spacing utilities re-layered by breadth (all-sides -> axis -> single side) so composites like 'm-0 mb-sm' compose - the reset zeroes everything, the side utility re-adds its margin.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "utilities",
+          "note": "Margin/padding utilities are emitted in breadth layers now: .m-*/.p-* (all sides) first, .mx-/.my-/.px-/.py- second, .mt-/.mb-/.ml-/.mr-/(p...) last - at equal specificity the narrower utility always wins. Previously the -0/-auto blocks came last, so .m-0 silently killed a composed .mb-sm. Emitted class set unchanged.",
+          "action": "Re-pull the compiled CSS. Composites like 'm-0 mb-sm' or 'p-0 pt-xs' now behave as intended - drop any workarounds that split them."
+        }
+      ]
+    },
+    {
+      "version": "0.5.71",
+      "date": "2026-07-29",
+      "summary": "Topnav account menu graduated from University: .tn-avatar initials chip, right-aligned .tn-account dropdown, .tn-account-id who-am-I block.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "topnav",
+          "note": ".tn-avatar (30px initials circle on the primary pair), .tn-account > .tn-dropdown (right-aligned, 240-320px, sizes to the email) and .tn-account-id (name + wrapping email column) are official .tn members now; canonical markup in get-component topnav. The consumer's auth JS still mounts the item and toggles .tn-open.",
+          "action": "Consumers with a local copy of these rules (University) drop them and re-pull the CSS; other sites compose the account menu from the catalog example."
+        }
+      ]
+    },
+    {
+      "version": "0.5.70",
+      "date": "2026-07-29",
+      "summary": "Fix: gradient-glow (card/section --gradient-glow) was invisible inside opaque non-stacking-context ancestors; the glow is self-contained now.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "surfaces",
+          "note": "gradient-glow mixin rebuilt: the surface isolates its own stacking context, ::before paints the blurred gradient, ::after re-paints the fill + border above it - only the bleed past the edges shows regardless of ancestor backgrounds. Previous single ::after at z-index -1 silently disappeared behind any opaque ancestor that was not a stacking context.",
+          "action": "Re-pull the compiled CSS. If a site added isolation/z-index workarounds around --gradient-glow surfaces, drop them."
+        }
+      ]
+    },
+    {
+      "version": "0.5.69",
+      "date": "2026-07-28",
+      "summary": "Alert variants: explicit .alert--info alias + .alert--primary brand callout (notes/tips, not a status).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "alerts",
+          "note": ".alert--info - explicit alias of the default info pair (self-documenting markup). .alert--primary - brand-accent callout (primary-600 accent, wash derived via color-mix; no --status-primary token exists) for notes/tips; icon convention: icon-star. Reserve status variants for real state.",
+          "action": "Use .alert--primary for editorial notes/tips instead of misusing a status tint."
+        }
+      ]
+    },
+    {
+      "version": "0.5.68",
+      "date": "2026-07-28",
+      "summary": "Utilities: .overflow-hidden (clip children to rounded corners) + .ratio-16x9 (fixed-ratio embed box).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "utilities",
+          "note": ".overflow-hidden - overflow:hidden, for flush media inside rounded containers (e.g. .section--outline.p-0). .ratio-16x9 - aspect-ratio 16/9 box for embeds (iframe fills with width/height 100%).",
+          "action": "Compose embed frames from .section.section--outline.p-0.overflow-hidden + .ratio-16x9 instead of hand-rolled frame CSS."
+        }
+      ]
+    },
+    {
+      "version": "0.5.67",
+      "date": "2026-07-28",
+      "summary": "Status background tints: .bg-success/.bg-warning/.bg-error/.bg-info utilities (soft --status-*-bg washes) - pair with the matching .text-<status>.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "utilities",
+          "note": ".bg-success / .bg-warning / .bg-error / .bg-info - soft theme-aware status washes on the --status-*-bg tokens. Complements the existing .text-success/warning/error/info. Documented on the Typography page (Color Utilities section + explorer).",
+          "action": "Use for stateful row/section tints (e.g. completed list row: .bg-success + .text-success title) instead of local background rules."
+        }
+      ]
+    },
+    {
+      "version": "0.5.66",
+      "date": "2026-07-28",
+      "summary": "Scylla theme: decorative blurred-blob body background-image removed - the page is the flat --bg-page (or the opt-in Atmo/Depth backgrounds).",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "themes",
+          "note": "[data-theme=scylla] body no longer sets the two inline-SVG blurred-blob background images (plus their repeat/size/position/attachment). Scylla pages fall back to --bg-page like the other themes; Atmo/Depth remain the opt-in backdrops.",
+          "action": "Nothing to do unless a site relied on the blobs - re-add locally or use a Depth preset."
+        }
+      ]
+    },
+    {
+      "version": "0.5.65",
+      "date": "2026-07-28",
+      "summary": "Backgrounds slimmed to Depth (+ Atmo shader): solid and noise presets removed - solid page fills are the Theme Editor's --bg-page, noise had no consumers.",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "backgrounds",
+          "note": "Preset classes .bg-scylla, .bg-content-sheet, .bg-noise, .bg-light-noise, .bg-dark-noise, .bg-scylla-noise dropped from the bundle (no known consumers). .bg-depth-light/dark/scylla and .bg-page-themed stay.",
+          "action": "If a site used a removed .bg-* class: for solids use the theme's --bg-page (or set it in the Theme Editor); for grain there is no replacement - drop it or use a depth preset."
+        }
+      ]
+    },
+    {
+      "version": "0.5.64",
+      "date": "2026-07-28",
+      "summary": "Brand gradients renamed to color words: .gradient-amber (was yellow-orange), .gradient-ember (was yellow-magenta), .gradient-purple (was purple-cobalt-blue); Gradient Editor now renames the emitted class when a label changes.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "gradients",
+          "note": "BREAKING renames: --gradient-yellow-orange/.gradient-yellow-orange -> --gradient-amber/.gradient-amber; --gradient-yellow-magenta -> --gradient-ember; --gradient-purple-cobalt-blue -> --gradient-purple. Matching .cover-grad-* names renamed the same way (cover-grad-ember now rides the brand warning-300/magenta-500 stops).",
+          "action": "Search-and-replace the renamed --gradient-*/.gradient-*/.cover-grad-* names."
+        },
+        {
+          "type": "changed",
+          "area": "gradients",
+          "note": "Preset `family` value 'cover' renamed to 'experimental' in tokens/scylladb-covers.json (emitted CSS unchanged - every preset ships .cover-grad-<name>, brand additionally .gradient-*).",
+          "action": "Only relevant if you read the tokens JSON directly: treat family 'experimental' as the former 'cover'."
+        }
+      ]
+    },
+    {
+      "version": "0.5.63",
+      "date": "2026-07-28",
+      "summary": "Gradient dedupe: brand gradients adopt the short cover names (.gradient-sky/navy/violet replace teal-cobalt-blue/cobalt-blue-navy-blue/magenta-purple), cobalt-blue-dark removed, and EVERY preset now also ships as .cover-grad-<name>.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "gradients",
+          "note": "BREAKING renames: --gradient-teal-cobalt-blue/.gradient-teal-cobalt-blue -> --gradient-sky/.gradient-sky; --gradient-cobalt-blue-navy-blue -> --gradient-navy; --gradient-magenta-purple -> --gradient-violet. Brand angle is 160deg now (was 180). The near-duplicate cover presets sky/navy/violet were folded into these brand gradients, so their stops shifted slightly (sky ends info-500, navy rides info-*, violet magenta-500/purple-600).",
+          "action": "Search-and-replace the three renamed --gradient-*/.gradient-* names. _surface-gradients defaults already updated (gradient-border/glow fall back to --gradient-sky)."
+        },
+        {
+          "type": "removed",
+          "area": "gradients",
+          "note": "--gradient-cobalt-blue-dark / .gradient-cobalt-blue-dark dropped (unused).",
+          "action": "If referenced, switch to var(--gradient-navy) or another preset."
+        },
+        {
+          "type": "added",
+          "area": "covers",
+          "note": "Every gradient preset (both families) now also emits .cover-grad-<name>, so brand gradients are usable on covers (--cover-bg) out of the box.",
+          "action": "None - additive."
+        }
+      ]
+    },
+    {
+      "version": "0.5.62",
+      "date": "2026-07-28",
+      "summary": "Gradients unified under one source: scylladb-covers.json now holds the brand --gradient-*/.gradient-* set (family: brand) AND the .cover-grad-* cover presets (family: cover) with grouping tags; generate-covers.js emits both _gradients.scss and _covers.scss.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "gradients",
+          "note": "scylladb-covers.json (shipped in tokens/) gained per-preset `family` ('brand' emits --gradient-<name> + .gradient-<name>; 'cover' — default — emits .cover-grad-<name> setting --cover-bg) and `tags` (grouping metadata, never emitted). scss/_gradients.scss is auto-generated now. Emitted class/token names and values are unchanged.",
+          "action": "No markup changes needed - class and token names are identical. If you consume tokens/scylladb-covers.json directly, read the new family/tags fields."
+        }
+      ]
+    },
+    {
+      "version": "0.5.61",
+      "date": "2026-07-27",
+      "summary": "Static sidebar = app-side look (right hairline, no radius, frosted navigation-bg); topnav .tn = full-bleed bar (bottom hairline only, no frame/radius).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "sidebar",
+          "note": ".sidebar--static drops the v0.5.60 full frame + radius; chrome is now the .app-side recipe: border-right hairline + frosted --navigation-bg (+ blur). Stretch it top-to-bottom in the consuming layout (e.g. height: calc(100vh - nav)) so the edge runs the full viewport.",
+          "action": "Re-pull the compiled CSS. Give static rails full column height in your layout if you want the edge viewport-tall."
+        },
+        {
+          "type": "changed",
+          "area": "topnav",
+          "note": ".tn is a full-bleed bar now: border-radius and the full frame dropped, kept background, shadow and a bottom hairline (--topnav-border). Inner .tn-bar still centers content to --layout-max-width.",
+          "action": "Re-pull the compiled CSS. If a site wrapped .tn in a padded/rounded container to fake a card, remove the wrapper - the bar is designed to touch the viewport edges."
+        }
+      ]
+    },
+    {
+      "version": "0.5.60",
+      "date": "2026-07-27",
+      "summary": "Fix: .sidebar--static paints its own panel (hairline frame + rounded corners + frosted navigation-bg) - standalone rails have no .app-side wrapper, so in light themes (transparent --navigation-bg) the flavor was invisible.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "sidebar",
+          "note": ".sidebar--static now carries the panel chrome itself: border var(--border-w) var(--border-color), radius-md, background color-mix(--navigation-bg 80%, transparent) + backdrop blur - same recipe .app-side uses for the app-shell rail. Border-only in themes where --navigation-bg is transparent (light), dark frosted panel in dark/scylla.",
+          "action": "Re-pull the compiled CSS. If a consumer added its own border/background on a .sidebar--static rail, drop it."
+        }
+      ]
+    },
+    {
+      "version": "0.5.59",
+      "date": "2026-07-27",
+      "summary": "Sidebar static flavor: .sidebar--static (nav-token skin without the app-shell column mechanics) + .sb-section group heading - for learning rails / docs navs; University unit rail is the first consumer.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "sidebar",
+          "note": ".sidebar--static - the .sidebar skin (navigation-bg, .sb-item hover/active on the nav tokens) as a plain content-nav column: flex/overflow mechanics of the app-shell variant dropped. .sb-section = small-label group heading between .sb-item runs.",
+          "action": "Re-pull the compiled CSS. Compose content navs from .sidebar--static + .sb-section + .sb-item(.sb-active) instead of hand-rolling nav-token rails."
+        }
+      ]
+    },
+    {
+      "version": "0.5.58",
+      "date": "2026-07-27",
+      "summary": "Tabs theming rework: inactive label = --text-muted, active = --text-emphasis; themeable --tab-active-indicator (underline/pill fill) + NEW --tab-hover-bg, both with surface variants and Theme Editor pickers.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "tabs",
+          "note": "Tab label colors ride the text ramp now: inactive --text-muted (as before), active --text-emphasis (was hardcoded secondary-600). The indicator (underline/inset/contained border/pill fill) is the themeable --tab-active-indicator.",
+          "action": "Re-pull the compiled CSS. Visual change on active labels only."
+        },
+        {
+          "type": "added",
+          "area": "themes",
+          "note": "--tab-active-indicator + --tab-hover-bg (Interactive group; hover bg was hardcoded --bg-surface-alt) with surface variants --surface-tab-active-indicator / --surface-tab-hover-bg (surface-overrides; remapped by the surface token reset, un-reset by .section--outline). Theme Editor shows both rows with an On-surface column.",
+          "action": "Re-pull the compiled CSS (and tokens/scylladb-themes.json if consumed directly)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.57",
+      "date": "2026-07-27",
+      "summary": "Themeable scrim tint: the previously-unused --bg-overlay token is repurposed as the dim-overlay tint driving .app-scrim and .modal-backdrop (45% alpha stays in CSS).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "themes",
+          "note": "--bg-overlay repurposed: it was a dead 'modal backdrop' surface color with no consumers - now it's the dim-overlay TINT used by .app-scrim (off-canvas drawer) and .modal-backdrop via color-mix 45% alpha. New values: black (light/dark), primary-900 (scylla). Pick per theme in the Theme Editor -> Surfaces. The layout-gallery 'Planned' flag chip that referenced it now uses --bg-muted (its old fallback).",
+          "action": "Re-pull the compiled CSS (and tokens/scylladb-themes.json if consumed directly). If a site used --bg-overlay as a solid surface fill, switch it to --bg-muted / --bg-surface-alt."
+        },
+        {
+          "type": "changed",
+          "area": "layout-templates",
+          "note": ".learn-shell default tracks retuned: 280px auto minmax(auto, 1100px) 240px auto (was 1fr gutters + minmax(0,1fr) content) - the content column no longer splits leftover space evenly with the empty gutters, so it stays readable on smaller viewports; gutters collapse first, content caps at 1100px.",
+          "action": "Re-pull the compiled CSS. Drop local max-width caps on the content column - the track carries it."
+        },
+        {
+          "type": "changed",
+          "area": "cards",
+          "note": ".card--hoverable hover scale toned down: 1.05 -> 1.02 (subtler lift; border/shadow/press-dip unchanged).",
+          "action": "Re-pull the compiled CSS. Visual only."
+        }
+      ]
+    },
+    {
+      "version": "0.5.56",
+      "date": "2026-07-27",
+      "summary": "Tabs default: left-aligned natural-width labels over a full-width track (no more equal stretch); .tabs-fill restores the stretch; contained keeps it.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "tabs",
+          "note": "Default .tabs-nav no longer stretches labels: natural width, left-aligned; the gray track moved to the nav's border-bottom and labels overlay it (transparent -> colored when active). .tabs-contained keeps the equal stretch; .tabs-pill unaffected. React Tabs gains variant=\"fill\".",
+          "action": "Re-pull the compiled CSS. Add .tabs-fill where the old equal-width stretch is wanted."
+        }
+      ]
+    },
+    {
+      "version": "0.5.55",
+      "date": "2026-07-27",
+      "summary": "Global search: arrow-navigation reference JS in the catalog (single .gs-item--active moved by ArrowUp/Down, Enter activates, Escape closes, hover shares state) + the React GlobalSearch scrolls the active row into view.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "search",
+          "note": "get-component search ships a 'Keyboard navigation (arrows + Enter)' reference JS: the class contract is exactly ONE .gs-item--active; ArrowDown opens + moves down, ArrowUp moves up, Enter clicks the active row, Escape closes; hover syncs the same state; the active row is scrolled into view (the dropdown scrolls). React GlobalSearch now also keeps the active row visible.",
+          "action": "Re-fetch get-component search for the keyboard reference JS."
+        },
+        {
+          "type": "fixed",
+          "area": "search",
+          "note": "Native WebKit search-cancel ✕ suppressed on .gs-input and .form-input[type=search] - it doubled up next to the DS .input-clear on type=\"search\" fields.",
+          "action": "Re-pull the compiled CSS."
+        }
+      ]
+    },
+    {
+      "version": "0.5.54",
+      "date": "2026-07-27",
+      "summary": "Badge default = the upper micro-label look (mono/uppercase/radius-sm); the old rounded sentence-case pill is gone (it read almost identically to a .chip). .badge--upper is a deprecated no-op.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "badges",
+          "note": ".badge base restyled to the former --upper flavor: font-mono, overline size/line-height/letter-spacing, uppercase, radius-sm (was: rounded pill, body-small, sentence case). Rationale: the old default duplicated the .chip silhouette. Tint modifiers unchanged.",
+          "action": "Re-pull the compiled CSS. Visual change only - markup untouched."
+        },
+        {
+          "type": "removed",
+          "area": "badges",
+          "note": ".badge--upper is a DEPRECATED no-op (its look is the default now). Existing markup keeps rendering identically.",
+          "action": "Drop badge--upper from markup at leisure; canonical examples no longer use it."
+        }
+      ]
+    },
+    {
+      "version": "0.5.53",
+      "date": "2026-07-27",
+      "summary": ".type-mono utility (mono family only, composable) - canonical progress % label is .type-small.type-mono in an .hstack.gap-xs.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "typography",
+          "note": ".type-mono - font-family: var(--font-mono) only, composes with any type class. Canonical use: the progress bar % label (.type-small.type-mono.text-muted, bar + label in .hstack.gap-xs - see get-component progress).",
+          "action": "Re-pull the compiled CSS; get-component progress has the bar+label example."
+        }
+      ]
+    },
+    {
+      "version": "0.5.52",
+      "date": "2026-07-27",
+      "summary": "Fix: .type-small alias exists (docs promised it; only .type-body-small shipped) and .gap-* utilities now beat the .vstack/.hstack default gap in the cascade.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "typography",
+          "note": ".type-small is a real class now - alias of .type-body-small (the --type-body-small-* ramp; 11px product / 12px marketing). skill-usage documented it but the class was never shipped.",
+          "action": "Re-pull the compiled CSS. .type-small works as documented; .type-body-small unchanged."
+        },
+        {
+          "type": "fixed",
+          "area": "utilities",
+          "note": ".vstack/.hstack moved BEFORE the .gap-* utilities in the sheet - their default gap-sm no longer overrides an explicit .gap-* on the same element (the documented 'override with any gap-* class' behavior actually works).",
+          "action": "Re-pull the compiled CSS. Remove any !important gap workarounds."
+        }
+      ]
+    },
+    {
+      "version": "0.5.51",
+      "date": "2026-07-27",
+      "summary": "Aurora and Animated page backgrounds REMOVED - remaining background kinds: solid, noise presets, depth presets, and the Atmo WebGL default.",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "backgrounds",
+          "note": "BREAKING: the aurora page-background presets (.bg-aurora-light/-dark/-product) are gone from the bundle and tokens (scylladb-backgrounds.json), and the app-only Animated WebGL shader (BackgroundNoise) is deleted. BgKind is now solid | noise | atmo | depth; stored aurora/animated choices collapse to atmo. (.hero--aurora, the hero tone, is unaffected.)",
+          "action": "Replace .bg-aurora-* usages with a depth preset (.bg-depth-<theme>) or a solid/noise preset; re-pull the CSS and tokens/scylladb-backgrounds.json."
+        }
+      ]
+    },
+    {
+      "version": "0.5.50",
+      "date": "2026-07-27",
+      "summary": "Covers simplified: the animated aurora cover is REMOVED; gradient presets are token-built .cover-grad-<name> classes (sky/iris/navy/ember/violet/crimson) paired with .cover--mascot - inline style only for custom gradients.",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "cover",
+          "note": "BREAKING: .cover--aurora + .cover-aurora-<preset> (and the cursor-spotlight reference JS, --c1..--c4/duration/blur/spotlight vars) are gone - not needed at the moment. The .cover-badge overlay pill is gone too - use a real .badge with .cover-pin. (Page BACKGROUND aurora presets bg-aurora-* are unaffected.)",
+          "action": "Replace .cover--aurora.cover-aurora-<p> with .cover--mascot.cover-grad-<name> (+ a .cover-hex child); replace .cover-badge with .badge + .cover-pin; re-pull the CSS."
+        },
+        {
+          "type": "added",
+          "area": "cover",
+          "note": ".cover-grad-<name> gradient presets (sky, iris, navy, ember, violet, crimson) - two-stop token gradients generated from scylladb-covers.json (schema v2: {name, from, to, angle}); a preset only sets --cover-bg, so future cover flavors reuse them. Custom gradients: set --cover-bg inline. React Cover: aurora/preset props removed, grad prop added.",
+          "action": "Re-fetch get-component cover; re-pull tokens/scylladb-covers.json if consumed directly."
+        }
+      ]
+    },
+    {
+      "version": "0.5.49",
+      "date": "2026-07-27",
+      "summary": "Mascot cover reworked to a children API (.cover-hex badge inside .cover--mascot) + .cover-pin corner slot for badges/ribbons on any cover.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "cover",
+          "note": "BREAKING (vs same-day 0.5.47): .cover--mascot no longer draws the mascot itself (--cover-mascot var + ::after removed) - it centers its CHILDREN. Canonical child: <span class=\"cover-hex\"><img src=…></span> (hex plate + mascot img); any future content composes the same way. --cover-bg unchanged.",
+          "action": "Replace --cover-mascot with a .cover-hex child element; re-pull the CSS and get-component cover."
+        },
+        {
+          "type": "added",
+          "area": "cover",
+          "note": ".cover-pin (+ --left) - pins any element, typically a .badge, to the cover's corner; e.g. <span class=\"badge badge--success badge--upper cover-pin\">Completed</span>.",
+          "action": "Use for ribbons/status over covers instead of custom absolute positioning."
+        }
+      ]
+    },
+    {
+      "version": "0.5.48",
+      "date": "2026-07-27",
+      "summary": "Fix: .card sets text-decoration none - link cards (<a class=\"card\">) no longer underline all their text.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "cards",
+          "note": ".card { text-decoration: none } - an <a class=\"card\"> painted the anchor underline through every descendant (titles, body copy). No-op for div cards.",
+          "action": "Re-pull the compiled CSS. Drop any local underline resets on link cards."
+        }
+      ]
+    },
+    {
+      "version": "0.5.47",
+      "date": "2026-07-27",
+      "summary": "Static mascot cover (.cover--mascot: flat gradient + hex-badge mascot, from University's course cards) + cover-card markup fix (no --flush - card-section keeps its padding) + Cards page explorer.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "cover",
+          "note": ".cover--mascot - the static sibling of the aurora cover: flat gradient (--cover-bg) with a themed mascot on a soft semi-transparent hexagon badge (--cover-mascot url; hex mask inlined as a data URI). React Cover takes a mascot prop. Bundle CSS now rewrites ../resources/mascot/ asset urls to ./assets/mascot/.",
+          "action": "Re-fetch get-component cover for markup; re-pull the compiled CSS."
+        },
+        {
+          "type": "fixed",
+          "area": "cover",
+          "note": "Canonical cover-card markup dropped .card--flush: the card itself is unpadded (padding lives on .card-section), so the cover already bleeds edge-to-edge - with --flush the BODY lost its padding too and text hugged the card edge.",
+          "action": "In cover cards replace .card--flush with plain .card (keep .card-section for the body)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.46",
+      "date": "2026-07-27",
+      "summary": "Theme switcher: optional Depth background row - static layered-gradient page bg (.bg-depth-<theme> presets), mutually exclusive with Atmo (one background choice).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "theme-switcher",
+          "note": "The .appearance menu gains an optional Depth background row (icon-layers, [data-appearance-depth]) next to Atmo. Atmo and Depth are MUTUALLY EXCLUSIVE page backgrounds - the reference JS unchecks one when the other turns on and broadcasts scylladb-depth-change / scylladb-atmo-change. Depth presets (depth-light/dark/scylla) got per-theme assignments in scylladb-backgrounds.json; the React AppearanceMenu takes depthEnabled/onDepthChange.",
+          "action": "Re-fetch get-component theme-switcher for the updated markup + reference JS; re-pull tokens/scylladb-backgrounds.json if consumed directly."
+        }
+      ]
+    },
+    {
+      "version": "0.5.45",
+      "date": "2026-07-27",
+      "summary": "Pagination bar: justify-content space-between - .pagination-info sits at the end by default (no modifier needed).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "pagination",
+          "note": ".pagination gets justify-content: space-between - .pagination-pages left, .pagination-info at the end by default. .pagination-info--end (margin-left:auto) stays as a harmless legacy alias.",
+          "action": "Re-pull the compiled CSS. Drop .pagination-info--end from markup - no longer needed."
+        }
+      ]
+    },
+    {
+      "version": "0.5.44",
+      "date": "2026-07-27",
+      "summary": "Empty State pattern (.empty-state + .empty-state-art): mascot + one plain message + one quiet outlined action. Patterns page live; University catalog is the first consumer.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "empty-state",
+          "note": ".empty-state (centered column, zeroed p margins) + .empty-state-art (88px mascot). Composition contract: plain body message (no bold) + optionally ONE .btn--sm.btn--outlined action (never primary); ship hidden, JS reveals. magnifying-glass is the canonical no-results mascot.",
+          "action": "Re-pull the compiled CSS; get-component empty-state has the canonical markup."
+        }
+      ]
+    },
+    {
+      "version": "0.5.43",
+      "date": "2026-07-27",
+      "summary": "Progress bar restyle: the base .progress adopts University's slim flat look - 6px track in --border-color, no inset well (sizes: sm 4px / base 6px / lg 12px).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "progress",
+          "note": ".progress base restyled: height 8px -> 6px, track background --input-bg + inset shadow -> flat --border-color, radius token (--radius-full). Size modifiers now sm 4px / base 6px / lg 12px. Fill unchanged (--btn-primary-bg + motion tokens).",
+          "action": "Re-pull the compiled CSS. Visual change only - markup untouched. Drop any local slim-bar overrides."
+        }
+      ]
+    },
+    {
+      "version": "0.5.42",
+      "date": "2026-07-27",
+      "summary": "Image utilities: .img-fluid (responsive content image) + .img-rounded / .img-framed flavors.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "utilities",
+          "note": ".img-fluid (max-width:100%; height:auto - the default for prose/course content images) + composable flavors .img-rounded (radius-md) and .img-framed (border + radius). Hugo sites: point the markdown image render hook at them.",
+          "action": "Re-pull the compiled CSS. Replace local max-width:100% image rules with .img-fluid."
+        }
+      ]
+    },
+    {
+      "version": "0.5.41",
+      "date": "2026-07-27",
+      "summary": "Learning-unit layout scaffold (.learn-shell: rail / content / adjacent TOC, elastic empty gutters, --learn-cols) + quieter neutral outlined buttons (hairline in the default fill colors).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "layout-templates",
+          "note": ".learn-shell - 3-column learning/docs content grid: .learn-rail (280px) / .learn-content / .learn-toc (240px) placed via grid areas 'rail . content toc .' with elastic EMPTY gutters, so the TOC hugs the content instead of pinning to the viewport edge. Tracks retunable via --learn-cols (lab mode etc.); single column under 1024px. Gallery entry + live preview on the Layout Templates page.",
+          "action": "Re-pull the compiled CSS; get-component layout-templates has the canonical skeleton."
+        },
+        {
+          "type": "changed",
+          "area": "buttons",
+          "note": "Neutral .btn--outlined is quieter: border wears the contained default's FILL colors (--btn-default-bg, hover --btn-default-hover) instead of the text color; the label keeps --btn-default-text. Colored outlined variants unchanged.",
+          "action": "Re-pull the compiled CSS. Visual change only - markup untouched."
+        }
+      ]
+    },
+    {
+      "version": "0.5.40",
+      "date": "2026-07-27",
+      "summary": "Code block flow polish: default bottom margin (same rhythm as <p>) and the .code-lang headroom rule generalized to any following container (.code-lang + *).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "code",
+          "note": ".code-block gets margin-block: 0 var(--spacer-sm) - same flow rhythm as <p>, so prose after a code block no longer hugs it. The badge headroom rule is .code-lang + * now (covers bare <pre>, Chroma .highlight, any wrapper).",
+          "action": "Re-pull the compiled CSS. Drop any local margins added under .code-block."
+        }
+      ]
+    },
+    {
+      "version": "0.5.39",
+      "date": "2026-07-27",
+      "summary": "Base styles: pre code reset - inline-code box (bg/padding/radius) is stripped inside <pre>, so code blocks don't double-layer chrome.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "base",
+          "note": "pre code { background:none; padding:0; border-radius:0; font/line-height inherit } - the bare `code` element style no longer adds a second box inside <pre> (.code-block, Chroma output).",
+          "action": "Re-pull the compiled CSS. Drop any local `pre code` reset rules."
+        }
+      ]
+    },
+    {
+      "version": "0.5.38",
+      "date": "2026-07-27",
+      "summary": "Fix: .alert respects the [hidden] attribute (display:flex used to beat the UA rule) - JS-toggled alert banners can use plain hidden.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "alerts",
+          "note": ".alert[hidden] { display: none } - the base display:flex no longer beats the UA [hidden] rule, so JS-toggled alerts (validation results, async banners) can rely on the hidden attribute.",
+          "action": "Re-pull the compiled CSS. Drop any local .my-alert[hidden] guard rules."
+        }
+      ]
+    },
+    {
+      "version": "0.5.37",
+      "date": "2026-07-26",
+      "summary": "Dedicated, themeable frame tokens for .section--outline: --section-outline-border (+ --surface-section-outline-border on surfaces), editable in the Theme Editor.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "themes",
+          "note": "--section-outline-border (Borders group) + --surface-section-outline-border (surface override) - the .section--outline frame color, decoupled from --border-color so outlines can be tinted per theme. Both default to unset (fall back to --border-color / --surface-border-color), so nothing changes until a theme colors them.",
+          "action": "Re-pull the compiled CSS (and tokens/scylladb-themes.json if consumed directly). No markup changes."
+        }
+      ]
+    },
+    {
+      "version": "0.5.36",
+      "date": "2026-07-26",
+      "summary": "Section outline flavor (.section--outline + .section-legend hanging title) and Chroma-aware .code-block (Hugo {{ highlight }} .highlight wrapper behaves like a bare pre).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "section",
+          "note": ".section--outline - border-only section: no fill, no shadow, and the surface token reset is undone (content keeps the tokens of the background behind it). Canonical element is <fieldset> (valid around any flow content); a <legend class=\"section-legend\"> hangs on the outline natively. .section-legend = padded bold label, combine with type classes if needed.",
+          "action": "Re-pull the compiled CSS; get-component section has the canonical markup."
+        },
+        {
+          "type": "added",
+          "area": "code",
+          "note": ".code-block accepts Hugo/Chroma output: a .highlight div wrapping the <pre> fills the flex row like a bare <pre> (and .code-lang + .highlight gets the same headroom as .code-lang + pre).",
+          "action": "Hugo sites can point their fenced-code render hook straight at .code-block - no local glue CSS."
+        }
+      ]
+    },
+    {
+      "version": "0.5.35",
+      "date": "2026-07-26",
+      "summary": "Code block: a frame (border) around .code-block and an optional .code-lang language tag pinned to the top-left corner.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "code",
+          "note": ".code-block draws a frame now (border-w solid border-color around the bg-code fill) - matches how card-like containers read across themes.",
+          "action": "Re-pull the compiled CSS. If a site added its own border around .code-block, drop the local rule."
+        },
+        {
+          "type": "added",
+          "area": "code",
+          "note": "Optional language tag on .code-block - the DS badge pinned to the top-left corner: .badge.badge--upper.badge--purple.code-lang as the FIRST child. .code-lang only positions it (tab-shaped corner) and pushes the following pre below it (margin-top spacer-sm). React CodeBlock takes a lang prop.",
+          "action": "Re-fetch get-component code for the updated canonical markup."
+        }
+      ]
+    },
+    {
+      "version": "0.5.34",
+      "date": "2026-07-26",
+      "summary": "Shared .input-clear button (round clear-field affordance, muted -> error tint on hover) in _inputs.scss - used by the global search (.gs) and the data-table column filter. Replaces the column filter's private .col-select-clear (breaking).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "inputs",
+          "note": ".input-clear - shared round clear-field icon button (1.75rem, icon-cancel glyph, muted -> error tint on hover). Drop it next to any clearable input; show it only while the field has content.",
+          "action": "Re-pull the compiled CSS. Use .input-clear instead of hand-rolling clear buttons next to inputs."
+        },
+        {
+          "type": "added",
+          "area": "search",
+          "note": "The clear button is STANDARD .gs markup now: .gs-input-wrap = .gs-search-icon + .gs-input + trailing .input-clear. CSS auto-hides it while the input is empty (.gs-input:placeholder-shown + .input-clear) - keep a placeholder on the input; only the click needs wiring. The React GlobalSearch renders it automatically.",
+          "action": "Re-fetch get-component search for the updated canonical markup."
+        },
+        {
+          "type": "removed",
+          "area": "data-table",
+          "note": "BREAKING: .col-select-clear is gone - the column filter's clear button is the shared .input-clear now (same look, one definition).",
+          "action": "Replace class col-select-clear with input-clear in any DataTable-derived markup/JS (selector included), then re-pull the CSS."
+        }
+      ]
+    },
+    {
+      "version": "0.5.33",
+      "date": "2026-07-26",
+      "summary": "The overline (eyebrow/kicker) style is monospace now - .type-overline and the --type-overline-* tokens carry --font-mono, matching how eyebrows are used across the sites (mono + uppercase micro-label).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "typography",
+          "note": ".type-overline / --type-overline-family now resolve to var(--font-mono) (Roboto Mono). The overline style gained font: code in scylladb-typography.json.",
+          "action": "Re-pull the compiled CSS. If a site hand-rolled a mono eyebrow (font-family: var(--font-mono) next to .type-overline), drop the local rule - the class carries it now."
+        }
+      ]
+    },
+    {
+      "version": "0.5.32",
+      "date": "2026-07-26",
+      "summary": "Component-markup catalog: the stats entry is corrected (label OVER value, full typography classes - the old example was flipped and untyped), and four shipped modules gain entries: backdrop, cover (+ spotlight reference JS), mascot, layouts.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "stats",
+          "note": "Catalog markup for .stats was inverted vs the component: canonical order is .stat-label (.type-small-label.text-muted) over .stat-value (.type-h3, .type-h5 for text) with .stat-unit (.type-body).",
+          "action": "Re-fetch get-component stats and update any markup generated from the old example."
+        },
+        {
+          "type": "added",
+          "area": "backdrop",
+          "note": "Catalog entry: .backdrop presets (--wave/--glow/--grid/--overlay) with hero/section composition examples.",
+          "action": "get-component backdrop now returns canonical markup."
+        },
+        {
+          "type": "added",
+          "area": "cover",
+          "note": "Catalog entry: .cover image + .cover--aurora presets (cover-aurora-fundamentals/ai/ops) with cursor-spotlight reference JS.",
+          "action": "get-component cover now returns canonical markup + behavior JS."
+        },
+        {
+          "type": "added",
+          "area": "mascot",
+          "note": "Catalog entry: surface-aware .icon-scylla alias + forced-lightness pins + SVG illustration assets.",
+          "action": "get-component mascot now returns canonical markup."
+        },
+        {
+          "type": "added",
+          "area": "layouts",
+          "note": "Catalog entry: .l-container / .l-full / .l-grid + .l-bleed / .l-grid-full / .l-span-1..12 primitives.",
+          "action": "get-component layouts now returns canonical markup."
+        }
+      ]
+    },
+    {
+      "version": "0.5.31",
+      "date": "2026-07-26",
+      "summary": "Stats cells lose their extra-wide horizontal padding - .stat x-padding steps down from --spacer-md to --spacer-base, matching the card convention (x one spacer step above y).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "stats",
+          "note": ".stat padding is now var(--spacer-sm) var(--spacer-base) (was --spacer-md horizontally, ~52px -> 32px). Cells read tighter, especially in narrow strips.",
+          "action": "Re-pull the compiled CSS (get-css / ds://css/bundle). No markup changes."
+        }
+      ]
+    },
+    {
+      "version": "0.5.30",
+      "date": "2026-07-25",
+      "summary": "Modal gains opt-in celebratory modifiers (frosted backdrop + overshoot bounce entrance) so University's completion overlay can merge onto .modal. Plus a --motion-ease-bounce token and a Table List header tweak.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "modal",
+          "note": "Two OPT-IN modifiers for celebratory/completion overlays (routine dialogs stay calm). .modal-backdrop--blur adds backdrop-filter: blur(4px) over the existing dimmed scrim (the scrim color still shows through). .modal--bounce swaps the default modal-in entrance for @keyframes modal-bounce-in (opacity 0→1 + scale 0.92→1) over --motion-duration-base on the new --motion-ease-bounce easing (the 1.25 overshoot = the pop). Both respect prefers-reduced-motion (no transform animation). React <Modal> gained className + backdropClassName props to pass them.",
+          "action": "re-pull scylladb-ds.css; get-component modal. University: merge uni-course-completion onto .modal.modal--bounce inside a .modal-backdrop.modal-backdrop--blur (confetti stays local)."
+        },
+        {
+          "type": "added",
+          "area": "tokens",
+          "note": "New --motion-ease-bounce: cubic-bezier(0.2, 0.9, 0.3, 1.25) — overshoot/bounce easing for celebratory entrances (drives .modal--bounce; reserve for attention/celebration moments, not routine UI feedback).",
+          "action": "re-pull scylladb-ds.css; use var(--motion-ease-bounce) instead of hardcoding an overshoot bezier."
+        },
+        {
+          "type": "changed",
+          "area": "table-list",
+          "note": ".tl-header-aside (the leading mono accent number/kicker in the Table List header) bumped from --type-h3-size to --type-h2-size so the section number reads with more presence in curriculum-style cards.",
+          "action": "re-pull scylladb-ds.css if you use .tl-header-aside; purely visual (larger accent number)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.29",
+      "date": "2026-07-25",
+      "summary": "Table List grows a content-list mode: density modifiers, divider-less rows, header band, row title + chevron slots — University's curriculum section cards now compose from .tl.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "table-list",
+          "note": "Content-list extension of .tl (default dense editor/settings look unchanged). NEW: density .tl--sm/--base/--md (row + frame padding via --tl-row-pad-block/-inline + --tl-pad custom props); .tl--no-dividers (removes row hairlines, rows get radius-md so the BUILT-IN hover reads as a pill); header band .tl-header > .tl-header-aside (mono accent number/kicker) + .tl-header-info > .tl-header-title (link inherits + hovers) / .tl-header-desc; .tl-title (sans 500 emphasis content-row title — .tl-name stays the mono token voice); .tl-chev (muted trailing chevron slot for link rows); a.tl-row resets link colors incl. hover (rows may be anchors). Row hover was already built in; a local row-state background (e.g. University's is-complete) wins over it by specificity — anatomy doesn't fight it.",
+          "action": "re-pull scylladb-ds.css; get-component table-list for the curriculum example. University: migrate uni-course-section → tl tl--md tl--no-dividers (__header/__num/__title/__desc → .tl-header/-aside/-title/-desc; uni-course-unit__link → a.tl-row with badge + .tl-title + .tl-value + .tl-chev; keep is-complete local)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.28",
+      "date": "2026-07-25",
+      "summary": "Fix: anchor buttons (<a class=\"btn\">) no longer lose their text color on hover — in the light theme a hovered <a class=\"btn btn--primary\"> was literally invisible (text === fill). Plus chips catalog corrections (dead icon glyph, canonical close button, loading example).",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "buttons",
+          "note": "Contained buttons rendered as ANCHORS lost their text color on hover: the base link rule a:hover { color: var(--text-link-hover) } (specificity 0,1,1) beat the contained variant's color (0,1,0) because the btn-contained hover only set background. In the light theme --text-link-hover and --btn-primary-hover are BOTH primary-700, so a hovered <a class=\"btn btn--primary\"> (e.g. University's hero--panel 'Ready to start?' CTA) had text identical to its fill — invisible. The contained mixin's hover now re-asserts the variant text color (ties a:hover, wins by source order); outlined/text variants already set a hover color and were never affected. <button> buttons were never affected.",
+          "action": "re-pull scylladb-ds.css; remove any local a.btn hover-color workarounds."
+        },
+        {
+          "type": "fixed",
+          "area": "chips",
+          "note": "Catalog corrections: the 'Chip set' example used icon-tag — a glyph that does NOT exist in the icon font (rendered blank); now icon-label. The close button is unified to the canonical form the React component renders: <button class=\"chip-close icon-cancel-circle\" aria-label=\"Remove\"></button> (glyph carried on the button, icon-cancel-circle — previously the example nested a span with icon-cancel, a different look). Added a loading-chip example (.chip-spinner after .chip-label — ships in _chips.scss already, no new CSS).",
+          "action": "get-component chips and re-copy the examples if you used the old markup; replace any icon-tag usage with an existing glyph (list-icons to verify names)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.27",
+      "date": "2026-07-25",
+      "summary": "Label family unified — new .badge component + a defined taxonomy: badge = non-interactive status/kind metadata, tag = content classification (static/link), chip = the interactive one (now with a selected state). BREAKING: button.tag/.tag--active removed — filter rows are chips.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "badges",
+          "note": "New _badges.scss: .badge = tiny NON-interactive status/kind/count label. Neutral default; semantic status tints .badge--success/--info/--warning/--error (theme-aware --status-* pairs — reserve for real state); category accents .badge--teal/--indigo/--purple/--magenta (qualitative --category-* pairs — kinds, tracks; theme-aware, so e.g. a video badge no longer needs raw purple values). .badge--upper = micro kind-label flavor (mono, uppercase overline tokens, radius-sm) for curriculum/list rows.",
+          "action": "re-pull scylladb-ds.css; get-component badges. University: uni-badge/uni-badge--* → .badge + tint; uni-course-unit__kind → .badge.badge--upper + tint (reading=teal, lab=warning, quiz=info, video=purple)."
+        },
+        {
+          "type": "added",
+          "area": "chips",
+          "note": "Chips gain a SELECTED state for filter/selection rows: .chip.is-active or .chip[aria-pressed='true'] renders the solid primary fill (btn-primary tokens, theme-aware). Convention: filter chips are <button class=\"chip chip--clickable\" aria-pressed=\"true|false\">; use .is-active only where the element can't carry aria-pressed. Chips are THE interactive member of the label family (filters, selections, input tokens with .chip-close).",
+          "action": "re-pull scylladb-ds.css; get-component chips for the filter-row example. University: uni-track-chip (+is-active) → button.chip.chip--clickable + aria-pressed; uni-track-chips → .chip-set."
+        },
+        {
+          "type": "changed",
+          "area": "tags",
+          "note": "BREAKING: tags are now classification-only (topics, versions) — a static <span> or a plain <a> link (a.tag hover styles added). The interactive styles button.tag { cursor/hover } and .tag--active are REMOVED; toggling/selecting/dismissing belongs to chips per the new taxonomy (badge = status metadata, tag = classification, chip = interactive).",
+          "action": "replace any button.tag/.tag--active filter rows with button.chip.chip--clickable + aria-pressed (www: the .scylla-tt-chip-style filter rows); static tags and .tags wrappers are unaffected."
+        }
+      ]
+    },
+    {
+      "version": "0.5.26",
+      "date": "2026-07-25",
+      "summary": "New .hero--panel tone — a quiet framed surface panel completing the hero tone scale (quiet → panel → brand); the calm band for cert / help / CTA strips.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "hero",
+          "note": ".hero--panel joins the hero tone panels (shares the panel base: padding, radius-xl, isolation, art-layer child lift, composes .backdrop presets). Look: bg-surface-alt fill + border — NO dark token reset (unlike --brand). It is surface-reset aware: registered in the Surface Token Reset selector list alongside .section/.card, so on the scylla theme's dark page the light panel re-derives the surface text/border/button/mascot tokens automatically in all three themes. Canonical band recipe: hero hero--panel hero--sm hero--center with an h2.hero__title (the heading ELEMENT may be h2 when the hero is a page section — classes give the size), a lead and one .btn.",
+          "action": "re-pull scylladb-ds.css; get-component hero for the 'Panel band' markup. University: migrate uni-cert-band / uni-help-band / uni-course-cta strips to hero hero--panel hero--sm hero--center."
+        }
+      ]
+    },
+    {
+      "version": "0.5.25",
+      "date": "2026-07-25",
+      "summary": "Fix: the mascot glyph now follows the CONTAINER's lightness, not the theme — forced-light surfaces always show the outline, forced-dark always the filled variant.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "mascot",
+          "note": "The 0.5.24 cards/buttons exception pinned the glyph to the THEME's lightness, which broke forced surfaces (a .card--light tile in the dark theme rendered filled; .card--dark in light rendered outline). Replaced with container-lightness pins on the forced-surface scopes: .surface-light/.card--light/.section--light → var(--glyph-scylla-outline); .surface-dark/.card--dark/.section--dark → var(--glyph-scylla-filled), in every theme. Theme-native cards keep following the base/surface tokens (which already resolve light→outline / dark→filled per theme).",
+          "action": "re-pull scylladb-ds.css; drop any local workaround for mascot glyphs inside forced light/dark surfaces."
+        }
+      ]
+    },
+    {
+      "version": "0.5.24",
+      "date": "2026-07-25",
+      "summary": "Fix: .icon-scylla rendered the schema pictogram — mascot theme tokens held glyph codepoints frozen from an older font build. New auto-generated --glyph-<name> content variables make glyph references stable across font rebuilds.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "mascot",
+          "note": "The --icon-scylla-base / --icon-scylla-surface theme tokens carried hardcoded \"\\ea93\"/\"\\ea94\" codepoints baked at generation time from an OLDER font build; the July-15 iconfont rebuild inserted an icon earlier in the alphabet and shifted every later codepoint (\\ea93 became schema, \\ea94 scylla filled, \\ea95 scylla-outline), so .icon-scylla silently rendered the schema pictogram. The tokens now resolve via the named variables — var(--glyph-scylla) / var(--glyph-scylla-outline) — restoring each theme's original intent: light = outline on page and surface, dark = filled on both, scylla = filled on the page, outline on light surfaces.",
+          "action": "re-pull scylladb-ds.css; if you copied the old --icon-scylla-* values or any raw \\eaXX codepoint into local CSS, replace them with var(--glyph-<name>)."
+        },
+        {
+          "type": "added",
+          "area": "iconfont",
+          "note": "_iconfont.scss now ships an auto-generated :root block with one named content variable per glyph: --glyph-<name>: \"\\<codepoint>\" for ALL icons (e.g. --glyph-scylla-filled, --glyph-search). It regenerates together with the font, so names can never drift from codepoints. This is THE stable way to reference a glyph from theme tokens or custom CSS (content: var(--glyph-<name>)); never hardcode a \"\\eaXX\" codepoint — codepoints renumber whenever an icon is added.",
+          "action": "re-pull scylladb-ds.css; in any custom CSS that sets icon-font content, switch raw codepoints to var(--glyph-<name>)."
+        },
+        {
+          "type": "changed",
+          "area": "iconfont",
+          "note": "Mascot glyph SOURCE renamed for clarity: scylla.svg → scylla-filled.svg, so the two concrete glyphs are scylla-filled + scylla-outline and there is no ambiguous plain 'scylla' glyph. .icon-scylla is unchanged as the theme-driven semantic ALIAS over the two (resolved via --icon-scylla-content). --glyph-scylla no longer exists — use --glyph-scylla-filled.",
+          "action": ".icon-scylla users: no change. Custom CSS referencing var(--glyph-scylla) or the concrete .icon-scylla-filled class name: update to --glyph-scylla-filled / icon-scylla-filled."
+        },
+        {
+          "type": "added",
+          "area": "mascot",
+          "note": "Exception for cards & buttons: inside .card and .btn the mascot glyph is pinned to the theme's lightness regardless of the Theme Editor picker — light theme → always scylla-outline, dark theme → always scylla-filled. The scylla theme keeps the picker's per-surface behavior (cards flip to outline via the surface reset).",
+          "action": "re-pull scylladb-ds.css; nothing to adapt unless you overrode --icon-scylla-content inside cards/buttons locally."
+        },
+        {
+          "type": "changed",
+          "area": "layout",
+          "note": "The canonical Topbar example ('Topbar (theme switcher + account)') now embeds the .appearance theme picker (Light/Dark/Scylla/System menuitemradio rows) instead of the legacy cycling .topbar-theme-btn button. Topbar flavor: the trigger is styled .topbar-btn.topbar-theme-btn (outside a topbar it's .btn.btn--icon). The optional Atmo-background / Full-width .appearance-row toggles are omitted from the topbar example — full markup + reference JS in get-component theme-switcher. Account chip unchanged.",
+          "action": "re-fetch get-component layout if you copied the old topbar markup; replace any cycling theme button with the .appearance picker."
+        }
+      ]
+    },
+    {
+      "version": "0.5.23",
+      "date": "2026-07-25",
+      "summary": "New Theme Switcher component (.theme-toggle + .appearance menu) with the full HTML template + JS state convention — stop hand-rolling theme switching in consuming layouts.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "theme-switcher",
+          "note": "New _theme-switcher.scss: .theme-toggle = one icon button flipping light↔dark, icon swap is pure CSS from html[data-theme] (moon in light, sun in dark) so JS only flips the attribute; .appearance + .appearance-menu = the full dropdown (Light/Dark/Scylla/System menuitemradio rows + OPTIONAL .appearance-row toggles for Atmo background and Full width — omit rows a site doesn't support; --up variant opens upward). component-markup 'theme-switcher' carries the canonical HTML plus a ⚙ reference JS codifying the STATE CONVENTION: preference in localStorage 'scylladb-ds-theme' (light|dark|scylla|system), resolved theme on <html data-theme>, 'scylladb-theme-change' window event, Full width via <html data-layout=\"full\"> + 'scylladb-ds-layout', head boot snippet to avoid theme flash.",
+          "action": "re-pull scylladb-ds.css; get-component theme-switcher and replace any hand-rolled switcher with the canonical markup + JS convention."
+        },
+        {
+          "type": "changed",
+          "area": "layout",
+          "note": "The 'layout' catalog entry no longer carries the theme-cycling JS — theme switching moved to the dedicated theme-switcher component. The legacy sidebar .theme-switcher / .sidebar-footer are DEPRECATED (still shipped only for Iliad's migrated sidebar; will be removed once Iliad adopts .appearance).",
+          "action": "get-component theme-switcher instead of layout for theme switching; Iliad: plan the sidebar .theme-switcher → topbar .appearance migration."
+        },
+        {
+          "type": "added",
+          "area": "guidance",
+          "note": "New-project intake: get-guidance now appends the question set a consuming agent must ask ITS USER before wiring a new project (register, base layout template, theme-switcher tier + optional rows, default theme, search with/without AI chat, brand-expressive surfaces). Full answer→action mapping in skill-usage.md → 'New-project intake'; living diagram on Agora's Resources Structure page.",
+          "action": "when starting a NEW consuming project, run the intake with your user before building; existing projects ignore."
+        }
+      ]
+    },
+    {
+      "version": "0.5.22",
+      "date": "2026-07-25",
+      "summary": "Complete h1–h6 element heading defaults in the base styles; removed the Agora-only .page / .page h2 rules from the bundle.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "base",
+          "note": "The base styles now ship the FULL h1–h6 element ramp (previously only h3/h4): h1 (type-h1 tokens, --text-emphasis, no top margin — the page title), h2 (type-h2, --text-emphasis, section rhythm), h5/h6 (small sub-levels; h6 muted). All from the --type-* tokens, so .scale-marketing remaps them automatically. Rule: heading level is document structure — one h1 per page, no skipped levels; use .type-* classes when a level needs a different size.",
+          "action": "re-pull scylladb-ds.css; check pages whose bare <h1>/<h2>/<h5>/<h6> previously relied on browser defaults — they now pick up DS type tokens."
+        },
+        {
+          "type": "removed",
+          "area": "layout",
+          "note": "The Agora-docs-only .page { max-width } and .page h2 { title styles } rules are gone from _layout.scss (the app's .main-stage owns the width cap; titles are now real <h1> elements styled by the base ramp). No DS component used .page.",
+          "action": "only relevant if a consumer copied the .page class from Agora markup — replace with an <h1> title and your own container."
+        }
+      ]
+    },
+    {
+      "version": "0.5.21",
+      "date": "2026-07-25",
+      "summary": "New Hero Banner component (.hero) — marketing page-intro block with brand/cover/aurora tone panels, promoted from ScyllaDB University's uni-course-hero.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "hero",
+          "note": "New _hero.scss ships in the bundle. Slots: .hero__inner > .hero__eyebrow (overline) / __title (h1 tokens) / __lead / __actions. Quiet by default (page tokens, optional .hero--bordered hairline; .hero--sm = h2-sized title for inner pages, .hero--lg = landing padding, .hero--center). Tone panels (rounded, own art layer): .hero--brand — dark primary-900→800 gradient that re-declares the semantic text + button tokens (Surface Token Reset Pattern), so plain .btn/.btn--primary render inverted white-on-navy with zero local overrides in every theme; .hero--cover — custom image layer via --hero-cover: url(…) dimmed by --hero-cover-opacity (default 0.22), with a bundled .hero-cover-datacenter demo preset (new assets/backgrounds/hero-datacenter.svg); .hero--aurora — two blurred brand glows drifting on --hero-aurora-duration (18s, reduced-motion aware). Panels compose with the .backdrop presets (--wave/--glow/--grid).",
+          "action": "re-pull scylladb-ds.css (+ assets/backgrounds/hero-datacenter.svg); get-component hero for canonical markup. University: replace uni-course-hero/uni-section-hero/uni-unit-hero with .hero variants."
+        }
+      ]
+    },
+    {
+      "version": "0.5.20",
+      "date": "2026-07-24",
+      "summary": "New Breadcrumbs component (.breadcrumbs) — hierarchical page-path trail promoted from ScyllaDB University's local uni-crumbs.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "breadcrumbs",
+          "note": "New _breadcrumbs.scss ships in the bundle: .breadcrumbs on a <nav aria-label=\"Breadcrumb\"> wrapping an <ol>; crumbs before the last are links (muted, link-hover color on hover), the current page is a <span aria-current=\"page\"> (emphasized, weight 600). Slash separator is CSS-generated via li + li::before — no separator markup. All semantic tokens (--text-muted, --text-emphasis, --text-link-hover, --text-disabled, --type-body-small-size), so it retheme with light/dark/scylla. component-markup gains a 'breadcrumbs' entry; the Breadcrumbs showcase page graduates from todo.",
+          "action": "re-pull scylladb-ds.css; get-component breadcrumbs for the canonical markup. University: replace the local uni-crumbs CSS + markup with .breadcrumbs."
+        }
+      ]
+    },
+    {
+      "version": "0.5.19",
+      "date": "2026-07-21",
+      "summary": "Fix: the bundle no longer styles bare * / body / #root (0.5.18 regression laid consumer pages out in a row); page-level flow now comes from explicit .lt-* root scaffolds with documented HTML skeletons.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "layout",
+          "note": "The Agora app globals (* margin/padding reset, body font/background/display:flex/min-height:100vh, #root) moved out of the shipped _layout.scss into app-only _app.scss. In 0.5.18 they leaked into scylladb-ds.css and a consumer <body> (topnav/main/footer in flow) became a flex ROW. The .app-shell / .app-side / .topbar / .main scaffold still ships unchanged.",
+          "action": "re-pull scylladb-ds.css; drop any workaround for the leaked body flex. Base body styling (font/color/bg) stays the site's responsibility, as through 0.5.6."
+        },
+        {
+          "type": "fixed",
+          "area": "topnav",
+          "note": "Hover-open menus no longer close while the pointer travels from the trigger to the panel. CSS: .tn-items stretches to the full bar height (no dead strip under the triggers) and .tn-panel grew an invisible ::before hover bridge over the 6px offset. Behavior: closing now requires HOVER INTENT — a 300ms grace timer instead of raw mouseleave (diagonal pointer paths to a wide mega panel briefly leave the narrow item; instant close killed them). React TopNav updated; component-markup 'topnav' gains an 'Open/close with hover intent' reference JS.",
+          "action": "re-pull scylladb-ds.css AND get-component topnav for the behavior JS — replace any instant mouseleave-close wiring with the hover-intent pattern."
+        },
+        {
+          "type": "added",
+          "area": "layout-templates",
+          "note": "Explicit page scaffolds: a root class per layout template, applied to <body> — .lt-mkt (marketing: .tn topnav → main (grows) → .ds-footer, flex-column min-height:100vh, footer pinned on short pages; pair with .scale-marketing) alongside the existing .lt-app. A scaffold owns the page flow AND the base type ramp (--type-body-* + --text-color), so inherited text matches the .type-*-classed chrome; only the page background stays the site's choice. component-markup gains a 'layout-templates' entry with the canonical marketing-page HTML skeleton; skill-usage.md gains a 'Page scaffolds' section.",
+          "action": "get-component layout-templates for the skeleton; put the template's root class on <body>, drop any body font-size re-declarations, keep only the page background in site CSS."
+        }
+      ]
+    },
+    {
+      "version": "0.5.18",
+      "date": "2026-07-21",
+      "summary": "Data table: per-column slimmed-down filter variants — a values-only filter menu (no condition panel) and a plain sort-only header (.table-header-sort) without the filter control.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "data-table",
+          "note": "New .table-header-sort / .table-header-sort-label classes: a plain sort-only header cell (label + .col-select-sort-icon arrow, no .col-select filter control), height-matched to .col-select so mixed header rows stay aligned. React <DataTable>: columns with filterable: false now render this instead of a filter-look control; a new per-column conditions: false drops the .csd-condition-panel from that column's filter menu (value faceting, search and sort only). component-markup 'data-table' gains a 'Sort-only header cell' example and marks .csd-condition-panel optional; the Column Filter Menu showcase demonstrates both (Plan, Clusters).",
+          "action": "re-pull scylladb-ds.css; get-component data-table for the new header markup; React consumers: use conditions: false / filterable: false per column."
+        }
+      ]
+    },
+    {
+      "version": "0.5.17",
+      "date": "2026-07-16",
+      "summary": "MCP: added a behavior reference JS for the Column Filter Menu (data-table) so non-React consumers can reproduce the filter dropdown's DOM/class contract.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "data-table",
+          "note": "component-markup 'data-table' gains a 'js' behavior reference (framework-agnostic vanilla JS) covering the column filter menu: open/position the body-teleported .col-select-dropdown (with the flip-above logic), close on outside/Esc/scroll/resize, the Select-all master (indeterminate when partial), per-value checkboxes, instant-select by clicking the value text, the '(blank)' facet, value search, A→Z/Z→A sort and Clear, plus the header state contract (.col-select--active/--open, .col-select-label--float, .col-select-value, .col-select-sort--active). The filter/sort math stays in the React DataTable. get-component data-table now renders it; list-components marks it with the ⚙ behavior flag.",
+          "action": "get-component data-table for the reference JS (adapt to your framework)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.16",
+      "date": "2026-07-16",
+      "summary": "Fix: the date picker field now fills its container like every other .form-field, instead of being stuck at ~220px.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "date-picker",
+          "note": "Removed the .drp-anchor width:auto / inline-flex override left over from the form-field refactor — the picker was sized to the trigger's min-width (~220px) while Input/Select .form-field siblings are width:100%, so it looked narrower in a form. The anchor now inherits the .form-field defaults (width:100%). Place pickers in a grid/flex row (e.g. .input-demo-grid) to size them side by side; .drp-trigger keeps a min-width floor for narrow columns.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.15",
+      "date": "2026-07-15",
+      "summary": "Buttons: click-to-load spinner. The React <Button> now drives the .btn--loading spinner automatically when its onClick returns a Promise (and blocks repeat clicks until it settles); added a framework-agnostic reference JS + an interactive demo.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "buttons",
+          "note": "React <Button>: if onClick returns a Promise, the button auto-adds .btn--loading (spinner + hidden label + aria-busy) until it settles and ignores re-clicks while pending — no manual loading state. A controlled `loading` prop (even false) opts out and wins. No CSS change (.btn--loading already existed). component-markup 'buttons' gains a reference JS (runWithSpinner) for non-React consumers, and the Buttons page gets a 'Loading on click' interactive section.",
+          "action": "adopt in JS consumers: pass an async onClick (e.g. onClick={() => api.save()}) for a click spinner, or drive it with the loading prop; non-React: use the runWithSpinner pattern (get-component buttons)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.14",
+      "date": "2026-07-15",
+      "summary": "Date picker trigger now reads as a DS .form-field: a .form-field wrapper + an always-floating .form-label (like a <select>), with the calendar glyph trailing like a select arrow.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "The trigger is now a filled .form-field-styled control: the .drp-anchor carries .form-field and holds an always-floating .form-label; .drp-trigger takes the .form-input geometry (22px top padding) so the value sits below the floated label, and the calendar icon moved to trailing (like a select arrow). New rule .drp-trigger + .form-label (always floats, mirrors select.form-input + .form-label). React: <DatePicker>/<DateRangePicker> render the wrapper + <span class=form-label>{label}</span>; default label is now 'Date' / 'Date range' (was 'Select date' / 'Select date range') and default placeholder is empty (the label conveys the field).",
+          "action": "re-pull scylladb-ds.css; if you set label/placeholder on the pickers, note label is the floating field name now; hand-written trigger markup needs the .form-field wrapper + <span class=form-label> and the icon moved after the value."
+        }
+      ]
+    },
+    {
+      "version": "0.5.13",
+      "date": "2026-07-15",
+      "summary": "Internal: extracted a shared field-surface SCSS mixin so the filled-field look isn't re-declared in two places. No visual or class change.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "inputs",
+          "note": "New scss/_mixins.scss with @mixin field-surface (the filled inset-shadow control look) + @mixin field-focus-ring. .form-input and .drp-trigger (the date picker's field-shaped button) now @include them instead of each re-declaring background/border/radius/inset-shadow/focus-ring. Compiled CSS for both is byte-equivalent (declarations reordered only). SCSS-source consumers get a new _mixins.scss partial in dist-ds/scss/.",
+          "action": "re-pull scylladb-ds.css (no visual change); if you compile the DS SCSS from source, pull the new dist-ds/scss/_mixins.scss too."
+        }
+      ]
+    },
+    {
+      "version": "0.5.12",
+      "date": "2026-07-15",
+      "summary": "Date picker cleanup: the presets rail reuses the canonical .dropdown-item instead of a near-identical bespoke .drp-preset.",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "date-picker",
+          "note": "Removed .drp-preset — it duplicated .dropdown-item (the DS menu-row button). Preset buttons in the range picker's .drp-presets rail now use .dropdown-item; the rail adds only a rounded hit area + no-wrap labels (.drp-presets .dropdown-item). No visual change.",
+          "action": "re-pull scylladb-ds.css; if you hand-wrote the presets rail, swap .drp-preset → .dropdown-item."
+        }
+      ]
+    },
+    {
+      "version": "0.5.11",
+      "date": "2026-07-15",
+      "summary": "Filter bar no longer reinvents a labelled field: it drops the bespoke .filter-group / .filter-label (which just duplicated .form-field / .form-label-static) and now lays out plain DS .form-field controls.",
+      "changes": [
+        {
+          "type": "removed",
+          "area": "page-header",
+          "note": "Removed .filter-group, .filter-label and .filter-group--grow — .filter-group was a re-implementation of .form-field and .filter-label was byte-identical to .form-label-static. .filter-bar's children are now plain .form-field elements (floating label, or --compact for a static label above). The bar scopes .form-field to width:auto/min-width:160px and owns only the row (wrap + bottom-align + gap). Stretch one field with .filter-bar__grow (replaces .filter-group--grow); .filter-bar__clear unchanged.",
+          "action": "re-pull scylladb-ds.css; in filter bars replace <div class=\"filter-group\"><label class=\"filter-label\">…</label><control></div> with a plain .form-field (Input/Select with their label), and .filter-group--grow → .filter-bar__grow."
+        }
+      ]
+    },
+    {
+      "version": "0.5.10",
+      "date": "2026-07-15",
+      "summary": "Page Header: a sticky header no longer carries a background by default — it stays transparent until it actually pins under the topbar, then fades in an opaque surface (the .actions-bar--stuck pattern).",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "page-header",
+          "note": ".page-header--sticky is now transparent by default (was an always-on --bg-page). It transitions in --bg-page + a --border-color bottom hairline + --shadow-2 only once .page-header--stuck is added. A 0-height .page-header-sentinel placed just before the header + an IntersectionObserver (rootMargin -topbar-h) toggles --stuck when it pins — mirrors .actions-bar--stuck. The React <PageHeader sticky> wires this automatically; raw-markup consumers use the reference JS (get-component page-header → Behavior JS).",
+          "action": "re-pull scylladb-ds.css; for raw markup add a <div class=\"page-header-sentinel\"> before a sticky header and the stuck observer (reference JS in get-component page-header)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.9",
+      "date": "2026-07-15",
+      "summary": "Date Picker polish: unify the selected-day treatment across both pickers (a single selected day now renders as a filled accent circle matching the range endpoints), and use small (btn--sm) buttons in the popover footer.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": ".drp .rdp-selected:not(.rdp-range_middle) .rdp-day_button now gets a filled --rdp-accent-color background + --text-on-primary text, so DatePicker's selected day matches DateRangePicker's range endpoints (the range middle keeps its secondary tint bar). Range endpoint text (--rdp-range_start/end-color) is retokenized to --text-on-primary.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "The .drp-actions footer buttons (Cancel/Apply, Clear/Today) are now btn--sm to suit the compact popover.",
+          "action": "re-fetch the DatePicker/DateRangePicker markup (get-component date-picker) if you hand-wrote the footer."
+        }
+      ]
+    },
+    {
+      "version": "0.5.8",
+      "date": "2026-07-15",
+      "summary": "Added a single-date DatePicker alongside the range one. The two now share a base popover (.dropdown.drp) + calendar theming; .date-range-picker and .date-picker are the variant layout markers. The Components page is renamed 'Date Picker' and documents both.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "date-picker",
+          "note": "New single-date React DatePicker (component-markup 'date-picker', 2nd example): value/onChange (commits on day click), minDate/maxDate, numberOfMonths (default 1), and an optional footer (editable YYYY-MM-DD field + Today / Clear) toggled by showFooter. Trigger uses .drp-trigger--sm.",
+          "action": "adopt DatePicker where a single date is needed; get-component date-picker for markup + reference JS."
+        },
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "The react-day-picker theming + popover base were refactored onto a shared .drp class so both pickers reuse it; .date-range-picker / .date-picker are now variant markers layered on .dropdown.drp. Range popover markup is now `class=\"dropdown drp date-range-picker\"` (the theming is scoped under .drp). Added .drp-trigger--sm (narrower trigger for single dates).",
+          "action": "re-pull scylladb-ds.css; if you hand-wrote the range popover markup, add the `drp` class alongside `date-range-picker`."
+        }
+      ]
+    },
+    {
+      "version": "0.5.7",
+      "date": "2026-07-15",
+      "summary": "Date Range Picker: keep the two calendar months side by side in one row.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "The two months no longer wrap to a second row: .rdp-months is forced to flex-wrap:nowrap, the popover max-width raised to min(96vw, 860px), and .drp-cal gets overflow-x:auto as a narrow-screen fallback.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.6",
+      "date": "2026-07-15",
+      "summary": "Date Range Picker calendar polish: circular day buttons, secondary-tinted range fill, and padded grid cells.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "--rdp-day_button-border-radius → --radius-full (circular days); --rdp-range_middle-background-color (and accent-background) → --color-secondary-100 (range fill is now secondary-tinted, endpoints stay primary-600); grid th/td get --spacer-3xs padding for breathing room.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.5",
+      "date": "2026-07-15",
+      "summary": "Date Range Picker fixes: the popover now floats (position:absolute below the trigger) instead of taking layout space, and the calendar is denser (smaller day cells, month caption, gaps) so it isn't oversized.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "date-picker",
+          "note": ".date-range-picker is now position:absolute (top:100% of the .drp-anchor, z-index --z-dropdown) so it overlays the page instead of pushing content down and inflating the layout. Added .date-range-picker--end (right-anchored) for triggers near the viewport edge.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "date-picker",
+          "note": "Denser calendar: --rdp-day cells 2rem / buttons 1.75rem (was 2.25/2rem), months-gap --spacer-sm, nav 1.75rem, base font --type-body-small, month caption --type-body/600 (was --type-h5). Popover max-width 640px.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.4",
+      "date": "2026-07-15",
+      "summary": "New Date Range Picker (Components), ported from ScyllaDB Cloud's usage/billing selector and generalized: trigger field → popover with a presets rail, a two-month range calendar, and a from/to footer with Apply/Cancel. Built on react-day-picker (v10) as a peer dependency (same model as chart.js for Charts) — the DS ships the THEMING (the library's --rdp-* variables + .rdp-* classes mapped onto DS tokens) and the .drp-* chrome; the calendar + range logic come from the library.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "date-picker",
+          "note": "New _date-picker.scss module. Themes react-day-picker (v10): scoped under .date-range-picker, remaps --rdp-accent-color→--color-primary-600, --rdp-range_middle-background-color→--color-primary-100, day radius→--radius-sm, month caption→--type-h5, nav/chevron/weekday→semantic tokens (two-class specificity so it wins over the library's own .rdp-root defaults regardless of load order). Plus chrome classes: .drp-trigger (filled field button), .drp-anchor, .dropdown.date-range-picker (row popover), .drp-presets/.drp-preset (quick-range rail), .drp-body/.drp-cal, .drp-footer (.drp-dates from–to .form-input pair + .drp-sep, .drp-actions, .drp-error). Stacks the rail on top below 640px.",
+          "action": "npm i react-day-picker date-fns (peer deps); import 'react-day-picker/style.css' BEFORE scylladb-ds.css; re-pull scylladb-ds.css; get-component date-picker for the chrome + reference JS."
+        },
+        {
+          "type": "added",
+          "area": "components",
+          "note": "New React DateRangePicker (Agora + component-markup 'date-picker'): value/onChange (commit on Apply), configurable presets (default Last 7/30/90 days · This/Last month · Last year), minDate/maxDate (default today), numberOfMonths (default 2). Editable YYYY-MM-DD footer inputs mirror the calendar with validation (from<=to, within bounds); outside-click / Esc dismiss. Generalized from siren-frontend's UsageDateRangeSelect/CustomRangePicker — the Cloud domain specifics (fixed July-2023 floor, backup-cutoff dot, MUI/JSS) were dropped; reintroduce the floor via minDate. Placed under Components → Date Range Picker.",
+          "action": "adopt in JS consumers; the React component is the reference behavior (get-component date-picker)."
+        }
+      ]
+    },
+    {
+      "version": "0.5.3",
+      "date": "2026-07-15",
+      "summary": "New Page Header: the universal in-content bar under the topbar (page / view / tab level). One .page-header contract with slots — eyebrow / title / subtitle / meta (count tag + active-filter chips) / actions — plus a .page-header--sticky variant. Ships two companion bars: the .actions-bar single-row toolbar gains a .actions-bar__spacer for a left·spacer·right split, and a new .filter-bar (.filter-group + .filter-label). Composes existing DS blocks (adds no new buttons); consolidates the ~11 bespoke Iliad dashboard-header / {module}__header / dashboard-filters / *-toolbar shapes.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "page-header",
+          "note": "New _page-header.scss module. .page-header is a flex row (title cluster left · actions right, wraps, stacks below 640px). Slots: .page-header__titles (with .page-header__eyebrow overline, .page-header__title h2-sized margin-reset heading, .page-header__subtitle muted, and an inline .page-header__meta row for a count .tag + active-filter chips) and .page-header__actions (margin-left:auto so it hugs the right even with no title — the many actions-only views). Modifiers: .page-header--sticky (position:sticky under --topbar-h on --bg-page, replaces per-view .sticky-top-bar) and .page-header--bordered (bottom hairline). Content level only — not the global .topnav, not the card-level .card-header.",
+          "action": "re-pull scylladb-ds.css; get-component page-header for the markup. In Iliad, map .dashboard-header/.page-header → .page-header, .header-actions → .page-header__actions, .sticky-top-bar → .page-header--sticky."
+        },
+        {
+          "type": "added",
+          "area": "page-header",
+          "note": "New .filter-bar in _page-header.scss: a flex-wrap, bottom-aligned row of labelled filter controls. .filter-group stacks a .filter-label (small-label type) over a .form-input; .filter-group--grow stretches one (e.g. search) to fill; .filter-bar__clear trails a 'Clear all'. Consolidates Iliad's .dashboard-filters / .communication-filters grids.",
+          "action": "re-pull scylladb-ds.css; replace bespoke filter grids with .filter-bar."
+        },
+        {
+          "type": "added",
+          "area": "layout",
+          "note": ".actions-bar (the single-row toolbar in _layout.scss) gains .actions-bar__spacer (flex:1 1 auto) for the 'left group · spacer · right group' split (Save/Reset … Export/Export). Existing right-aligned behavior unchanged.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.2",
+      "date": "2026-07-14",
+      "summary": "New Charts section: token-themed Chart.js presets (stacked/grouped bar, stepped & smooth area, line, doughnut, scatter) mirroring the Cloud billing dashboard. Ships the .chart-grid / .chart-container layout CSS + a CSS segmented bar; the series palette + chrome are themed in JS via the dsChart() preset helper. Also: new icon-crisis-alert glyph.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "icons",
+          "note": "New UI icon-font glyph: icon-crisis-alert (added from Iliad; Material-grid SVG flattened to the DS 200×200 convention).",
+          "action": "re-pull scylladb-ds.css + fonts; run list-icons to see it."
+        },
+        {
+          "type": "added",
+          "area": "charts",
+          "note": "New _charts.scss module: .chart-grid (responsive 2-up, + .chart-grid--3), .chart-container (+ .chart-container--tall), .chart-nodata empty state. Plus a CSS/DOM SEGMENTED BAR (.chart-bar / .chart-bar-row / .chart-bar-label / .chart-bar__segment + .chart-bar--sm/--lg), a .chart-legend, and shared .chart-c--s1…8 / .chart-c--success/-warning/-error/-info color modifiers — a no-canvas stacked bar that survives html2canvas/slide export (ported from Iliad's customer-status export area + the billing breakdown bar). Segments carry CSS textures (repeating-linear/radial gradients) matching the canvas TEXTURE_KINDS order, so a series reads with the same pattern across canvas + CSS bars (legend dots stay solid). Layout/CSS only — canvas charts are themed in JS.",
+          "action": "re-pull scylladb-ds.css; get-component charts for the markup."
+        },
+        {
+          "type": "added",
+          "area": "themes",
+          "note": "New 'Charts' semantic token group in scylladb-themes.json / _semantic.scss: --chart-1…--chart-8 (categorical series palette) + --chart-status-success/-warning/-error/-info (stoplight fills). Editable in the Theme Editor. dsChart() now reads these instead of hardcoded --color-* primitives, so chart colors are themeable.",
+          "action": "re-pull scylladb-ds.css + get-theme-tokens; recolor charts by editing the --chart-* tokens."
+        },
+        {
+          "type": "added",
+          "area": "charts",
+          "note": "dsChart() preset helper (chart engine = Chart.js) maps DS tokens onto Chart.js config: a fixed categorical series palette (--color-primary/secondary/warning/success/info/error steps, assigned by index, never cycled) OR the reserved status palette (palette:'status' → --status-success/-warning/-error/-info) + chrome (grid/axis/tick) from semantic tokens, resolved in the canvas's surface + theme context and re-themed on a data-theme switch. Tooltip mirrors the DS .tooltip pill (gray-900 bg, gray-700 hairline, white ink, radius-sm) and is pinned above the point with a downward caret. Kinds: bar, stackedBar, line, steppedArea, smoothArea, scatter, doughnut. Value formats: number/currency/compact/percent/bytes. Textures ON by default across ALL kinds (8 distinct patterns — hatch/dot/grid/cross… assigned per series index in parallel to the color palette; scatter gets distinct point shapes, unfilled lines distinct dashes) so identity never rests on color alone — colorblind + print + grayscale legible; opt out with textured:false. Per-series dashed+colorIndex for forecast overlays and reference (flat dashed neutral threshold line) — the texture/reference/monotone ideas distilled from the workload calculator. Aligns with Iliad's useChartTokens composable; excludes dual-axis by design.",
+          "action": "adopt in JS-charting consumers (Cloud billing dashboard, Iliad, workload calculator): replace raw-hex Chart.js configs with dsChart(kind, { labels, series, tokens }). Requires chart.js as a peer."
+        }
+      ]
+    },
+    {
+      "version": "0.5.1",
+      "date": "2026-07-14",
+      "summary": "Fixes/polish: nested sidebar subsections collapsed to zero; DataTable header (.col-select) restyled to match inputs and no longer inherits the th uppercase; TOC indent tweak.",
+      "changes": [
+        {
+          "type": "fixed",
+          "area": "sidebar",
+          "note": ".sb-children now sets flex-shrink:0 — an expanded splitNav subsection in the flyout panel no longer collapses to zero height (its children were invisible).",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "added",
+          "area": "sidebar",
+          "note": "Long flyout menus fade items out with a gradient transparency mask (.sb-flyout-scroll) as they scroll under the header — engaged only while scrolled, works over the frosted/atmo background (no solid-colour cover). The header (.sb-flyout-head) is now a static sibling above the scroll area.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "data-table",
+          "note": ".col-select header control restyled to match the filled DS inputs (inset shadow + focus ring, no border).",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "fixed",
+          "area": "data-table",
+          "note": ".col-select-value no longer inherits the table-header uppercase/letter-spacing — base th label typography is scoped to :not(.table-header-cell) instead of overriding per element.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "data-table",
+          "note": "The header sort control keeps the icon-sort glyph and flips it by direction (asc flipped, matching the footer A→Z / Z→A) instead of swapping to chevron arrows.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "toc",
+          "note": ".toc-link--sub indent is now --spacer-base.",
+          "action": "re-pull scylladb-ds.css."
+        }
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-07-14",
+      "summary": "TOC is now a data-driven drop-in: <Toc items> renders + wires scrollspy, re-scan/refresh, auto-hide, deeper nesting, container-level scroll offset.",
+      "changes": [
+        {
+          "type": "changed",
+          "area": "toc",
+          "note": "React <Toc> is data-driven — items are {id, title, level} (was {id, label, level}), it renders the .toc-list AND wires the scrollspy, hides (returns null) when items is empty, accepts a containerRef to scope a SPA section, and exposes a refresh() handle to re-scan when targets change.",
+          "action": "if you used <Toc>, rename item.label → item.title."
+        },
+        {
+          "type": "added",
+          "area": "toc",
+          "note": ".toc-content wrapper sets the sticky-topbar scroll offset on every id'd heading inside (alternative to per-heading .toc-target); .toc-link--sub2 + data-depth generalize indentation past one sublevel.",
+          "action": "re-pull scylladb-ds.css; put .toc-content on your content container instead of .toc-target per heading."
+        }
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-07-14",
+      "summary": "New DataTable (sortable + per-column filter menus, ported from Iliad); Lists & Tables split into Lists + a Tables subsection.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "components",
+          "note": "DataTable — sortable table with per-column filter dropdowns (facet values, search, select-all, instant-select, blanks, conditions incl. numeric/date, locked columns). Ships .data-table / .col-select* / .csd-* classes; get-component data-table has the markup, React <DataTable> has the logic.",
+          "action": "re-pull scylladb-ds.css; use <DataTable> (or fetch get-component data-table for the class contract)."
+        },
+        {
+          "type": "changed",
+          "area": "navigation",
+          "note": "The 'Lists & Tables' page was split: 'Lists' (styled lists only) + a new 'Tables' subsection (responsive tables + the Column Filter Menu / DataTable).",
+          "action": "update deep links: the tables content moved from #lists to #tables / #column-filter."
+        }
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-07-14",
+      "summary": "New \"On this page\" table-of-contents component (sticky right-rail nav with scrollspy).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "navigation",
+          "note": "TOC component (.toc / .toc-title / .toc-list / .toc-item / .toc-link + .is-active / .toc-link--sub, and .toc-target for heading scroll-offset): a sticky right-rail 'On this page' nav that highlights the section in view. get-component toc has the markup + IntersectionObserver scrollspy behavior JS.",
+          "action": "re-pull scylladb-ds.css; fetch get-component toc for the markup + scrollspy JS."
+        }
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-07-14",
+      "summary": "MCP now serves canonical markup + reference behavior JS and a changelog; sidebar resize is tokenized; theme-switcher placement documented; nav labels wrap.",
+      "changes": [
+        {
+          "type": "added",
+          "area": "mcp",
+          "note": "get-component returns canonical HTML for 8 previously-uncatalogued modules (modal, tree, slider, code, search, sidebar, topnav, footer) plus a 'layout' app-shell/topbar entry.",
+          "action": "re-fetch get-component for the components you use; stop hand-rolling markup."
+        },
+        {
+          "type": "added",
+          "area": "mcp",
+          "note": "Interactive components carry reference behavior JS (sidebar resize/flyout, modal esc+scroll-lock, dropdown, tabs, theme switcher) via get-component; ⚙ marks them in list-components.",
+          "action": "adapt the reference JS to your framework instead of reinventing it."
+        },
+        {
+          "type": "added",
+          "area": "mcp",
+          "note": "This changelog: get-changelog { since } + ds://changelog.",
+          "action": "record the bundle version you synced; re-check get-changelog { since } periodically."
+        },
+        {
+          "type": "added",
+          "area": "tokens",
+          "note": "--sidebar-width-min / --sidebar-width-max / --sidebar-width-collapsed for the .app-side-resizer drag handle.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "sidebar",
+          "note": "Nav labels (.sb-item-label) now wrap to show full titles instead of truncating with an ellipsis; bottom-pin trailing items with {type:'spacer'} / .sb-spacer.",
+          "action": "re-pull scylladb-ds.css."
+        },
+        {
+          "type": "changed",
+          "area": "theme-switcher",
+          "note": "Canonical theme switcher is the topbar button (cycles data-theme light/dark/scylla); the legacy sidebar .theme-switcher is Iliad-only.",
+          "action": "move theme switching to the topbar; keep the account/user menu under the topbar avatar."
+        }
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-07-01",
+      "summary": "Initial shareable bundle (tokens, elements, components, utilities, icon font).",
+      "changes": [
+        {
+          "type": "added",
+          "area": "bundle",
+          "note": "First dist-ds/ release: drop-in scylladb-ds.css + fonts + assets + scss + tokens + rules."
+        }
+      ]
+    }
+  ]
+}

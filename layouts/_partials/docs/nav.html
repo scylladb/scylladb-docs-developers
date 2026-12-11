@@ -1,0 +1,7 @@
+{{- /* Left rail: the tree in data/nav.yaml, on the DS static sidebar skin.
+       Branches on the path to the current page start open; the rest start
+       closed and open with their toggle (assets/js/docs.js). */ -}}
+<nav class="docs-nav" aria-label="Developer guides">
+  <a class="sb-item docs-nav__home{{ if .IsHome }} sb-active{{ end }}" href="/"><span class="icon-home" aria-hidden="true"></span><span>Developers home</span></a>
+  {{ partial "docs/nav-items.html" (dict "items" hugo.Data.nav "page" . "depth" 0) }}
+</nav>

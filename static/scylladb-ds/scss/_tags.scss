@@ -1,0 +1,45 @@
+// ══════════════════════════════════════════════════════════
+// TAGS — content classification labels (topics, versions)
+// ──────────────────────────────────────────────────────────
+// The label family taxonomy (see the Badges, Tags & Chips page):
+//   .tag    classifies CONTENT — neutral mono pill; a static <span> or a
+//           plain <a> link (topic pages). Never a control.
+//   .badge  tiny status/kind/count metadata — see _badges.scss.
+//   .chip   the INTERACTIVE one — filters, selections, input tokens.
+//           Filter rows that used button.tag/.tag--active are chips now:
+//           button.chip.chip--clickable + aria-pressed. See _chips.scss.
+//
+// Mirrors the site's .scylla-tt-tags pill look, on DS tokens.
+// ══════════════════════════════════════════════════════════
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-2xs);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  letter-spacing: 0.04em;
+  padding: var(--spacer-3xs) var(--spacer-xs);
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-alt);
+  border: var(--border-w) solid var(--border-color);
+  color: var(--text-muted);
+  transition: background var(--motion-duration-fast), color var(--motion-duration-fast), border-color var(--motion-duration-fast);
+}
+
+// A tag may be a plain link (topic / version page) — same pill, link affordance
+// on hover only. Anything more interactive (toggling, selecting, dismissing)
+// is a .chip, not a tag.
+a.tag {
+  text-decoration: none;
+  cursor: pointer;
+}
+a.tag:hover {
+  color: var(--text-color);
+  border-color: var(--border-strong);
+}

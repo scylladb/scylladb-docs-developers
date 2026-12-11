@@ -1,0 +1,47 @@
+{{- /* Docs page: three columns on the DS .learn-shell scaffold, the same
+       shell university uses for a lesson (left rail | article | TOC rail).
+       The rail is data/nav.yaml; the TOC is built in the browser from the
+       article's h2s (assets/js/docs.js) and hidden when there are fewer than
+       two, or when the page sets `toc: false` (embeds that want the width). */ -}}
+{{- $toc := ne .Params.toc false -}}
+<main id="content" class="uni-unit-shell learn-shell scale-marketing docs-shell{{ if not $toc }} docs-shell--wide{{ end }}">
+  <div class="app-side-resizer uni-rail-resizer" data-rail-resizer aria-hidden="true"></div>
+  <aside class="sidebar sidebar--static uni-rail uni-rail--left learn-rail docs-rail" aria-label="Developer guides">
+    {{ partial "docs/nav.html" . }}
+  </aside>
+
+  <article class="uni-unit-main learn-content section mb-0 p-md docs-article">
+    <details class="docs-mobile-nav">
+      <summary class="btn btn--outlined btn--sm"><span class="icon-menu" aria-hidden="true"></span> Browse the guides</summary>
+      {{ partial "docs/nav.html" . }}
+    </details>
+    {{ partial "docs/breadcrumbs.html" . }}
+
+    <header class="hero hero--sm docs-hero">
+      <div class="hero__inner">
+        <h1 class="hero__title">{{ .Title }}</h1>
+        {{ with .Params.lead }}<p class="hero__lead">{{ . }}</p>{{ end }}
+      </div>
+    </header>
+
+    <div class="uni-unit-content toc-content docs-content">
+      {{ .Content }}
+    </div>
+
+    {{ partial "docs/pager.html" . }}
+
+    <p class="type-small text-muted mt-sm mb-0 docs-meta">
+      {{ with .GitInfo }}Last updated {{ .AuthorDate.Format "2 Jan 2006" }} · {{ end }}
+      {{ with .File }}<a href="{{ site.Params.repoEditURL }}{{ .Path }}">Edit this page on GitHub</a>{{ end }}
+    </p>
+  </article>
+
+  {{ if $toc }}
+    <aside class="learn-toc p-base" aria-label="Page sidebar">
+      <nav class="toc" aria-label="On this page" data-page-toc hidden>
+        <div class="toc-title">On this page</div>
+        <ul class="toc-list"></ul>
+      </nav>
+    </aside>
+  {{ end }}
+</main>

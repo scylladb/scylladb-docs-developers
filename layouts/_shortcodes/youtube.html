@@ -1,0 +1,9 @@
+{{- /* YouTube embed (privacy-enhanced domain, lazy). No inline script: this
+       shortcode is used inside {{< tab >}}, whose body goes through Markdown,
+       which would mangle one.
+       Usage: {{< youtube "VIDEO_ID" >}} or {{< youtube id="VIDEO_ID" title="…" start="30" >}} */ -}}
+{{- $id := .Get "id" | default (.Get 0) -}}
+{{- if not $id -}}{{- errorf "youtube shortcode: missing video id in %s" .Position -}}{{- end -}}
+{{- $src := printf "https://www.youtube-nocookie.com/embed/%s?rel=0" $id -}}
+{{- with .Get "start" }}{{ $src = printf "%s&start=%v" $src . }}{{ end -}}
+<div class="section section--outline p-0 overflow-hidden docs-embed docs-embed--16x9"><iframe src="{{ $src }}" title="{{ .Get "title" | default "YouTube video" }}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>

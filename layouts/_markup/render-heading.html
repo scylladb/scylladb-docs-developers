@@ -1,0 +1,2 @@
+{{- /* Headings get a hover anchor so a section can be linked to. */ -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>{{ .Text }}{{ if ge .Level 2 }} <a class="docs-anchor" href="#{{ .Anchor }}" aria-label="Link to this section">#</a>{{ end }}</h{{ .Level }}>

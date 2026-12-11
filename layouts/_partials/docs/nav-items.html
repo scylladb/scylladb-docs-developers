@@ -1,0 +1,26 @@
+{{- /* One level of the nav tree. Ctx: items, page (current), depth. */ -}}
+{{- $cur := .page.RelPermalink -}}
+{{- $depth := .depth -}}
+<ul class="docs-nav__list docs-nav__list--d{{ $depth }}">
+  {{- range .items -}}
+    {{- $p := site.GetPage .page -}}
+    {{- if not $p }}{{ errorf "data/nav.yaml: no page at %q" .page }}{{ end -}}
+    {{- $title := .title | default $p.LinkTitle -}}
+    {{- $active := eq $p.RelPermalink $cur -}}
+    {{- $open := or $active (hasPrefix $cur $p.RelPermalink) -}}
+    <li class="docs-nav__item">
+      {{- if .children -}}
+        {{- $id := printf "nav-%s" (urlize $p.RelPermalink) -}}
+        <div class="docs-nav__row">
+          <a class="sb-item{{ if $active }} sb-active{{ else if $open }} sb-has-active{{ end }}" href="{{ $p.RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ $title }}</a>
+          <button type="button" class="sb-toggle icon-chevron-right{{ if $open }} sb-toggle-open{{ end }}" aria-expanded="{{ if $open }}true{{ else }}false{{ end }}" aria-controls="{{ $id }}" aria-label="Show {{ $title }} pages" data-nav-toggle></button>
+        </div>
+        <div class="sb-children{{ if $open }} sb-children-open{{ end }}" id="{{ $id }}"{{ if not $open }} hidden{{ end }}>
+          {{ partial "docs/nav-items.html" (dict "items" .children "page" $.page "depth" (add $depth 1)) }}
+        </div>
+      {{- else -}}
+        <a class="sb-item{{ if $active }} sb-active{{ end }}" href="{{ $p.RelPermalink }}"{{ if $active }} aria-current="page"{{ end }}>{{ $title }}</a>
+      {{- end -}}
+    </li>
+  {{- end -}}
+</ul>

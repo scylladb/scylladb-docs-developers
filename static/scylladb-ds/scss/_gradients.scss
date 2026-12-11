@@ -1,0 +1,25 @@
+// ══════════════════════════════════════════════════════════
+// GRADIENTS — brand gradients (Scylla UI Variables, Figma 8:139)
+// Auto-generated from scylladb-covers.json (family: brand)
+// Run: node generate-covers.js
+//
+// Built from DS color tokens (no hardcoded hex) — each stop maps to the
+// nearest defined --color-* so gradients follow the palette/theme.
+// Exposes --gradient-<name> tokens + .gradient-<name> utility classes.
+// ══════════════════════════════════════════════════════════
+
+:root {
+  --gradient-amber: linear-gradient(160deg, var(--color-warning-300), var(--color-error-400));
+  --gradient-ember: linear-gradient(160deg, var(--color-warning-300), var(--color-magenta-500));
+  --gradient-sky: linear-gradient(160deg, var(--color-primary-400), var(--color-info-500));
+  --gradient-navy: linear-gradient(160deg, var(--color-info-500), var(--color-info-800));
+  --gradient-purple: linear-gradient(160deg, var(--color-purple-600), var(--color-info-500));
+  --gradient-violet: linear-gradient(160deg, var(--color-magenta-500), var(--color-purple-600));
+}
+
+.gradient-amber { background: var(--gradient-amber); }
+.gradient-ember { background: var(--gradient-ember); }
+.gradient-sky { background: var(--gradient-sky); }
+.gradient-navy { background: var(--gradient-navy); }
+.gradient-purple { background: var(--gradient-purple); }
+.gradient-violet { background: var(--gradient-violet); }

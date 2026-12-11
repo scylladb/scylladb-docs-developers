@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- /* / — the developers front door, in university's landing frame (the www
+       home frame: one ruled column, hairlines between sections). Hero and
+       the "Start here" cards come from content/_index.md front matter; the
+       install + drivers block is that page's Markdown body. */ -}}
+<main id="content" class="uni-landing-page uni-frame scale-marketing dev-home">
+
+  <section class="hero hero--center uni-frame-hero uni-landing-hero">
+    <div class="hero__inner">
+      <h1 class="hero__title uni-hero-title">ScyllaDB <span class="uni-hero-title__accent">Developers</span></h1>
+      <p class="hero__lead">{{ .Params.hero.title }}</p>
+      <p class="type-body text-muted uni-hero-desc">{{ .Params.hero.lead }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/getting-started/">Get started</a>
+        <a class="btn btn--outlined" href="/simulations/">Explore the simulations</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <header class="uni-head">
+      <h2>Start here. <span class="uni-head__muted">Guides for teams switching databases, interactive simulations of ScyllaDB internals, and hands-on labs you run in the browser.</span></h2>
+    </header>
+    <div class="dev-paths">
+      {{ range .Params.paths }}
+      <a class="card card--hoverable dev-path-card" href="{{ .link }}">
+        <div class="card-section card-section--fill">
+          <span class="dev-path-card__icon icon-{{ .icon }}" aria-hidden="true"></span>
+          <h3 class="docs-card__title m-0">{{ .title }}</h3>
+          <p class="type-body text-muted mb-0 mt-2xs">{{ .desc }}</p>
+          <div class="hstack justify-end mt-sm">
+            <span class="btn btn--icon btn--xs" aria-hidden="true"><span class="{{ if hasPrefix .link "http" }}icon-external-link{{ else }}icon-arrow-right{{ end }}"></span></span>
+          </div>
+        </div>
+      </a>
+      {{ end }}
+    </div>
+  </section>
+
+  <section>
+    <header class="uni-head">
+      <h2>Install and connect. <span class="uni-head__muted">Run a node in a minute, then add the driver for your language.</span></h2>
+      <a class="btn btn--outlined" href="https://docs.scylladb.com/manual/stable/getting-started/">Full docs</a>
+    </header>
+    <div class="docs-content dev-install-body">
+      {{ .Content }}
+    </div>
+  </section>
+
+</main>
+{{ end }}

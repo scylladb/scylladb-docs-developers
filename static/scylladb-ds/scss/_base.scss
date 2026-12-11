@@ -1,0 +1,323 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+strong { color: var(--text-emphasis); }
+
+// ── Heading ramp ──
+// Element defaults for the full h1–h6 ladder, straight from the type tokens
+// (so .scale-marketing remaps them automatically). Heading level is document
+// structure — one h1 per page/view, no skipped levels; when a different size
+// is needed, keep the correct level and add a .type-* class.
+h1 {
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line-height);
+  font-weight: var(--type-h1-weight);
+  font-variation-settings: var(--type-h1-fvs);
+  margin: 0 0 var(--spacer-2xs);
+  color: var(--text-emphasis);
+}
+
+h2 {
+  font-size: var(--type-h2-size);
+  line-height: var(--type-h2-line-height);
+  font-weight: var(--type-h2-weight);
+  font-variation-settings: var(--type-h2-fvs);
+  margin: var(--spacer-base) 0 var(--spacer-xs);
+  color: var(--text-emphasis);
+}
+
+h3 {
+  font-size: var(--type-h3-size);
+  line-height: var(--type-h3-line-height);
+  font-weight: var(--type-h3-weight);
+  font-variation-settings: var(--type-h3-fvs);
+  margin: var(--spacer-base) 0 var(--spacer-xs);
+  color: var(--text-color);
+}
+
+h4 {
+  font-size: var(--type-h4-size);
+  line-height: var(--type-h4-line-height);
+  font-weight: var(--type-h4-weight);
+  font-variation-settings: var(--type-h4-fvs);
+  margin: var(--spacer-sm) 0 var(--spacer-2xs);
+  color: var(--text-color);
+}
+
+h5 {
+  font-size: var(--type-h5-size);
+  line-height: var(--type-h5-line-height);
+  font-weight: var(--type-h5-weight);
+  font-variation-settings: var(--type-h5-fvs);
+  margin: var(--spacer-xs) 0 var(--spacer-3xs);
+  color: var(--text-color);
+}
+
+h6 {
+  font-size: var(--type-h6-size);
+  line-height: var(--type-h6-line-height);
+  font-weight: var(--type-h6-weight);
+  font-variation-settings: var(--type-h6-fvs);
+  margin: var(--spacer-xs) 0 var(--spacer-3xs);
+  color: var(--text-muted);
+}
+
+p {
+  color: var(--text-color);
+  margin: 0 0 var(--spacer-sm);
+}
+
+a {
+  color: var(--text-link);
+  transition: color var(--motion-duration-fast) ease;
+
+  &:hover { color: var(--text-link-hover); }
+}
+
+code {
+  background: var(--bg-code);
+  color: var(--text-code);
+  padding: 2px var(--spacer-3xs);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-line-height);
+  // When inline code wraps across lines, give each line fragment its own
+  // padding / background / rounded corners instead of one ugly split box.
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+// Inside a <pre> (e.g. .code-block, Chroma output) the block owns the chrome —
+// strip the inline-code box so the code doesn't get a second bg/padding layer.
+pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+// Content lists: token indent instead of the UA's ~40px — the marker hangs
+// inside the --spacer-sm padding, so list TEXT starts at spacer-sm and lines
+// up with an .ml-sm heading above. Components with their own list resets
+// (nav, .tl, .toc, dropdowns…) are unaffected.
+ul, ol {
+  padding-left: var(--spacer-sm);
+
+  // Content rhythm: breathing room between items (last one flush). Chrome
+  // components that space items with flex gap reset this (li { margin: 0 }).
+  li {
+    margin-bottom: var(--spacer-xs);
+
+    &:last-child { margin-bottom: 0; }
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--spacer-base);
+  font-size: var(--type-body-size);
+}
+
+th, td {
+  text-align: left;
+  padding: var(--spacer-xs);
+  border-bottom: var(--border-w) solid var(--border-color);
+}
+
+th {
+  color: var(--text-muted);
+  background: var(--bg-muted);
+}
+
+// Header-label typography (small-label: uppercase + tracking) applies to plain
+// header cells only. A header that hosts a custom control opts out with
+// .table-header-cell (e.g. DataTable's .col-select), so the uppercase / letter-
+// spacing don't cascade into the control's own text — no per-child reset needed.
+th:where(:not(.table-header-cell)) {
+  font-size: var(--type-small-label-size);
+  font-weight: var(--type-small-label-weight);
+  font-variation-settings: var(--type-small-label-fvs);
+  text-transform: var(--type-small-label-text-transform);
+  letter-spacing: var(--type-small-label-letter-spacing);
+}
+
+td {
+  color: var(--text-color);
+}
+
+// ── Table variants ──
+
+.table-striped tbody tr:nth-child(even) {
+  background: var(--bg-surface-alt);
+}
+
+.table-hover tbody tr {
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  &:hover { background: var(--bg-muted); }
+}
+
+// Full grid: vertical rules too (dense/spreadsheet-like data). Default tables
+// only draw row dividers; add .table-grid when column separation aids reading.
+.table-grid {
+  th, td {
+    border: var(--border-w) solid var(--border-color);
+  }
+}
+
+// Standalone-table wrapper: a surface (token reset in _section.scss) for
+// tables sitting directly on the page. Inside a card/section the bare
+// <table> joins the parent surface instead — don't stack the frames.
+.table-surface {
+  background: var(--bg-surface);
+  color: var(--text-color);
+  border: var(--border-w) solid var(--border-color);
+  border-radius: var(--radius-md);
+  overflow: auto; // clips the corners; scrolls horizontally when too wide
+  margin-bottom: var(--spacer-base);
+
+  table { margin-bottom: 0; }
+  tr:last-child td { border-bottom: none; }
+}
+
+// Bare horizontal-scroll wrapper — makes a table responsive without adding a
+// surface frame, so it works both standalone and inside a card/section. The
+// table keeps width:100% (fits when it can) and overflows → scrolls only when
+// its content can't shrink further. The React <Table> applies this by default.
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: var(--spacer-base); // wrapper owns the table's bottom spacing
+
+  table { margin-bottom: 0; }
+}
+
+hr {
+  border: none;
+  border-top: var(--border-w) solid var(--border-color);
+  margin: var(--spacer-base) 0;
+}
+
+pre.code-block {
+  // .code-block (in _code.scss) is flex for the copy-button layout; a bare
+  // <pre> variant has no button — block flow so inline spans (.c) stay inline.
+  display: block;
+  white-space: pre-wrap;
+  background: var(--bg-code);
+  color: var(--text-code);
+  padding: var(--spacer-sm);
+  border-radius: var(--radius-md);
+  font-family: var(--font-mono);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-line-height);
+  overflow-x: auto;
+  margin-bottom: var(--spacer-base);
+
+  .c { color: color-mix(in oklch, var(--text-code) 55%, transparent); }
+  .p { color: var(--color-primary-300); }
+  .v { color: var(--color-warning-300); }
+}
+
+// ── Generic ──
+.info-box {
+  background: var(--color-info-50);
+  border: var(--border-w) solid var(--color-info-200);
+  border-radius: var(--radius-md);
+  padding: var(--spacer-sm);
+  font-size: var(--type-body-size);
+  color: var(--color-info-800);
+  margin-bottom: var(--spacer-base);
+  line-height: var(--type-body-line-height);
+
+  &.teal {
+    background: var(--color-primary-50);
+    border-color: var(--color-primary-200);
+    color: var(--color-primary-800);
+  }
+}
+
+.copied-toast {
+  position: fixed;
+  bottom: var(--spacer-base);
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: var(--color-gray-900);
+  color: var(--text-inverse);
+  padding: var(--spacer-2xs) var(--spacer-sm);
+  border-radius: var(--radius-md);
+  font-size: var(--type-body-size);
+  font-weight: 500;
+  opacity: 0;
+  transition: transform var(--motion-duration-base) ease, opacity var(--motion-duration-base) ease;
+  z-index: var(--z-toast);
+  pointer-events: none;
+
+  &.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+
+// ── Stacked app toasts (ToastProvider) ──
+
+.toast-stack {
+  position: fixed;
+  bottom: var(--spacer-base);
+  right: var(--spacer-base);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacer-2xs);
+  pointer-events: none;
+}
+
+.toast-item {
+  background: var(--color-gray-900);
+  border: var(--border-w) solid var(--color-gray-700);
+  border-radius: var(--radius-md);
+  padding: var(--spacer-xs) var(--spacer-sm);
+  font-size: var(--type-body-size);
+  font-weight: 500;
+  color: var(--color-white);
+  pointer-events: auto;
+  animation: toast-in var(--motion-duration-base) var(--motion-ease);
+
+  &.leaving {
+    animation: toast-out var(--motion-duration-base) var(--motion-ease) forwards;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(60%); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(40%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-item, .toast-item.leaving { animation: none; }
+}
+
+.toast, .pg-toast, .te-toast {
+  position: fixed;
+  bottom: var(--spacer-base);
+  right: var(--spacer-base);
+  background: var(--color-gray-900);
+  border: var(--border-w) solid var(--color-gray-700);
+  border-radius: var(--radius-md);
+  padding: var(--spacer-xs) var(--spacer-sm);
+  font-size: var(--type-body-size);
+  color: var(--text-inverse);
+  opacity: 0;
+  transform: translateY(var(--spacer-2xs));
+  transition: all var(--motion-duration-base);
+  z-index: var(--z-tooltip);
+  pointer-events: none;
+
+  &.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+}

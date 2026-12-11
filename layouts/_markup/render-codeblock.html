@@ -1,0 +1,22 @@
+{{- /* Fenced-code render hook: DS .code-block (framed, Chroma-aware) + the DS
+       language badge + .code-copy icon button (wired by assets/js/code-copy.js).
+
+       Most legacy course content uses bare ``` fences, so untagged blocks get
+       a first-line sniff: CQL statements → cql lexer, shell-ish commands →
+       bash lexer, anything else stays plain. The language badge follows the
+       resolved $lang (explicit or sniffed) — only truly plain blocks go bare. */ -}}
+{{- $lang := .Type -}}
+{{- $code := trim .Inner "\n" -}}
+{{- if not $lang -}}
+  {{- $first := trim (index (split $code "\n") 0) " " -}}
+  {{- if findRE `(?i)^(CREATE|ALTER|DROP|SELECT|INSERT|UPDATE|DELETE|TRUNCATE|USE|DESCRIBE|DESC|COPY|GRANT|REVOKE|BEGIN)\b` $first 1 -}}
+    {{- $lang = "cql" -}}
+  {{- else if or (findRE `^\$ ` $first 1) (findRE `^(sudo|docker|docker-compose|cqlsh|nodetool|scylla|apt|apt-get|yum|dnf|brew|curl|wget|git|pip|pip3|python|python3|cd|mkdir|cat|export|kubectl|helm|npm|node|java|mvn|cargo|go)\b` $first 1) -}}
+    {{- $lang = "bash" -}}
+  {{- end -}}
+{{- end -}}
+<div class="code-block">
+  {{- with $lang }}<span class="badge badge--purple code-lang">{{ . }}</span>{{ end }}
+  {{ highlight $code $lang "" }}
+  <button type="button" class="code-copy" data-copy-code aria-label="Copy code to clipboard"><span class="icon-copy" aria-hidden="true"></span></button>
+</div>

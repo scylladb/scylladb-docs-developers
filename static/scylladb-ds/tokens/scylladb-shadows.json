@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "name": "1",
+      "label": "Raised",
+      "use": "Cards, sections, subtle lift",
+      "layers": [
+        {
+          "x": 0,
+          "y": 1,
+          "blur": 2,
+          "spread": -1,
+          "opacity": 50
+        }
+      ]
+    },
+    {
+      "name": "2",
+      "label": "Dropdown",
+      "use": "Dropdowns, popovers, tooltips",
+      "layers": [
+        {
+          "x": 0,
+          "y": 2,
+          "blur": 12,
+          "spread": -4,
+          "opacity": 20
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "blur": 4,
+          "spread": -2,
+          "opacity": 35
+        }
+      ]
+    },
+    {
+      "name": "3",
+      "label": "Modal",
+      "use": "Modals, dialogs, floating panels",
+      "layers": [
+        {
+          "x": 0,
+          "y": 4,
+          "blur": 16,
+          "spread": -10,
+          "opacity": 80
+        },
+        {
+          "x": 0,
+          "y": 2,
+          "blur": 6,
+          "spread": -3,
+          "opacity": 40
+        }
+      ]
+    },
+    {
+      "name": "4",
+      "label": "Overlay",
+      "use": "Drawers, side panels, command palettes",
+      "layers": [
+        {
+          "x": 0,
+          "y": 8,
+          "blur": 30,
+          "spread": -12,
+          "opacity": 25
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "blur": 12,
+          "spread": -6,
+          "opacity": 50
+        }
+      ]
+    },
+    {
+      "name": "5",
+      "label": "Toast",
+      "use": "Toasts, notifications, top-layer alerts",
+      "layers": [
+        {
+          "x": 0,
+          "y": 10,
+          "blur": 30,
+          "spread": -12,
+          "opacity": 64
+        },
+        {
+          "x": 0,
+          "y": 6,
+          "blur": 8,
+          "spread": -8,
+          "opacity": 43
+        }
+      ]
+    }
+  ],
+  "inset": {
+    "name": "inset",
+    "label": "Input Depth",
+    "use": "Filled inputs, recessed surfaces",
+    "layers": [
+      {
+        "inset": true,
+        "x": 0,
+        "y": 2,
+        "blur": 4,
+        "spread": -1,
+        "opacity": 30
+      }
+    ]
+  }
+}

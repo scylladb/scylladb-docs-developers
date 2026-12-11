@@ -1,0 +1,16 @@
+{{- /* Disclosure block on the DS collapsible (native <details> + animated
+       ::details-content). Overrides Hugo's built-in `details` shortcode, which
+       renders bare markup AND silently drops a positional title — this one
+       takes the summary positionally (details "Transcript") or as summary="…". */ -}}
+{{- $summary := "Details" -}}
+{{- if .IsNamedParams -}}
+  {{- $summary = .Get "summary" | default "Details" -}}
+{{- else -}}
+  {{- $summary = .Get 0 | default "Details" -}}
+{{- end -}}
+<details class="collapsible"{{ if and .IsNamedParams (.Get "open") }} open{{ end }}>
+  <summary class="collapsible-trigger"><span class="collapsible-title">{{ $summary }}</span></summary>
+  <div class="collapsible-panel">
+    {{ .Inner | .Page.RenderString (dict "display" "block") }}
+  </div>
+</details>

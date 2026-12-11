@@ -1,0 +1,8 @@
+{
+  "name": "scylladb-docs-developers",
+  "private": true,
+  "description": "Tooling only: wrangler, pinned by package-lock.json, for the Cloudflare Pages deploys.",
+  "devDependencies": {
+    "wrangler": "^4.170.0"
+  }
+}

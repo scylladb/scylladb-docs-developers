@@ -1,0 +1,208 @@
+// ══════════════════════════════════════════════════════════
+// PROGRESS & LOADERS — shipped in the bundle for consumers
+// (Iliad loaders); direction still being refined — see the
+// Progress page before adding new variants.
+// ══════════════════════════════════════════════════════════
+
+// ── Liquid loader (LiquidLoader.tsx draws the waves/drops) ──
+
+.liquid-loader { display: block; }
+
+.ll-ring {
+  fill: none;
+  stroke: var(--border-color);
+  stroke-width: 2;
+}
+
+.ll-bowl { fill: var(--input-bg); }
+
+.ll-wave { fill: var(--color-primary-400); }
+
+.ll-wave--back {
+  fill: var(--color-secondary-500);
+  opacity: .4;
+}
+
+.ll-drop { fill: var(--color-primary-300); }
+
+.ll-ripple {
+  fill: none;
+  stroke: var(--color-primary-200);
+  stroke-width: 1.5;
+}
+
+.ll-label {
+  fill: var(--text-emphasis);
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--bg-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+// ── Spinners ──
+// Level 1: plain arc
+
+.spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid var(--border-faint);
+  border-top-color: var(--color-primary-500);
+  animation: sp-rotate .8s linear infinite;
+
+  &--sm { width: 16px; height: 16px; border-width: 2px; }
+  &--lg { width: 40px; height: 40px; border-width: 4px; }
+}
+
+// Level 2: dual arc (two-tone, eased — feels "geared")
+
+.spinner-dual {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: var(--color-primary-500);
+  border-bottom-color: var(--color-secondary-500);
+  animation: sp-rotate 1.1s cubic-bezier(.45, .15, .55, .85) infinite;
+
+  &--sm { width: 16px; height: 16px; border-width: 2px; }
+  &--lg { width: 40px; height: 40px; border-width: 4px; }
+}
+
+// Level 3: bouncing droplets (squash & stretch on landing)
+
+.spinner-drops {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 26px;
+
+  i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-primary-400);
+    animation: sp-drop 1.1s var(--motion-ease) infinite;
+
+    &:nth-child(2) { animation-delay: .14s; background: var(--color-primary-500); }
+    &:nth-child(3) { animation-delay: .28s; background: var(--color-secondary-500); }
+  }
+
+  &--sm { height: 17px; gap: 3px; i { width: 5px; height: 5px; } }
+  &--lg { height: 42px; gap: 6px; i { width: 13px; height: 13px; } }
+}
+
+@keyframes sp-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes sp-drop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  35%      { transform: translateY(-120%) scaleY(1.15); }
+  50%      { transform: translateY(-140%); }
+  72%      { transform: translateY(0) scale(1.3, .7); }
+  82%      { transform: translateY(0) scale(.95, 1.05); }
+}
+
+// ── Ring progress (SVG circle, determinate via stroke-dashoffset) ──
+
+.ring-track {
+  fill: none;
+  stroke: var(--input-bg);
+  stroke-width: 8;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--color-primary-500);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--motion-duration-base) var(--motion-ease);
+}
+
+.ring-label {
+  fill: var(--text-emphasis);
+  font-family: inherit;
+  font-size: 22px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+// Indeterminate ring: fixed arc, spinning
+.ring--spin { animation: sp-rotate 1s linear infinite; transform-origin: center; }
+
+// ── Flat progress bars ──
+
+// Slim flat bar (adopted from University's course progress): thin track in
+// --border-color, no inset well — the fill reads as a crisp line.
+.progress {
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--border-color);
+  overflow: hidden;
+
+  &--sm { height: 4px; }
+  &--lg { height: 12px; }
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--btn-primary-bg);
+  transition: width var(--motion-duration-base) var(--motion-ease);
+}
+
+// Variant: flowing gradient (water moving inside the bar)
+.progress-fill--flow {
+  background: linear-gradient(90deg,
+    var(--color-primary-500), var(--color-info-400), var(--color-primary-500));
+  background-size: 200% 100%;
+  animation: bar-flow 2.4s linear infinite;
+}
+
+// Variant: barber-pole stripes
+.progress-fill--striped {
+  background-color: var(--btn-primary-bg);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--color-white) 22%, transparent) 8px 16px
+  );
+  background-size: 200% 100%;
+  animation: bar-stripes .8s linear infinite;
+}
+
+// Variant: indeterminate comet
+.progress--indeterminate .progress-fill {
+  width: 35%;
+  animation: bar-comet 1.4s var(--motion-ease) infinite;
+}
+
+@keyframes bar-flow {
+  to { background-position: -200% 0; }
+}
+
+@keyframes bar-stripes {
+  to { background-position: 22.6px 0; }
+}
+
+@keyframes bar-comet {
+  0%   { margin-left: -35%; }
+  100% { margin-left: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner, .spinner-dual, .spinner-drops i, .ring--spin,
+  .progress-fill--flow, .progress-fill--striped,
+  .progress--indeterminate .progress-fill {
+    animation: none;
+  }
+}

@@ -1,0 +1,13 @@
+{{- /* Previous / next in nav order. Pages outside the nav get none. */ -}}
+{{- $flat := partial "docs/flat.html" hugo.Data.nav -}}
+{{- $idx := -1 -}}
+{{- range $i, $p := $flat }}{{ if eq $p.RelPermalink $.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end -}}
+{{- if ge $idx 0 -}}
+  {{- $prev := cond (gt $idx 0) (index $flat (sub $idx 1)) false -}}
+  {{- $next := cond (lt $idx (sub (len $flat) 1)) (index $flat (add $idx 1)) false -}}
+  <hr>
+  <nav class="hstack gap-xs uni-unit-nav" aria-label="Previous and next page">
+    {{ with $prev }}<a class="btn btn--outlined" href="{{ .RelPermalink }}"><span class="icon-arrow-left" aria-hidden="true"></span> {{ .LinkTitle }}</a>{{ end }}
+    {{ with $next }}<a class="btn btn--primary ml-auto" href="{{ .RelPermalink }}">{{ .LinkTitle }} <span class="icon-arrow-right" aria-hidden="true"></span></a>{{ end }}
+  </nav>
+{{- end -}}

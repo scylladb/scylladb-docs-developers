@@ -1,0 +1,36 @@
+// ══════════════════════════════════════════════════════════
+// MASCOT  (.icon-scylla — surface-aware ALIAS over two concrete glyphs)
+// The font ships two concrete mascot glyphs: `scylla-filled` and
+// `scylla-outline` (no plain `scylla` glyph exists — the class below IS the
+// alias). Which one `.icon-scylla` renders is picked per theme in the Theme
+// Editor (Mascot group) → the --icon-scylla-base (page background) and
+// --icon-scylla-surface (light surface) tokens, which resolve to
+// var(--glyph-scylla-filled) / var(--glyph-scylla-outline). The surface swap
+// lives in _section.scss (the .surface/.card/… reset re-points
+// --icon-scylla-content at the surface variant); this partial must @use after
+// 'iconfont' so the override wins.
+// ══════════════════════════════════════════════════════════
+
+:root {
+  --icon-scylla-content: var(--icon-scylla-base);
+}
+
+.icon-scylla::before {
+  content: var(--icon-scylla-content);
+}
+
+// ── Exception: forced light/dark surfaces ─────────────────
+// The glyph follows the CONTAINER's lightness, not the theme: a surface
+// forced light shows the outline, a surface forced dark shows the filled
+// variant — in every theme, regardless of the Theme Editor's picker.
+// (Theme-native cards already behave this way through the base/surface
+// tokens; these pins cover the explicit .surface-* / .card--* /
+// .section--* scopes, which keep their look across themes.)
+// Must come after _section.scss so the pin wins over the surface reset.
+.surface-light, .card--light, .section--light {
+  --icon-scylla-content: var(--glyph-scylla-outline);
+}
+
+.surface-dark, .card--dark, .section--dark {
+  --icon-scylla-content: var(--glyph-scylla-filled);
+}

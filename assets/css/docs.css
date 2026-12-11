@@ -1,0 +1,336 @@
+/*
+ * docs.css — developers.scylladb.com components.
+ *
+ * Loaded after override.css (the shared ScyllaDB site layer, copied from
+ * scylladb-site-university: topnav, footer, backdrop, and the three-column
+ * .uni-unit-shell that docs pages reuse) and before brand.css (token remap).
+ * DS semantic tokens only; layout is local, look comes from the DS classes in
+ * the markup (.card, .alert, .tabs-nav, .sidebar, .breadcrumbs, .toc).
+ */
+
+/* ── Skip link ─────────────────────────────────────────────────────────── */
+.skip-link {
+    position: absolute;
+    left: var(--spacer-sm);
+    top: -100px;
+    z-index: 1000;
+    padding: var(--spacer-2xs) var(--spacer-xs);
+    background: var(--bg-surface);
+    color: var(--text-link);
+    border-radius: var(--radius-sm);
+}
+.skip-link:focus {
+    top: var(--spacer-sm);
+}
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+/* No TOC column (`toc: false`, used by the lab, calculator and simulation
+   pages): the article takes the TOC track as well, so embeds get the width. */
+@media (min-width: 1024px) {
+    main.docs-shell--wide {
+        --learn-cols: var(--learn-rail-w, 280px) 0 minmax(0, 1fr) 0 0;
+    }
+}
+.docs-article {
+    min-width: 0;
+}
+/* The hero inside an article is a page title, not a banner. */
+.docs-hero {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+/* ── Left rail: nav tree ───────────────────────────────────────────────── */
+.docs-rail {
+    padding: var(--spacer-sm) var(--spacer-2xs) var(--spacer-lg);
+}
+.docs-nav__home {
+    gap: var(--spacer-2xs);
+    margin-bottom: var(--spacer-2xs);
+}
+.docs-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.docs-nav__list li {
+    margin: 0;
+}
+.docs-nav__row {
+    display: flex;
+    align-items: center;
+}
+.docs-nav__row > .sb-item {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.docs-nav__row > .sb-toggle {
+    margin-right: var(--spacer-2xs);
+}
+/* Top-level entries read as section heads; deeper levels indent by depth. */
+.docs-nav__list--d0 > li > .sb-item,
+.docs-nav__list--d0 > li > .docs-nav__row > .sb-item {
+    font-weight: 600;
+    color: var(--nav-text);
+}
+.docs-nav .sb-children {
+    /* DS caps an open panel at 300px for app menus; a docs tree is deeper. */
+    max-height: none;
+    overflow: visible;
+}
+.docs-nav .sb-children .sb-item {
+    padding-left: var(--spacer-sm);
+}
+.docs-nav__list--d1 { margin-left: var(--spacer-sm); border-left: var(--border-w) solid var(--border-faint); }
+.docs-nav__list--d2,
+.docs-nav__list--d3 { margin-left: var(--spacer-xs); border-left: var(--border-w) solid var(--border-faint); }
+
+/* Phone/tablet: the rail column is hidden (override.css), so the same tree
+   sits in a disclosure above the breadcrumbs. */
+.docs-mobile-nav {
+    display: none;
+    margin-bottom: var(--spacer-sm);
+}
+@media (max-width: 1023px) {
+    .docs-mobile-nav { display: block; }
+}
+.docs-mobile-nav > summary {
+    cursor: pointer;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacer-2xs);
+}
+.docs-mobile-nav > summary::-webkit-details-marker { display: none; }
+.docs-mobile-nav[open] > .docs-nav {
+    margin-top: var(--spacer-xs);
+    padding: var(--spacer-xs);
+    border: var(--border-w) solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+}
+
+/* ── Article content ───────────────────────────────────────────────────── */
+.docs-content {
+    max-width: 78ch;
+}
+.docs-shell--wide .docs-content {
+    max-width: none;
+}
+.docs-content > * + h2 {
+    margin-top: var(--spacer-lg);
+}
+.docs-content h2,
+.docs-content h3,
+.docs-content h4 {
+    position: relative;
+}
+.docs-anchor {
+    margin-left: var(--spacer-2xs);
+    color: var(--text-muted);
+    text-decoration: none;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast);
+}
+h2:hover > .docs-anchor,
+h3:hover > .docs-anchor,
+h4:hover > .docs-anchor,
+.docs-anchor:focus-visible {
+    opacity: 1;
+}
+.docs-content ol,
+.docs-content ul {
+    padding-left: 1.5em;
+}
+.docs-content li + li {
+    margin-top: var(--spacer-3xs);
+}
+.docs-content table {
+    display: block;
+    overflow-x: auto;
+    margin: var(--spacer-sm) 0;
+}
+.docs-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Alerts (render-blockquote.html) keep the article rhythm. */
+.docs-alert {
+    margin: var(--spacer-sm) 0;
+}
+.docs-alert .alert-body > :last-child {
+    margin-bottom: 0;
+}
+.docs-alert .alert-body > p:first-of-type {
+    margin-top: 0;
+}
+
+/* Footnotes (Goldmark) — the old "References" lists. */
+.footnotes {
+    margin-top: var(--spacer-md);
+    font-size: var(--type-body-small-size);
+    color: var(--text-muted);
+}
+.footnotes hr { display: none; }
+
+/* Pager + meta under the article. */
+.docs-meta a {
+    color: inherit;
+}
+
+/* ── Figures ───────────────────────────────────────────────────────────── */
+.docs-figure {
+    margin: var(--spacer-sm) 0;
+}
+.docs-figure img {
+    display: block;
+    width: 100%;
+}
+.docs-figure figcaption {
+    margin-top: var(--spacer-2xs);
+}
+/* A fixed-width figure sits beside the text it illustrates on wide screens,
+   which is what the Sphinx grid cells did. */
+@media (min-width: 768px) {
+    .docs-figure--aside {
+        float: right;
+        width: 40%;
+        margin: 0 0 var(--spacer-sm) var(--spacer-md);
+    }
+    .docs-content h2 {
+        clear: both;
+    }
+}
+/* Light/dark diagram pairs. */
+:root[data-theme="dark"] .only-light,
+:root:not([data-theme="dark"]) .only-dark {
+    display: none;
+}
+
+.docs-lottie dotlottie-wc {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+/* ── Embeds ────────────────────────────────────────────────────────────── */
+.docs-embed,
+.docs-lab,
+.docs-sim {
+    margin: var(--spacer-sm) 0 0;
+}
+.docs-embed iframe,
+.docs-lab iframe,
+.docs-sim iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: transparent;
+}
+.docs-embed--16x9 iframe { aspect-ratio: 16 / 9; }
+.docs-embed--4x3 iframe { aspect-ratio: 4 / 3; }
+/* The cost calculator is a tall app, not a square. */
+.docs-embed--1x1 iframe { height: min(1400px, 160vh); }
+.docs-lab iframe { height: min(820px, 85vh); }
+.docs-sim iframe { height: min(900px, calc(100vh - 8rem)); min-height: 560px; }
+
+/* ── Tabs ──────────────────────────────────────────────────────────────── */
+.docs-tabs {
+    margin: var(--spacer-sm) 0;
+}
+.docs-tabs .tabs-nav {
+    overflow-x: auto;
+}
+.docs-tabs .tab-content {
+    padding-top: var(--spacer-sm);
+}
+.docs-tabs .tab-content > :first-child { margin-top: 0; }
+.docs-tabs .tab-content > :last-child { margin-bottom: 0; }
+
+/* ── Card grids ────────────────────────────────────────────────────────── */
+.docs-cards,
+.docs-sim-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--spacer-sm);
+    margin: var(--spacer-sm) 0;
+}
+.docs-sim-cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+}
+.docs-card,
+.docs-sim-card {
+    color: inherit;
+    text-decoration: none;
+    height: 100%;
+}
+.docs-card:hover,
+.docs-sim-card:hover {
+    text-decoration: none;
+}
+.docs-card__icon {
+    width: 28px;
+    height: 28px;
+    margin-bottom: var(--spacer-xs);
+}
+:root[data-theme="dark"] .docs-card__icon {
+    filter: invert(1) hue-rotate(180deg);
+}
+.docs-card__title {
+    font-size: var(--type-h5-size);
+    line-height: 1.25;
+    color: var(--text-emphasis);
+}
+.docs-card__cta {
+    color: var(--text-link);
+}
+.docs-sim-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.docs-sim-card__image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+    border-bottom: var(--border-w) solid var(--border-color);
+}
+
+/* ── Home (/) ──────────────────────────────────────────────────────────── */
+.dev-home .uni-hero-title__accent {
+    white-space: nowrap;
+}
+.dev-home-hero__mascot {
+    width: clamp(120px, 18vw, 200px);
+    height: auto;
+    margin: 0 auto var(--spacer-sm);
+}
+.dev-paths {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: var(--spacer-sm);
+}
+.dev-path-card .card-section {
+    gap: 0;
+}
+.dev-path-card__icon {
+    font-size: 26px;
+    color: var(--text-link);
+    margin-bottom: var(--spacer-xs);
+}
+.dev-install {
+    display: grid;
+    gap: var(--spacer-md);
+    grid-template-columns: 1fr;
+}
+@media (min-width: 900px) {
+    .dev-install {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.dev-install h3 {
+    margin-top: 0;
+}

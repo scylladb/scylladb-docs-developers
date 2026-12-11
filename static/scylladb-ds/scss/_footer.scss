@@ -1,0 +1,142 @@
+// ══════════════════════════════════════════════════════════
+// FOOTER — brand footer on DS semantic tokens (theme-aware)
+// Uses --bg-surface-alt / --text-muted / --text-link, so it adapts to the
+// theme like the rest of the UI (no hardcoded palette values).
+// ══════════════════════════════════════════════════════════
+
+// --footer-bg is a theme token (scylladb-themes.json → _semantic.scss), editable
+// per theme in the Themes editor. The footer carries the `surface-dark` context
+// (see _section.scss) so its text/links/borders use the dark-surface variants.
+.ds-footer {
+  background: var(--footer-bg);
+  color: var(--text-muted);
+  font-family: var(--font-family);
+  border-top: var(--border-w) solid var(--border-color);
+  padding: var(--spacer-xl) var(--spacer-md) var(--spacer-md);
+}
+
+.ds-footer__top {
+  max-width: var(--layout-max-width); // unified with .l-container (rest of the site)
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 3fr;
+  gap: var(--spacer-lg);
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+    gap: var(--spacer-base);
+  }
+}
+
+// ── Brand column ──
+.ds-footer__logo-link { display: inline-block; }
+
+// Per-theme logo from the --logo-footer token (Theme editor → Logo picker).
+// The footer is always a dark surface, so the default is the inverted mark.
+.ds-footer__logo {
+  display: block;
+  width: 160px;
+  height: 40px;
+  background: var(--logo-footer) no-repeat left center;
+  background-size: contain;
+}
+
+.ds-footer__tagline {
+  color: var(--text-muted);
+  margin: var(--spacer-xs) 0 var(--spacer-sm);
+  max-width: 22rem;
+}
+
+.ds-footer__social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-2xs);
+}
+
+// Social / GitHub links as circular icon chips (bordered, hover lifts + tints).
+.ds-footer__social-link {
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  border: var(--border-w) solid var(--border-color);
+  color: var(--text-muted);
+  transition: color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease,
+    background var(--motion-duration-fast) ease,
+    transform var(--motion-duration-fast) ease;
+
+  &:hover {
+    color: var(--text-link);
+    border-color: var(--text-link);
+    background: var(--bg-muted);
+    transform: translateY(-1px);
+  }
+}
+
+// ── Link columns ──
+.ds-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--spacer-base) var(--spacer-md);
+}
+
+.ds-footer__col-head {
+  font-family: var(--font-mono);
+  font-size: var(--type-body-small-size);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-link);
+  margin: 0 0 var(--spacer-xs);
+}
+
+.ds-footer__col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ds-footer__col li {
+  margin: 0 0 var(--spacer-3xs);
+}
+
+.ds-footer__col a {
+  color: var(--text-muted);
+  font-size: var(--type-body-size);
+  text-decoration: none;
+  transition: color var(--motion-duration-fast) ease;
+
+  &:hover { color: var(--text-link); }
+}
+
+// ── Bottom legal ──
+.ds-footer__bottom {
+  max-width: var(--layout-max-width); // unified with .l-container (rest of the site)
+  margin: var(--spacer-lg) auto 0;
+  padding-top: var(--spacer-md);
+  border-top: var(--border-w) solid var(--border-faint);
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.ds-footer__copy { margin: 0; }
+
+// Legal links row in the bottom bar (Privacy / Terms / Trust Center / …).
+.ds-footer__legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacer-3xs) var(--spacer-sm);
+  margin: 0 0 var(--spacer-xs);
+
+  a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--motion-duration-fast) ease;
+
+    &:hover { color: var(--text-link); }
+  }
+}

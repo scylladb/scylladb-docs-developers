@@ -1,0 +1,111 @@
+// ══════════════════════════════════════════════════════════
+// PAGINATION — page controls for tables & lists
+// ──────────────────────────────────────────────────────────
+// MERGE QUEUE: recreated from Iliad's DataTable pager during the
+// DS migration; pending review & refinement (see the Merge Queue
+// page). Composes with .btn for the prev/next actions.
+// ══════════════════════════════════════════════════════════
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; // pages left, "1–25 of 320" info at the end
+  gap: var(--spacer-sm);
+  flex-wrap: wrap;
+}
+
+// "1–25 of 320" summary — lands at the end via the bar's space-between.
+// (.pagination-info--end kept as a no-op-ish legacy alias: margin-left auto.)
+.pagination-info {
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.pagination-info--end { margin-left: auto; }
+
+.pagination-pages {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+// A single page-number step. Colors are theme-editor-customizable via the
+// --pagination-item-* tokens. (Prev/next are plain default .btn.btn--icon —
+// they don't use this class; see the demo/Usage markup.)
+.pagination-item {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 var(--spacer-3xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--pagination-item-text);
+  font: inherit;
+  font-size: var(--type-body-small-size);
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--motion-duration-fast), color var(--motion-duration-fast);
+
+  &:hover {
+    background: var(--pagination-item-hover-bg);
+    color: var(--text-emphasis);
+  }
+
+  &.pagination-item--active {
+    background: var(--pagination-item-active-bg);
+    color: var(--pagination-item-active-text);
+    font-weight: 600;
+  }
+
+  &:disabled,
+  &.pagination-item--disabled {
+    color: var(--text-disabled);
+    background: transparent;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.pagination-ellipsis {
+  min-width: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+// Rows-per-page group: a label + a compact DS select. The DS styles selects as
+// `select.form-input` (there is no `.form-select` class) — use .form-input so the
+// border / background / arrow actually load.
+.pagination-size {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-3xs);
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+
+  .form-input {
+    width: auto;
+    min-height: 30px;
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: var(--type-body-small-size);
+  }
+}
+
+// ── Mobile: stack ──
+// DOM order is already pages · info · size, so no CSS `order` is needed — the
+// pages just get their own centered row; the summary and rows-per-page sit
+// below (size stays right via its --end margin).
+@media (max-width: 640px) {
+  .pagination-pages {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}

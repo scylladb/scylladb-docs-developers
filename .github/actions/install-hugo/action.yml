@@ -1,0 +1,34 @@
+name: Install Hugo
+description: >-
+  Install the extended Hugo .deb, verifying it against a checksum pinned in
+  this repository. The download previously went straight into `dpkg -i` with no
+  verification at all, in jobs that hold CLOUDFLARE_API_TOKEN.
+
+inputs:
+  version:
+    description: Hugo version, without the leading v
+    required: true
+  sha256:
+    description: >-
+      SHA-256 of hugo_extended_<version>_linux-amd64.deb. Refresh with:
+      curl -fsSL https://github.com/gohugoio/hugo/releases/download/v<version>/hugo_<version>_checksums.txt
+      | grep extended_<version>_linux-amd64.deb
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Download and verify Hugo
+      shell: bash
+      env:
+        HUGO_VERSION: ${{ inputs.version }}
+        HUGO_SHA256: ${{ inputs.sha256 }}
+      run: |
+        set -euo pipefail
+        curl -fsSL --retry 3 -o /tmp/hugo.deb \
+          "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+        # Pinned in the repo rather than fetched from the release, so a
+        # replaced or re-tagged asset fails here instead of installing.
+        echo "${HUGO_SHA256}  /tmp/hugo.deb" | sha256sum --check --strict -
+        sudo dpkg -i /tmp/hugo.deb
+        hugo version

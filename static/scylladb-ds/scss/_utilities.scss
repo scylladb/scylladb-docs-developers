@@ -1,0 +1,192 @@
+@use 'spacing' as *;
+@use 'breakpoints' as *;
+
+// ══════════════════════════════════════════════════════════
+// SPACING UTILITIES
+// Generated from $spacers map (3xs, 2xs, xs, sm, base, md, lg, xl)
+// Pattern: .{property}{side}-{size}
+//   property: m (margin), p (padding), gap
+//   side: t, r, b, l, x, y (or omit for all sides)
+//   size: 0, 3xs, 2xs, xs, sm, base, md, lg, xl, auto (margin only)
+// ══════════════════════════════════════════════════════════
+
+$_single-sides: (
+  't': '-top',
+  'r': '-right',
+  'b': '-bottom',
+  'l': '-left',
+);
+
+// Layered by breadth — all-sides first, then axis, then single sides — so
+// composites compose predictably at equal specificity: a narrower utility
+// always beats a broader one later in the sheet. "m-0 mb-sm" therefore
+// zeroes every side AND re-adds the bottom margin, regardless of size vs 0.
+
+// ── Margin ──
+
+// 1. All sides
+.m-0    { margin: 0; }
+.m-auto { margin: auto; }
+@each $name, $px in $spacers {
+  .m-#{$name} { margin: var(--spacer-#{$name}); }
+}
+
+// 2. Axis
+.mx-0    { margin-left: 0; margin-right: 0; }
+.my-0    { margin-top: 0; margin-bottom: 0; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.my-auto { margin-top: auto; margin-bottom: auto; }
+@each $name, $px in $spacers {
+  .mx-#{$name} { margin-left: var(--spacer-#{$name}); margin-right: var(--spacer-#{$name}); }
+  .my-#{$name} { margin-top: var(--spacer-#{$name}); margin-bottom: var(--spacer-#{$name}); }
+}
+
+// 3. Single sides
+@each $abbr, $prop in $_single-sides {
+  .m#{$abbr}-0    { margin#{$prop}: 0; }
+  .m#{$abbr}-auto { margin#{$prop}: auto; }
+  @each $name, $px in $spacers {
+    .m#{$abbr}-#{$name} { margin#{$prop}: var(--spacer-#{$name}); }
+  }
+}
+
+// ── Padding (same layering) ──
+
+.p-0 { padding: 0; }
+@each $name, $px in $spacers {
+  .p-#{$name} { padding: var(--spacer-#{$name}); }
+}
+
+.px-0 { padding-left: 0; padding-right: 0; }
+.py-0 { padding-top: 0; padding-bottom: 0; }
+@each $name, $px in $spacers {
+  .px-#{$name} { padding-left: var(--spacer-#{$name}); padding-right: var(--spacer-#{$name}); }
+  .py-#{$name} { padding-top: var(--spacer-#{$name}); padding-bottom: var(--spacer-#{$name}); }
+}
+
+@each $abbr, $prop in $_single-sides {
+  .p#{$abbr}-0 { padding#{$prop}: 0; }
+  @each $name, $px in $spacers {
+    .p#{$abbr}-#{$name} { padding#{$prop}: var(--spacer-#{$name}); }
+  }
+}
+
+// ── Stack layouts ──
+// BEFORE the gap utilities on purpose: .vstack/.hstack carry a default
+// gap-sm, and a .gap-* on the same element must win in the cascade.
+
+.vstack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-sm);
+}
+
+.hstack {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacer-sm);
+}
+
+// Responsive stacks: compose with .vstack — vertical by default, flips to a
+// row from the breakpoint up. `class="vstack hstack-sm gap-sm"` = stacked on
+// mobile, side-by-side from 768px. (Suffix = the DS $screen-* breakpoint.)
+@each $bp, $px in ('xs': $screen-xs, 'sm': $screen-sm, 'md': $screen-md, 'lg': $screen-lg) {
+  @media (min-width: #{$px}) {
+    .hstack-#{$bp} {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+}
+
+// ── Gap ──
+
+@each $name, $px in $spacers {
+  .gap-#{$name}     { gap: var(--spacer-#{$name}); }
+  .gap-x-#{$name}   { column-gap: var(--spacer-#{$name}); }
+  .gap-y-#{$name}   { row-gap: var(--spacer-#{$name}); }
+}
+.gap-0   { gap: 0; }
+.gap-x-0 { column-gap: 0; }
+.gap-y-0 { row-gap: 0; }
+
+// ── Display ──
+
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-none { display: none; }
+
+// ── Text align ──
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+// ── Flex justify ──
+
+.justify-start   { justify-content: flex-start; }
+.justify-center  { justify-content: center; }
+.justify-end     { justify-content: flex-end; }
+.justify-between { justify-content: space-between; }
+
+// ── Position helpers ──
+
+.position-relative { position: relative; }
+
+// Clip children to the container's rounded corners (e.g. a flush iframe/img
+// inside .section--outline.p-0 or a card).
+.overflow-hidden { overflow: hidden; }
+
+// ── Aspect ratio ──
+
+// Fixed-ratio box for embeds (iframe/video fills it with width/height 100%).
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+
+// Stretched link (Bootstrap-style): make a nested link's clickable area cover its
+// nearest positioned ancestor, so the whole card/row is clickable. The ancestor
+// must be positioned (add .position-relative, or a container that already is, e.g.
+// .lt-card). Interactive children that should stay clickable need a higher z-index.
+.stretched-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+// ── Images ──
+
+// Responsive content image: scales down with its container, never overflows,
+// keeps aspect ratio. The default for images inside prose/course content.
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+}
+
+// Flavors for content images — compose with .img-fluid.
+.img-rounded { border-radius: var(--radius-md); }
+.img-framed { border: var(--border-w) solid var(--border-color); border-radius: var(--radius-md); }
+
+// ── Text color ──
+// Reference semantic tokens so they adapt per theme (and per surface).
+.text-default   { color: var(--text-color); }
+.text-muted     { color: var(--text-muted); }
+.text-emphasis  { color: var(--text-emphasis); }
+.text-disabled  { color: var(--text-disabled); }
+.text-inverse   { color: var(--text-inverse); }
+.text-link      { color: var(--text-link); }
+.text-primary   { color: var(--color-primary-600); }
+.text-secondary { color: var(--color-secondary-600); }
+.text-success   { color: var(--status-success); }
+.text-warning   { color: var(--status-warning); }
+.text-error     { color: var(--status-error); }
+.text-info      { color: var(--status-info); }
+
+// ── Status background tints ──
+// Soft per-status washes (--status-*-bg, theme-aware) — pair with the matching
+// .text-<status> (e.g. a completed list row: .bg-success + .text-success title).
+.bg-success { background: var(--status-success-bg); }
+.bg-warning { background: var(--status-warning-bg); }
+.bg-error   { background: var(--status-error-bg); }
+.bg-info    { background: var(--status-info-bg); }

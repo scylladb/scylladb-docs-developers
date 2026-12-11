@@ -1,0 +1,7 @@
+{{- $d := .Destination -}}
+{{- $scheme := "" -}}
+{{- with findRE `^[a-zA-Z][a-zA-Z0-9+.-]*:` $d 1 -}}{{- $scheme = lower (index . 0) -}}{{- end -}}
+{{- if and $scheme (not (in (slice "http:" "https:") $scheme)) -}}
+  {{- errorf "image with a %q source is not allowed in content: ![%s](%s) in %s" $scheme .PlainText .Destination .Page.File.Path -}}
+{{- end -}}
+<img src="{{ $d | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} class="img-fluid img-rounded" loading="lazy">

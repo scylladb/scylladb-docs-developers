@@ -1,0 +1,223 @@
+// ══════════════════════════════════════════════════════════
+// SELECTION CONTROLS — checkbox, radio, toggle/switch
+// Boxes/tracks share the inset "concave" look of .form-input
+// (var(--input-bg) + var(--shadow-inset)); the toggle thumb
+// mirrors the range-slider thumb (secondary pill + scale).
+// ══════════════════════════════════════════════════════════
+
+$_ease: cubic-bezier(.22, .61, .36, 1); // same ease as the slider thumb
+
+// ── Shared label row ──
+
+.checkbox,
+.radio,
+.toggle {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--spacer-2xs);
+  cursor: pointer;
+  color: var(--text-color);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line-height);
+
+  input {
+    // Visually hidden but focusable/clickable — the spans draw the control.
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+
+  &:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: .55;
+  }
+}
+
+.choice-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.choice-desc {
+  font-size: var(--type-body-small-size);
+  color: var(--text-muted);
+}
+
+// ── Checkbox box ──
+
+.checkbox-box {
+  flex-shrink: 0;
+  width: var(--spacer-sm);
+  height: var(--spacer-sm);
+  margin-top: 2px; // optically align with first text line
+  border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  box-shadow: var(--shadow-inset);
+  position: relative;
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  // Check mark / indeterminate bar
+  &::after {
+    content: '';
+    position: absolute;
+    opacity: 0;
+    transition: opacity var(--motion-duration-fast) var(--motion-ease),
+                transform var(--motion-duration-fast) $_ease;
+  }
+}
+
+.checkbox input:checked + .checkbox-box {
+  background: var(--btn-primary-bg);
+  box-shadow: none;
+
+  &::after {
+    opacity: 1;
+    left: 50%;
+    top: 46%;
+    width: 30%;
+    height: 55%;
+    border: solid var(--btn-primary-text);
+    border-width: 0 2px 2px 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+  }
+}
+
+.checkbox input:indeterminate + .checkbox-box {
+  background: var(--btn-primary-bg);
+  box-shadow: none;
+
+  &::after {
+    opacity: 1;
+    left: 25%;
+    top: calc(50% - 1px);
+    width: 50%;
+    height: 2px;
+    background: var(--btn-primary-text);
+    transform: none;
+  }
+}
+
+// ── Radio dot ──
+
+.radio-dot {
+  flex-shrink: 0;
+  width: var(--spacer-sm);
+  height: var(--spacer-sm);
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--input-bg);
+  box-shadow: var(--shadow-inset);
+  position: relative;
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background: var(--btn-primary-text);
+    transform: scale(0);
+    transition: transform var(--motion-duration-fast) $_ease;
+  }
+}
+
+.radio input:checked + .radio-dot {
+  background: var(--btn-primary-bg);
+  box-shadow: none;
+
+  &::after { transform: scale(1); }
+}
+
+// ── Toggle / switch ──
+// Concave input-like track; thumb borrowed from the range slider
+// (secondary pill, scale-up on hover, secondary-400 while pressed).
+
+.toggle { align-items: center; }
+
+.toggle-track {
+  flex-shrink: 0;
+  width: calc(var(--spacer-sm) * 2.2);
+  height: calc(var(--spacer-sm) + 4px);
+  border-radius: var(--spacer-sm);
+  background: var(--input-bg);
+  box-shadow: var(--shadow-inset);
+  position: relative;
+  transition: background var(--motion-duration-fast) var(--motion-ease);
+
+  // Thumb
+  &::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: var(--spacer-sm);
+    height: var(--spacer-sm);
+    border-radius: 50%;
+    background: var(--color-secondary-600);
+    transform: scale(.85);
+    transition: transform var(--motion-duration-fast) $_ease,
+                left var(--motion-duration-fast) $_ease,
+                background var(--motion-duration-fast) var(--motion-ease);
+  }
+}
+
+.toggle:hover input:not(:disabled) + .toggle-track::after {
+  transform: scale(1);
+}
+
+.toggle input:active:not(:disabled) + .toggle-track::after {
+  background: var(--color-secondary-400);
+}
+
+.toggle input:checked + .toggle-track {
+  // Keep the concave input look, tinted by the primary action color.
+  background: color-mix(in srgb, var(--btn-primary-bg) 30%, var(--input-bg));
+
+  &::after { left: calc(100% - var(--spacer-sm) - 2px); }
+}
+
+.toggle input:disabled + .toggle-track::after {
+  background: var(--text-disabled);
+  transform: scale(.7);
+}
+
+// ── Focus ring (keyboard) ──
+
+.checkbox input:focus-visible + .checkbox-box,
+.radio input:focus-visible + .radio-dot,
+.toggle input:focus-visible + .toggle-track {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+// ── Groups ──
+
+.choice-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-2xs);
+
+  &--row {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--spacer-sm);
+  }
+
+  &--error {
+    .checkbox-box,
+    .radio-dot,
+    .toggle-track {
+      box-shadow: var(--shadow-inset), 0 0 0 1px var(--status-error);
+    }
+  }
+}
+
+.choice-group-error {
+  font-size: var(--type-body-small-size);
+  color: var(--status-error);
+}

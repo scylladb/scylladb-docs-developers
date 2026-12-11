@@ -1,0 +1,270 @@
+// ══════════════════════════════════════════════════════════
+// HERO — marketing banner block (page intro / course & article header)
+// ──────────────────────────────────────────────────────────
+// Anatomy:
+//   .hero                     the banner (quiet by default: page tokens, no panel)
+//     .hero__inner            content width cap
+//       .hero__eyebrow        overline kicker (accent via --hero-eyebrow-color)
+//       .hero__title          the h1 (type-h1 tokens; marketing scale sizes it up)
+//       .hero__lead           supporting paragraph (muted, measure-capped)
+//       .hero__actions        CTA row — plain DS .btn elements
+//
+// Tone modifiers (panels — rounded, padded, own art layer).
+// Tone scale, calm → loud: quiet (no panel) → --panel (framed surface) → --brand.
+//   .hero--panel    QUIET FRAMED PANEL — a calm surface band (cert / help /
+//                   CTA strips). bg-surface-alt fill + border, NO dark token
+//                   reset. It is a real surface: registered in the Surface
+//                   Token Reset list (_section.scss), so on the scylla theme's
+//                   dark page the light panel re-derives the surface text /
+//                   border / button / mascot tokens automatically.
+//   .hero--brand    dark brand-gradient panel. Re-declares the semantic text +
+//                   button tokens (Surface Token Reset Pattern), so a standard
+//                   .btn / .btn--primary dropped inside reads inverted with NO
+//                   local overrides. Works the same in all themes.
+//   .hero--cover    custom image layer via --hero-cover: url(…), dimmed under
+//                   the content (--hero-cover-opacity). Combine with --brand
+//                   for text-safe contrast, or use alone for article covers.
+//                   .hero-cover-datacenter = bundled demo preset image.
+//   .hero--aurora   slow ambient brand glows drifting behind the content
+//                   (scylla-theme underwater mood; usually with --brand).
+//
+// Size / alignment:
+//   .hero--sm       compact: h2-sized title, tighter panel padding (inner pages)
+//   .hero--lg       landing: extra vertical padding
+//   .hero--center   centered text + actions (marketing landings)
+//   .hero--bordered quiet-variant separator: bottom hairline
+//
+// Art composes: panels also take the .backdrop presets (--wave/--glow/--grid),
+// e.g. class="hero hero--brand backdrop backdrop--wave".
+// ══════════════════════════════════════════════════════════
+
+.hero {
+  --hero-pad-block: var(--spacer-md);
+  --hero-pad-inline: var(--spacer-base);
+
+  position: relative;
+  margin-bottom: var(--spacer-base);
+}
+
+.hero__inner {
+  max-width: var(--hero-inner-max, 48rem);
+}
+
+.hero__eyebrow {
+  margin: 0 0 var(--spacer-2xs);
+  font-size: var(--type-overline-size);
+  line-height: var(--type-overline-line-height);
+  font-weight: var(--type-overline-weight);
+  font-variation-settings: var(--type-overline-fvs);
+  letter-spacing: var(--type-overline-letter-spacing);
+  text-transform: var(--type-overline-text-transform);
+  color: var(--hero-eyebrow-color, var(--text-muted));
+}
+
+.hero__title {
+  margin: 0 0 var(--spacer-2xs);
+  font-size: var(--type-h1-size);
+  line-height: var(--type-h1-line-height);
+  font-weight: var(--type-h1-weight);
+  font-variation-settings: var(--type-h1-fvs);
+  color: var(--text-emphasis);
+}
+
+.hero__lead {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--type-subtitle-size);
+  line-height: var(--type-subtitle-line-height);
+  font-weight: var(--type-subtitle-weight);
+  font-variation-settings: var(--type-subtitle-fvs);
+  letter-spacing: var(--type-subtitle-letter-spacing);
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacer-2xs);
+  margin-top: var(--spacer-sm);
+}
+
+// ── Panel base (shared by the tone modifiers) ─────────────
+// Rounded padded container with its own stacking context so the art layers
+// (gradient, cover image, aurora, .backdrop presets) stay behind the content.
+.hero--panel,
+.hero--brand,
+.hero--grad,
+.hero--cover,
+.hero--aurora {
+  padding: var(--hero-pad-block) var(--hero-pad-inline);
+  border-radius: var(--radius-xl);
+  isolation: isolate;
+  overflow: hidden;
+
+  > * { position: relative; z-index: 1; }
+}
+
+// ── Tone: panel ───────────────────────────────────────────
+// Quiet framed surface panel — completes the tone scale between the bare
+// quiet hero and the loud --brand gradient. Unlike --brand it declares NO
+// dark token reset of its own: _section.scss lists .hero--panel in the
+// Surface Token Reset selector, so the fill below resolves to the theme's
+// surface-alt and text / buttons / the mascot glyph re-derive their surface
+// variants — light panel on the scylla theme's dark page included.
+.hero--panel {
+  background: var(--bg-surface-alt);
+  border: var(--border-w) solid var(--border-color);
+}
+
+// ── Tone: brand ───────────────────────────────────────────
+// Dark brand panel. The token reset means every semantic-token-styled child —
+// text, .btn, .btn--primary — just works, in every theme, with no !important.
+.hero--brand {
+  background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary-800) 100%);
+}
+
+// ── Tone: token gradient ──────────────────────────────────
+// Panel painted by a .cover-grad-* preset (--cover-bg) — the SAME gradient
+// recipe course-card covers use, so a hero can match its catalog cover
+// exactly (class="hero hero--grad cover-grad-iris"). Shares --brand's dark
+// token reset below.
+.hero--grad {
+  background: var(--cover-bg, var(--gradient-sky));
+}
+
+.hero--brand,
+.hero--grad {
+  --text-emphasis: var(--color-white);
+  --text-color: color-mix(in srgb, var(--color-white) 88%, transparent);
+  --text-muted: color-mix(in srgb, var(--color-white) 72%, transparent);
+  --hero-eyebrow-color: var(--color-primary-300);
+  --border-focus: var(--color-white);
+
+  // Inverted buttons: primary = white filled, default = translucent ghost.
+  --btn-primary-bg: var(--color-white);
+  --btn-primary-hover: var(--color-primary-100);
+  --btn-primary-text: var(--color-primary-900);
+  --btn-default-bg: color-mix(in srgb, var(--color-white) 12%, transparent);
+  --btn-default-hover: color-mix(in srgb, var(--color-white) 22%, transparent);
+  --btn-default-text: var(--color-white);
+
+  color: var(--text-color);
+}
+
+// Track/brand mascot pinned to the panel's right edge — decorative art layer
+// under the content (panels lift children to z-index 1). Pairs with --grad
+// for "catalog cover, but hero-sized". Hidden on small screens.
+.hero > .hero-mascot {
+  position: absolute;
+  right: var(--hero-pad-inline);
+  bottom: 0;
+  z-index: 0;
+  height: 50%;
+  max-width: 200px;
+  width: auto;
+  pointer-events: none;
+
+  @media (max-width: 767px) { display: none; }
+}
+
+// Content stays clear of the mascot lane — the sibling column reserves it.
+.hero > .hero-mascot ~ .hero__inner {
+  @media (min-width: 768px) {
+    padding-right: calc(200px + var(--hero-pad-inline));
+  }
+}
+
+// ── Tone: cover image ─────────────────────────────────────
+// Any image via --hero-cover (front matter, article cover, preset class),
+// dimmed + desaturated under the content so text stays readable.
+.hero--cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--hero-cover, none);
+  background-size: cover;
+  background-position: center;
+  opacity: var(--hero-cover-opacity, 0.22);
+  filter: saturate(0.7);
+}
+
+// Bundled demo cover (abstract datacenter). Swap for your own image by
+// setting --hero-cover instead of using this preset.
+.hero-cover-datacenter {
+  --hero-cover: url('../resources/backgrounds/hero-datacenter.svg');
+}
+
+// ── Tone: aurora ──────────────────────────────────────────
+// Two blurred brand glows drifting slowly behind the content — ambient
+// environment motion (the interface stays fast; the water moves slowly).
+.hero--aurora::before,
+.hero--aurora::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: var(--radius-full);
+  filter: blur(64px);
+  opacity: 0.5;
+  animation: hero-aurora var(--hero-aurora-duration, 18s) ease-in-out infinite alternate;
+}
+
+.hero--aurora::before {
+  top: -30%;
+  left: -12%;
+  background: radial-gradient(circle, var(--color-primary-500) 0%, transparent 65%);
+}
+
+.hero--aurora::after {
+  bottom: -35%;
+  right: -12%;
+  background: radial-gradient(circle, var(--color-secondary-500) 0%, transparent 65%);
+  animation-duration: calc(var(--hero-aurora-duration, 18s) * 1.4);
+  animation-delay: calc(var(--hero-aurora-duration, 18s) / -2);
+}
+
+@keyframes hero-aurora {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(14%, 10%, 0) scale(1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero--aurora::before,
+  .hero--aurora::after { animation: none; }
+}
+
+// ── Sizes ─────────────────────────────────────────────────
+.hero--sm {
+  --hero-pad-block: var(--spacer-base);
+
+  .hero__title {
+    font-size: var(--type-h2-size);
+    line-height: var(--type-h2-line-height);
+    font-weight: var(--type-h2-weight);
+    font-variation-settings: var(--type-h2-fvs);
+  }
+}
+
+.hero--lg {
+  --hero-pad-block: var(--spacer-lg);
+}
+
+// ── Alignment ─────────────────────────────────────────────
+.hero--center {
+  text-align: center;
+
+  .hero__inner { margin-inline: auto; }
+  .hero__lead { margin-inline: auto; }
+  .hero__actions { justify-content: center; }
+}
+
+// ── Quiet-variant separator ───────────────────────────────
+.hero--bordered {
+  padding-bottom: var(--spacer-sm);
+  border-bottom: var(--border-w) solid var(--border-color);
+}

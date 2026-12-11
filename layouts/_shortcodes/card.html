@@ -1,0 +1,14 @@
+{{- /* Link card on DS .card.card--hoverable. Params: title, link, description,
+       icon (image path), cta. External links open in place, as before. */ -}}
+{{- $link := .Get "link" | default "#" -}}
+<a class="card card--hoverable docs-card" href="{{ $link }}">
+  <div class="card-section card-section--fill">
+    {{- with .Get "icon" }}<img class="docs-card__icon" src="{{ . }}" alt="" aria-hidden="true">{{ end }}
+    <h3 class="docs-card__title m-0">{{ .Get "title" }}</h3>
+    {{- with .Get "description" }}<p class="type-body text-muted mb-0 mt-2xs">{{ . }}</p>{{ end }}
+    <div class="hstack justify-between mt-sm docs-card__foot">
+      <span class="type-small docs-card__cta">{{ .Get "cta" | default "" }}</span>
+      <span class="btn btn--icon btn--xs" aria-hidden="true"><span class="{{ if hasPrefix $link "http" }}icon-external-link{{ else }}icon-arrow-right{{ end }}"></span></span>
+    </div>
+  </div>
+</a>

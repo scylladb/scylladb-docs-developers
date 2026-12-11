@@ -1,0 +1,77 @@
+# Cloudflare Pages redirects. Old Sphinx URLs (/stable/<doc>.html) → clean
+# Hugo URLs. First match wins, so specific rules come before the catch-alls.
+# One line per Sphinx page, generated once from the old toctree at migration.
+
+# Sphinx-era redirects (conf.py `redirects`), straight to their new homes.
+/stable/getting-started/dynamodb/cost/calculator.html /getting-started/dynamodb/guides/costs/calculator/ 301
+/stable/getting-started/dynamodb/cost/units.html /getting-started/dynamodb/guides/costs/units/ 301
+/stable/getting-started/dynamodb/cost/scenarios.html /getting-started/dynamodb/guides/costs/scenarios/ 301
+/stable/getting-started/dynamodb/cost/pricing.html /getting-started/dynamodb/guides/costs/pricing/ 301
+/stable/getting-started/dynamodb/cost/global-tables.html /getting-started/dynamodb/guides/costs/global-tables/ 301
+/stable/getting-started/dynamodb/cost/dax.html /getting-started/dynamodb/guides/costs/dax/ 301
+
+# Pages.
+/stable/compare/aerospike.html /compare/aerospike/ 301
+/stable/getting-started/differentiators.html /getting-started/differentiators/ 301
+/stable/getting-started/dynamodb/guides/considerations/alternator-or-cql.html /getting-started/dynamodb/guides/considerations/alternator-or-cql/ 301
+/stable/getting-started/dynamodb/guides/considerations/index.html /getting-started/dynamodb/guides/considerations/ 301
+/stable/getting-started/dynamodb/guides/considerations/ /getting-started/dynamodb/guides/considerations/ 301
+/stable/getting-started/dynamodb/guides/considerations/migration-paths.html /getting-started/dynamodb/guides/considerations/migration-paths/ 301
+/stable/getting-started/dynamodb/guides/considerations/understanding-differences.html /getting-started/dynamodb/guides/considerations/understanding-differences/ 301
+/stable/getting-started/dynamodb/guides/costs/billing.html /getting-started/dynamodb/guides/costs/billing/ 301
+/stable/getting-started/dynamodb/guides/costs/calculator.html /getting-started/dynamodb/guides/costs/calculator/ 301
+/stable/getting-started/dynamodb/guides/costs/dax.html /getting-started/dynamodb/guides/costs/dax/ 301
+/stable/getting-started/dynamodb/guides/costs/global-tables.html /getting-started/dynamodb/guides/costs/global-tables/ 301
+/stable/getting-started/dynamodb/guides/costs/index.html /getting-started/dynamodb/guides/costs/ 301
+/stable/getting-started/dynamodb/guides/costs/ /getting-started/dynamodb/guides/costs/ 301
+/stable/getting-started/dynamodb/guides/costs/pricing.html /getting-started/dynamodb/guides/costs/pricing/ 301
+/stable/getting-started/dynamodb/guides/costs/scenarios.html /getting-started/dynamodb/guides/costs/scenarios/ 301
+/stable/getting-started/dynamodb/guides/costs/units.html /getting-started/dynamodb/guides/costs/units/ 301
+/stable/getting-started/dynamodb/guides/fit/freedom-from-lock-in.html /getting-started/dynamodb/guides/fit/freedom-from-lock-in/ 301
+/stable/getting-started/dynamodb/guides/fit/improving-latency.html /getting-started/dynamodb/guides/fit/improving-latency/ 301
+/stable/getting-started/dynamodb/guides/fit/index.html /getting-started/dynamodb/guides/fit/ 301
+/stable/getting-started/dynamodb/guides/fit/ /getting-started/dynamodb/guides/fit/ 301
+/stable/getting-started/dynamodb/guides/fit/reducing-costs.html /getting-started/dynamodb/guides/fit/reducing-costs/ 301
+/stable/getting-started/dynamodb/guides/index.html /getting-started/dynamodb/guides/ 301
+/stable/getting-started/dynamodb/guides/ /getting-started/dynamodb/guides/ 301
+/stable/getting-started/dynamodb/guides/migration/avoiding-pitfalls.html /getting-started/dynamodb/guides/migration/avoiding-pitfalls/ 301
+/stable/getting-started/dynamodb/guides/migration/index.html /getting-started/dynamodb/guides/migration/ 301
+/stable/getting-started/dynamodb/guides/migration/ /getting-started/dynamodb/guides/migration/ 301
+/stable/getting-started/dynamodb/guides/migration/migrating-from-dynamodb.html /getting-started/dynamodb/guides/migration/migrating-from-dynamodb/ 301
+/stable/getting-started/dynamodb/guides/migration/multiple-data-centers.html /getting-started/dynamodb/guides/migration/multiple-data-centers/ 301
+/stable/getting-started/dynamodb/index.html /getting-started/dynamodb/ 301
+/stable/getting-started/dynamodb/ /getting-started/dynamodb/ 301
+/stable/getting-started/dynamodb/labs/index.html /getting-started/dynamodb/labs/ 301
+/stable/getting-started/dynamodb/labs/ /getting-started/dynamodb/labs/ 301
+/stable/getting-started/dynamodb/labs/load-balancing.html /getting-started/dynamodb/labs/load-balancing/ 301
+/stable/getting-started/dynamodb/labs/simple-application.html /getting-started/dynamodb/labs/simple-application/ 301
+/stable/getting-started/dynamodb/labs/single-vs-multi-region.html /getting-started/dynamodb/labs/single-vs-multi-region/ 301
+/stable/getting-started/dynamodb/users/digital-turbine.html /getting-started/dynamodb/users/digital-turbine/ 301
+/stable/getting-started/dynamodb/users/ge-healthcare.html /getting-started/dynamodb/users/ge-healthcare/ 301
+/stable/getting-started/dynamodb/users/ifood.html /getting-started/dynamodb/users/ifood/ 301
+/stable/getting-started/dynamodb/users/index.html /getting-started/dynamodb/users/ 301
+/stable/getting-started/dynamodb/users/ /getting-started/dynamodb/users/ 301
+/stable/getting-started/dynamodb/users/yieldmo.html /getting-started/dynamodb/users/yieldmo/ 301
+/stable/getting-started/index.html /getting-started/ 301
+/stable/getting-started/ /getting-started/ 301
+/stable/getting-started/what.html /getting-started/what/ 301
+/stable/simulations/compaction.html /simulations/compaction/ 301
+/stable/simulations/high-availability.html /simulations/high-availability/ 301
+/stable/simulations/incremental-repair.html /simulations/incremental-repair/ 301
+/stable/simulations/index.html /simulations/ 301
+/stable/simulations/ /simulations/ 301
+/stable/simulations/materialized-views.html /simulations/materialized-views/ 301
+/stable/simulations/tablets.html /simulations/tablets/ 301
+/stable/index.html / 301
+/stable/ / 301
+/stable / 301
+
+# The simulations' vendored scylladb-ds.css asks for fonts/ beside itself,
+# which the demo repos don't ship. Serve the DS bundle's copies (a rewrite,
+# not a redirect), so static/demos/ stays an untouched subtree.
+/demos/:sim/fonts/:font /scylladb-ds/fonts/:font 200
+
+# Everything else under /stable/ (static files: _static images and icons,
+# the simulation demos) keeps its path without the prefix.
+/stable/_static/* /:splat 301
+/stable/* /:splat 301

@@ -1,0 +1,74 @@
+// ══════════════════════════════════════════════════════════
+// BACKDROP
+// A section whose decorative art is pinned BEHIND its content, mirroring
+// the Elementor section-background pattern (an SVG at bottom-center,
+// full-width, no-repeat: `background: url(..) bottom center / 100% auto`).
+// Set --backdrop-art to any image/gradient; the presets give theme-aware
+// defaults. The content always renders above the art.
+// ══════════════════════════════════════════════════════════
+
+.backdrop {
+  position: relative;
+  isolation: isolate;     // own stacking context so the art stays behind
+  overflow: hidden;
+}
+
+// Content sits above the art layer.
+.backdrop > * { position: relative; z-index: 1; }
+
+// The art layer (like the Elementor background-image rule).
+.backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: var(--backdrop-art, none);
+  background-position: var(--backdrop-pos, bottom center);
+  background-repeat: var(--backdrop-repeat, no-repeat);
+  background-size: var(--backdrop-size, 100% auto);
+}
+
+// Optional tint/scrim above the art (still below the content).
+.backdrop--overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--backdrop-overlay, linear-gradient(180deg, transparent 40%, var(--bg-page)));
+}
+
+// ── Presets ──────────────────────────────────────────────
+
+// Soft brand glow rising from the bottom-centre (fully theme-aware).
+.backdrop--glow {
+  --backdrop-art:
+    radial-gradient(130% 95% at 50% 120%,
+      color-mix(in srgb, var(--color-primary-500) 26%, transparent) 0%,
+      color-mix(in srgb, var(--color-info-500) 13%, transparent) 38%,
+      transparent 70%);
+  --backdrop-size: 100% 100%;
+}
+
+// Subtle tech grid that fades out toward the top.
+.backdrop--grid {
+  --backdrop-art:
+    linear-gradient(var(--border-faint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border-faint) 1px, transparent 1px);
+  --backdrop-size: 44px 44px, 44px 44px;
+  --backdrop-pos: center top;
+  --backdrop-repeat: repeat, repeat;
+}
+.backdrop--grid::before {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+          mask-image: linear-gradient(180deg, #000 0%, transparent 78%);
+}
+
+// Decorative SVG wave pinned to the bottom (the closest analogue of the
+// Elementor `compare-light-hero-1.svg` use-case).
+.backdrop--wave {
+  --backdrop-art: url('../resources/backgrounds/hero-wave.svg');
+  --backdrop-pos: bottom center;
+  --backdrop-size: 100% auto;
+}

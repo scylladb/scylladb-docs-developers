@@ -1,0 +1,97 @@
+// ══════════════════════════════════════════════════════════
+// TOASTS — transient notification stack
+// ──────────────────────────────────────────────────────────
+// MERGE QUEUE: recreated from Iliad's ToastContainer during the
+// DS migration; pending review & refinement (see the Merge Queue
+// page). A fixed stack pinned to the viewport corner; each toast
+// is a floating surface, colored per status like .alert.
+// ══════════════════════════════════════════════════════════
+
+.toast-stack {
+  position: fixed;
+  bottom: var(--spacer-sm);
+  right: var(--spacer-sm);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--spacer-2xs);
+  pointer-events: none;      // clicks pass between toasts; toasts re-enable
+
+  &.toast-stack--top { bottom: auto; top: calc(var(--topbar-h, 0px) + var(--spacer-sm)); }
+}
+
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacer-2xs);
+  min-width: 260px;
+  max-width: 380px;
+  padding: var(--spacer-2xs) var(--spacer-xs);
+  background: var(--bg-surface);
+  color: var(--text-color);
+  border: var(--border-w) solid var(--border-color);
+  border-left: 3px solid var(--status-info);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-3);
+  animation: toast-in var(--motion-duration-base) var(--motion-ease) both;
+
+  &.toast--success { border-left-color: var(--status-success); .toast-icon { color: var(--status-success); } }
+  &.toast--warning { border-left-color: var(--status-warning); .toast-icon { color: var(--status-warning); } }
+  &.toast--error   { border-left-color: var(--status-error);   .toast-icon { color: var(--status-error); } }
+  &.toast--info    { border-left-color: var(--status-info);    .toast-icon { color: var(--status-info); } }
+}
+
+.toast-icon {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1.3;          // optically align with the first text line
+  color: var(--status-info);
+}
+
+.toast-body {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--type-body-small-size);
+}
+
+.toast-title {
+  font-weight: 600;
+  color: var(--text-emphasis);
+}
+
+.toast-close {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background var(--motion-duration-fast), color var(--motion-duration-fast);
+
+  &:hover { background: var(--bg-surface-alt); color: var(--text-emphasis); }
+}
+
+// Leaving state — apply before removing from the DOM.
+.toast--leaving { animation: toast-out var(--motion-duration-base) var(--motion-ease) both; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateX(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast, .toast--leaving { animation: none; }
+}
